@@ -4,6 +4,8 @@
 
 子仓下载、关联修复与清单补缺见[Git 子模块脚本](#submodule-scripts)。
 
+手机与电脑终端互发消息见 [WebSocket 局域网联调](#websocket-lan-chat)。
+
 iPhone 真机与 iOS 模拟器自动巡检工具分别放在各工程自己的 `ScriptsByDevTools`，每包独立操作本工程 App 并保存步骤、截图和结果：[OC 新工程](../JobsOCBaseConfigDemo@ByPods/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)、[OC 老工程](./JobsBaseConfig@JobsOCBaseConfigDemo/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)、[Swift UIKit](./JobsBaseConfig@JobsSwiftBaseConfigDemo/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)、[SwiftUI](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)。每包均附零基础教程，Flutter 不在覆盖范围内。
 
 <strong id="markdown-toc-sync">同步后文档目录：本地 `[toc]`，提交后发布折叠目录</strong>
@@ -200,5 +202,13 @@ Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入
 GitHub 验收记录更新于 2026-10-24；只对表中精确提交与运行负责，不把工作区中其他任务的未提交改动算作已经通过。OC 的 [协议图工作流](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/40049466303)也已成功。Duo 完整姿态交互仍待可用环境验收：前轮模拟器启动报 `Data Migration Failed`，构建和自动回归不能替代闭合、半折、展开及左右分屏的实际操作。
 
 验证记录与未处理边界以各子仓 README 为准。第三方、供应商、生成源码和他人署名文件保持原样；无调用方上下文的历史全局尺寸 / 渲染入口仍有兼容边界，不能据此宣称全仓已消除屏幕假设。折痕保留区、自定义铰链交互、相机双屏、App Store 截图与上架不属于基础动态布局的验收结果。
+
+## 四、<span id="websocket-lan-chat">WebSocket 局域网联调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+OC 新工程、OC 老工程、Swift UIKit 的「WebSocket 双向通信」和 Flutter iOS 的「双向网络通信」在页面显示固定的只读地址 `ws://192.168.1.15:8765`。让 iPhone 和 Mac 连入可互访的同一 Wi‑Fi，在 Mac 启动下列任一终端工具，确认终端显示相同地址，然后在手机点「连接」。Flutter 其他平台仍可在 Demo 内填写用于实验的 WebSocket 地址。
+
+- [OC 老工程工具](./JobsBaseConfig@JobsOCBaseConfigDemo/tools/【MacOS】websocket_chat.command/README.md)
+- [OC 新工程工具](../JobsOCBaseConfigDemo@ByPods/tools/【MacOS】websocket_chat.command/README.md)
+- [Swift UIKit 工程工具](./JobsBaseConfig@JobsSwiftBaseConfigDemo/tools/【MacOS】websocket_chat.command/README.md)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
