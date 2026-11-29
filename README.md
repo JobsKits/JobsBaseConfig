@@ -97,7 +97,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 <strong id="submodule-quick-look">父子仓多平台地址速览</strong>
 
-当前 `./.gitmodules` 使用相对地址，例如：
+同名的兄弟子仓使用相对地址，例如：
 
 ```ini
 [submodule "JobsBaseConfig@JobsOCBaseConfigDemo"]
@@ -115,6 +115,21 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 | 自建平台，仅结构示例 | `ssh://git@git.example.com:2222/team/JobsBaseConfig.git` | `ssh://git@git.example.com:2222/team/JobsOCBaseConfigDemo.git` |
 
 `path` 是本地目录，`url` 是远端仓库位置；相对 URL 跟随父仓默认远端的平台、组织、协议与端口，前提是该平台已有对应子仓及父仓锁定的提交。已有克隆须核对默认远端和本地子模块配置，仅新增 remote 不会切换线路。
+
+下列子仓在两端的仓名不同，`.gitmodules` 使用表中的 GitHub HTTPS 地址。由任一父仓远端克隆时，默认均从该地址获取子模块。使用 Gitee 镜像时，在父仓用 `git config submodule.<本地目录名>.url <镜像地址>` 指向表中的对应仓库，再按需检出子模块。
+
+| 本地目录（`path`） | 默认克隆地址（`url`） | Gitee 镜像 |
+| --- | --- | --- |
+| `JobsBaseConfig@JobsAndroidJavaBaseConfigDemo` | [GitHub](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-android-java-base-config-demo) |
+| `JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo` | [GitHub](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-android-kotlin-base-config-demo) |
+| `JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo` | [GitHub](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-harmony-osark-tsbase-config-demo) |
+| `JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo` | [GitHub](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-harmony-oscangjie-base-config-demo) |
+| `JobsBaseConfig@JobsJavaScriptBaseConfigDemo` | [GitHub](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-java-script-base-config-demo) |
+| `JobsBaseConfig@JobsRNBaseConfigDemo` | [GitHub](https://github.com/JobsKits/JobsRNBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-rnbase-config-demo) |
+| `JobsBaseConfig@JobsUniAppBaseConfigDemo` | [GitHub](https://github.com/JobsKits/JobsUniAppBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-uni-app-base-config-demo) |
+| `JobsBaseConfig@JobsVue3BaseConfigDemo` | [GitHub](https://github.com/JobsKits/JobsVue3BaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-vue3-base-config-demo) |
+
+这些子模块的初始 gitlink 锁定 `main` 上的空提交，检出该提交时工作树为空。
 
 ## 一、项目白皮书 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

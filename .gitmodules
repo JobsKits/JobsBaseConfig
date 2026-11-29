@@ -15,3 +15,35 @@
 	path = JobsBaseConfig@JobsSwiftUIBaseConfigDemo
 	url = ../JobsSwiftUIBaseConfigDemo.git
 	branch = main
+[submodule "JobsBaseConfig@JobsAndroidJavaBaseConfigDemo"]
+	path = JobsBaseConfig@JobsAndroidJavaBaseConfigDemo
+	url = https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo
+	branch = main
+[submodule "JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo"]
+	path = JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo
+	url = https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo
+	branch = main
+[submodule "JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo"]
+	path = JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo
+	url = https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo
+	branch = main
+[submodule "JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo"]
+	path = JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo
+	url = https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo
+	branch = main
+[submodule "JobsBaseConfig@JobsJavaScriptBaseConfigDemo"]
+	path = JobsBaseConfig@JobsJavaScriptBaseConfigDemo
+	url = https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo
+	branch = main
+[submodule "JobsBaseConfig@JobsRNBaseConfigDemo"]
+	path = JobsBaseConfig@JobsRNBaseConfigDemo
+	url = https://github.com/JobsKits/JobsRNBaseConfigDemo
+	branch = main
+[submodule "JobsBaseConfig@JobsUniAppBaseConfigDemo"]
+	path = JobsBaseConfig@JobsUniAppBaseConfigDemo
+	url = https://github.com/JobsKits/JobsUniAppBaseConfigDemo
+	branch = main
+[submodule "JobsBaseConfig@JobsVue3BaseConfigDemo"]
+	path = JobsBaseConfig@JobsVue3BaseConfigDemo
+	url = https://github.com/JobsKits/JobsVue3BaseConfigDemo
+	branch = main
