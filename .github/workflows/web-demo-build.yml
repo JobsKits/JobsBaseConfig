@@ -1,0 +1,84 @@
+name: Web Demo builds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'JobsBaseConfig@JobsJavaScriptBaseConfigDemo/**'
+      - 'JobsBaseConfig@JobsVue3BaseConfigDemo/**'
+      - '.github/workflows/web-demo-build.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'JobsBaseConfig@JobsJavaScriptBaseConfigDemo/**'
+      - 'JobsBaseConfig@JobsVue3BaseConfigDemo/**'
+      - '.github/workflows/web-demo-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.language }} Web build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: JavaScript
+            project: JobsBaseConfig@JobsJavaScriptBaseConfigDemo
+            artifact: javascript
+          - language: Vue 3
+            project: JobsBaseConfig@JobsVue3BaseConfigDemo
+            artifact: vue3
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.project }}
+
+    steps:
+      - name: Check out the triggering revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.13.1'
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+
+      - name: Install workspaces and run postinstall
+        run: |
+          mkdir -p "$RUNNER_TEMP/web-demo-logs"
+          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/web-demo-logs/install.log"
+
+      - name: Test and build the Web demo
+        run: |
+          npm test 2>&1 | tee "$RUNNER_TEMP/web-demo-logs/test.log"
+          npm run build 2>&1 | tee "$RUNNER_TEMP/web-demo-logs/build.log"
+          test -s dist/index.html
+
+      - name: Upload the static site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-web-${{ matrix.artifact }}
+          path: ${{ matrix.project }}/dist
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-web-${{ matrix.artifact }}-logs
+          path: ${{ runner.temp }}/web-demo-logs/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,95 @@
+name: Vue 3 uni-app Demo build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'JobsBaseConfig@JobsUniAppBaseConfigDemo/**'
+      - 'JobsBaseConfig@JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNCatalog/src/catalog.ts'
+      - '.github/workflows/uni-app-demo-build.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'JobsBaseConfig@JobsUniAppBaseConfigDemo/**'
+      - 'JobsBaseConfig@JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNCatalog/src/catalog.ts'
+      - '.github/workflows/uni-app-demo-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: uni-app types, H5, WeChat and App resources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: JobsBaseConfig@JobsUniAppBaseConfigDemo
+
+    steps:
+      - name: Check out the triggering revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.13.1'
+          cache: npm
+          cache-dependency-path: JobsBaseConfig@JobsUniAppBaseConfigDemo/package-lock.json
+
+      - name: Install workspaces and run postinstall
+        run: |
+          mkdir -p "$RUNNER_TEMP/uni-ci-logs"
+          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/uni-ci-logs/npm.log"
+
+      - name: Check Vue types and the Demo catalog
+        run: |
+          npm run typecheck 2>&1 | tee "$RUNNER_TEMP/uni-ci-logs/types.log"
+          npm run check:catalog 2>&1 | tee "$RUNNER_TEMP/uni-ci-logs/catalog.log"
+
+      - name: Compile and verify H5
+        run: |
+          npm run build:h5 2>&1 | tee "$RUNNER_TEMP/uni-ci-logs/h5.log"
+          test -s dist/build/h5/index.html
+          test -s dist/build/h5/static/jobs-container/microapp.html
+          test -s dist/build/h5/static/jobs-container/offline/worker.js
+
+      - name: Compile and verify the WeChat mini program
+        run: |
+          npm run build:mp-weixin 2>&1 | tee "$RUNNER_TEMP/uni-ci-logs/mp-weixin.log"
+          test -s dist/build/mp-weixin/app.json
+          test -s dist/build/mp-weixin/app.js
+
+      - name: Compile and verify App resources
+        run: |
+          npm run build:app 2>&1 | tee "$RUNNER_TEMP/uni-ci-logs/app.log"
+          test -s dist/build/app/manifest.json
+          test -s dist/build/app/app-service.js
+
+      - name: Upload the compiled output
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-uni-app-builds
+          path: |
+            JobsBaseConfig@JobsUniAppBaseConfigDemo/dist/build/h5
+            JobsBaseConfig@JobsUniAppBaseConfigDemo/dist/build/mp-weixin
+            JobsBaseConfig@JobsUniAppBaseConfigDemo/dist/build/app
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-uni-app-build-logs
+          path: ${{ runner.temp }}/uni-ci-logs/
+          if-no-files-found: ignore
+          retention-days: 7

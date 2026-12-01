@@ -77,6 +77,10 @@ Swift UIKit 和 OC 新旧从首页直接打开数据库示例。原生组展示 
 
 WCDB 导航主标题是「WCDB」，简体中文副标题为「腾讯微信二开：SQLite+SQLCipher」。点击数据库路径复制完整路径，并显示当前语言的复制成功提示。上排操作左右等宽，下排清空操作横跨两列。按钮和无边框打印台都随主题切换，写入成功立即显示该行。三套工程的源码、持久化及验证范围见各自的盘点。[Swift UIKit](<../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md#database-home-20261126>) · [OC 新工程](<../../JobsOCBaseConfigDemo@ByPods/项目相关报告.md/App骨架功能盘点.md#database-home-20261126>) · [OC 老工程](<../JobsBaseConfig@JobsOCBaseConfigDemo/项目相关报告/App骨架功能盘点.md#database-home-20261126>)
 
+2026-11-27，OC 新旧与 Swift UIKit 的 ObjectBox 入口统一为「首页 → 数据库 → 第三方数据库 → ObjectBox」，位于 WCDB 之后。Swift UIKit 复用已有的姓名和年龄增删改查页面及原数据库，并修正列表记录 ID 的显示。OC 新旧新增同一 Objective-C 页面与 Swift 数据桥接。OC 新工程通过本地 JobsObjectBox Pod 依赖官方 SDK，老工程直接编译桥接源码并通过 Swift Package Manager 接入官方 SDK。记录保存在各 App 沙盒的 Application Support 目录内，空库打开时不预置记录，重启读取既有记录。
+
+三套工程的 arm64 Debug App 均通过构建。iPhone 13／iOS 27.2 模拟器从首页进入，均通过新增、查询、编辑、重启回读和删除。OC 新旧另验证编辑保留记录 ID，删除后再次重启仍为空。Swift UIKit 另验证首页搜索只有一条 ObjectBox 结果，列表完整显示记录 ID。各工程的入口、装配和验收记录见资产盘点。[Swift UIKit](<../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md#objectbox-demo-20261127>) · [OC 新工程](<../../JobsOCBaseConfigDemo@ByPods/项目相关报告.md/App骨架功能盘点.md#objectbox-demo-20261127>) · [OC 老工程](<../JobsBaseConfig@JobsOCBaseConfigDemo/项目相关报告/App骨架功能盘点.md#objectbox-demo-20261127>)
+
 ## 五、<span id="demo-menu-theme-20261126">首页弹层与 Swift UIKit 日间外观</span>
 
 - OC 新旧、Swift UIKit 和 SwiftUI 的首页菜单统一在文字前显示动作图标，移除末行按压区域下方的多余留白。SwiftUI 的搜索、全部展开或收缩、设置集中在首页右上角。

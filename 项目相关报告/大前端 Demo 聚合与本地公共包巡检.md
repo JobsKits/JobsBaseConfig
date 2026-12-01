@@ -1,0 +1,105 @@
+# 大前端 Demo 聚合与本地公共包巡检
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+[toc]
+
+---
+
+## 🔥 <span id="前言">前言</span>
+
+巡检日期为 2026-11-29。范围是父仓内的 12 套 Demo，以及同级目录的 OC 新工程。依据当前工作区的源码、目录注册、包清单、Git 索引和已有验收记录，另核对 GitHub 仓库及包目录的可见性。以下条目数按各自口径记录，跨端比较以同一功能的实际行为为准。本轮做了静态巡检、现有 npm 本地包校验和部分 Node 测试，构建和设备结果注明对应历史批次。
+
+## 一、<span id="baseline">OC 新工程与 Swift UIKit 双基准</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 工程 | 巡检定位 | 当前证据 |
+| --- | --- | --- |
+| OC 新工程 | 双基准之一。父仓旁的 `JobsOCBaseConfigDemo@ByPods`，用 CocoaPods 相对 `:path` 接入 `JobsByPods`。示范组件拆分、资源归属、宿主集成及原生能力。 | [OC byPods 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods) · [本机启动入口](../../JobsOCBaseConfigDemo@ByPods/JobsOCBaseConfigDemo/启动入口/main.m) · [本机 Pod 依赖](../../JobsOCBaseConfigDemo@ByPods/Podfile.deps) |
+| Swift UIKit | 双基准之一。现代原生目录、子入口、App 骨架交互和现有跨端路由表的对照来源。依赖以 `JobsByPods` 为主，另有独立 SwiftPM 使用示例。 | [App 骨架功能盘点](../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md) · [Pod 依赖](../JobsBaseConfig@JobsSwiftBaseConfigDemo/Podfile.deps) |
+| OC 老工程 | 父仓内 `JobsBaseConfig@JobsOCBaseConfigDemo`，对应 `main` 形态。自有能力沿用主 target 集成。 | [App 骨架功能盘点](../JobsBaseConfig@JobsOCBaseConfigDemo/项目相关报告/App骨架功能盘点.md) · [Pod 依赖](../JobsBaseConfig@JobsOCBaseConfigDemo/Podfile.deps) |
+| SwiftUI | 独立对齐工程。用本地 Pod 接入语音、联系人、头像与认证等能力，目录有独立的 SwiftUI 页面和系统入口。 | [App 骨架功能盘点](../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/项目相关报告/App骨架功能盘点.md) · [Pod 依赖](../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/Podfile.deps) |
+
+两套基准的当前数据库目录均包含 Core Data、FMDB、Realm、WCDB、ObjectBox。SwiftUI 的对应目录现有 FMDB、Realm、Core Data。其他端按 CRUD、重启持久化、异常回滚、路径与日志反馈核对行为，使用各自可用的数据库和 API。OC 新工程的模块边界与 Swift UIKit 的资产条目应合并逐项对照。同一能力只登记一次，保留双源链接、入口、默认值、持久化、生命周期和验证用例。现有 169 条 Swift 目录可作为起点，再纳入 OC 独有项和 Swift 后续增量。每个端可继续保留自己的平台专属示例。 [原生 iOS Demo 需求复核](<./原生 iOS Demo 需求复核.md>)
+
+- **两套基准本身也有差异。** OC 新工程开屏 8 秒、初始偏好为白天，Swift UIKit 开屏 5 秒、初始偏好为跟随系统。先把差异登记到能力表，再确定各端共同默认值。 [OC 新工程骨架盘点](../../JobsOCBaseConfigDemo@ByPods/项目相关报告.md/App骨架功能盘点.md) · [Swift UIKit 骨架盘点](../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md)
+- **冻结巡检清单已有路径迁移和摘要变化。** 以 `routes.json`、`Flows.json` 内的唯一 `catalogDigests` 为口径，OC 新工程 764 个键中，428 个文件路径缺失、30 个摘要变化。Swift UIKit 512 个键中，291 个路径缺失、130 个摘要变化。更新目录与摘要后再用作对齐输入，169 条跨端目录继续作为旧快照复核。 [OC 新巡检清单](../../JobsOCBaseConfigDemo@ByPods/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/Coverage/routes.json) · [Swift 巡检规则](../JobsBaseConfig@JobsSwiftBaseConfigDemo/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/README.md)
+
+## 二、<span id="coverage">各端覆盖与可复用能力</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+下表从 React Native 到仓颉的八套工程沿用 18 组、144 个一级目录节点、合计 169 个节点的 Swift 快照。其中 6 个是通往子列表的节点，163 个是叶子。接通栏包含可执行实验、控件或服务样例，验收还要逐项核对平台行为。状态按「接通／部分／待移植」列出，6 个子列表独立计数。
+
+| 工程 | 叶子状态 | 本地依赖和代表性缺口 |
+| --- | ---: | --- |
+| SwiftUI | 独立目录 | 已消费本地 Pod。数据库、UIKit 控件和系统能力按 SwiftUI 真实演示逐项对齐，详见上节。 |
+| Flutter | 源码静态复算 426 个注册 ID | `JobsByPubs` 当前有 10 个直接 `path` 依赖，10 个包均设 `publish_to: none`。Foundation、运行时、平台桥接、刷新、头像和联系人等已有实际入口。目录注册含 Flutter 专有控件与 8 个集合入口，排除 37 个集合子项后为 389 个目录索引候选。历史原生映射需要随双基准更新。 [目录聚合](../JobsBaseConfig@JobsFlutterBaseConfigDemo/lib/demo_hub/hub_catalog.dart) · [依赖声明](../JobsBaseConfig@JobsFlutterBaseConfigDemo/pubspec.yaml) · [原生对照](../JobsBaseConfig@JobsFlutterBaseConfigDemo/docs/原生功能对照.md) |
+| React Native | 118／2／43 | 6 个 npm workspace 包。五组数据库基于 Expo SQLite，CONNECT、TRACE 和部分原生设备能力待适配。 [路由对照](<../JobsBaseConfig@JobsRNBaseConfigDemo/项目相关报告/RN 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsRNBaseConfigDemo/package.json) |
+| uni-app | 117／2／44 | 3 个 npm workspace 包。数据库示例走 uni 本地存储，H5、微信小程序和离线 App 的能力及验证分别登记。 [路由对照](<../JobsBaseConfig@JobsUniAppBaseConfigDemo/项目相关报告/uni-app 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsUniAppBaseConfigDemo/package.json) |
+| Vue 3 | 117／2／44 | 3 个 npm workspace 包。数据库示例走 localStorage，跨域请求受 HTTPS、CORS 和浏览器方法限制。 [路由对照](<../JobsBaseConfig@JobsVue3BaseConfigDemo/项目相关报告/Vue 3 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsVue3BaseConfigDemo/package.json) |
+| 原生 JavaScript | 22／45／96 | 1 个 npm workspace 包。头像、WebSocket、手写板、双风格认证等仍待移植。 [路由对照](<../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/项目相关报告/JavaScript 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/package.json) |
+| Android Java | 104／6／53 | `:app → :shell,:demos`，`:demos → :jobsui`。五个同名数据库入口目前由 Android SQLite helper 分文件演示。 [路由对照](<../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/项目相关报告/Android 路由对照表.md>) · [Gradle 模块](../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/settings.gradle) |
+| Android Kotlin | 104／6／53 | 同样使用本地 Gradle 模块。两工程 `jobsui/src` 当前逐文件相同，各自维护了物理副本。AppDoor 宿主示例的密码下限已出现 Java 4、Kotlin 6 的差异，基准行为需同表核对。 [路由对照](<../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/项目相关报告/Android 路由对照表.md>) · [Gradle 模块](../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/settings.gradle) |
+| HarmonyOS ArkTS | 50／0／113 | 通过本地 `file:` 消费 HAR。48 个既有实验之外，头像和认证已有实际入口，原路由报告仍显示 48／0／115。目录中的数据库示例目前以 Preferences 演示。 [路由对照](<../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/项目相关报告/HarmonyOS 路由对照表.md>) · [路由分发](../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/entry/src/main/ets/pages/Index.ets) |
+| HarmonyOS 仓颉 | 1／1／161 | CJPM 本地包由 `entry` 实际消费。可运行叶子为倒计时，文本统计部分接通。已有包测试证据，完整 HAP 的历史验证卡在构建支持包。 [路由对照](<../JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/项目相关报告/HarmonyOS 路由对照表.md>) · [骨架与验证](<../JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>) |
+
+RN、uni-app、Vue 3 和 JavaScript 的 npm 宿主与 13 个子包均有 `private: true`。锁文件的 workspace 链接均解析到工程内，从 `/tmp` 调用四份 `postinstall` 检查全部通过。RN、原生 JavaScript 和 Vue 3 现有 Node 测试共通过 14 项。uni-app 当前工作区缺少锁定的 TypeScript 5.4.5，测试未能启动，目录和分发已按源码静态核对。头像、认证、联系人、语音和冻结表格宜按实际入口对照输入、状态、资源、数据读写与退出清理。AR、PiP、蓝牙等需逐目标核对平台 API、权限和设备条件。
+
+## 三、<span id="privacy">源码私有、换机恢复与发布准备</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- **私有是源码权限和包发布策略两层。** 2026-11-29 GitHub API 返回父仓、OC、Swift UIKit、SwiftUI、Flutter 五仓均为 `public`。OC `byPods`、Swift UIKit `main` 和 Flutter `main` 的包目录已可公开读取。本地 `:path`、`publish_to: none` 和 npm `private: true` 控制依赖来源或对应 registry 发布，公开 Git 中的源码仍可浏览。Gitee 的匿名只读 API 未返回对应项目的可见性。 [父仓](https://github.com/JobsKits/JobsBaseConfig) · [OC JobsByPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods/JobsByPods) · [Swift JobsByPods](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsByPods) · [Flutter JobsByPubs](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/tree/main/JobsByPubs)
+- **本机有源码和干净检出是两个状态。** 父仓索引只登记 OC 老工程、Swift UIKit、SwiftUI、Flutter 四个 gitlink。RN、uni-app、Android Java、Android Kotlin、ArkTS 有独立 Git 元数据，当前各无首个提交。JavaScript、Vue 3、仓颉是父仓的未跟踪普通目录。父仓的五份新 workflow 也未进入当前 HEAD。SwiftUI 目录有可读工作树和固定提交，父仓的 `git submodule status` 当前显示未初始化，换机应按父仓实际登记验证。 [子模块配置](../.gitmodules) · [父仓导航](../README.md)
+- **包目录也要可恢复。** 当前 OC 新、Swift UIKit、SwiftUI 都声明并消费本地 `JobsContactIndex`，三份各 7 个文件，本机逐文件摘要一致，均未被各仓索引跟踪。OC 老工程另有编入主 target 的版本。两套 OC 的现有 `Podfile.lock` 受 `*.lock` 忽略，Swift UIKit、SwiftUI 已跟踪该锁文件。复做原有构建时应同时记录外围第三方依赖的实际解析版本。
+
+| 生态 | 继续本地源码消费 | 将来发布前的验证 |
+| --- | --- | --- |
+| OC / Swift | 在可控源码区保存 podspec、版本、公开头、资源和 test specs。宿主继续相对 `:path`。 | 在授权的分发副本上检查 spec、源版本与资源，独立消费者实际集成。 [CocoaPods Podfile](https://guides.cocoapods.org/using/the-podfile.html) |
+| Flutter | 保留 `JobsByPubs` 及 `publish_to: none`，用相对 `path` 和公开 Dart 入口。 | 单包验证资源、平台插件和依赖闭包。要发到 pub.dev 的包须先替换 `path` 依赖，再做发布预检。 [Dart 依赖](https://dart.dev/tools/pub/dependencies) · [Dart 包清单](https://dart.dev/tools/pub/pubspec) |
+| RN / uni-app / Web | 保留各工程 workspaces、锁文件、`private: true` 和 `postinstall` 校验。同一个子包的共享逻辑先确认多消费者及平台依赖。 | 在分发副本做 pack 文件清单预检及 tarball 安装。若批准发布，再对该副本设置发布策略及目标 registry。 [npm 包清单](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/) · [npm pack](https://docs.npmjs.com/cli/v11/commands/npm-pack/) |
+| Android | 保留两个独立宿主和 Gradle project 依赖。共用实现确有多个消费者时，在私有源码位置确定唯一来源。 | 构建 AAR，在临时本地 Maven 仓核对坐标与传递依赖，由干净的消费者构建。 [Android Library](https://developer.android.com/studio/projects/android-library) |
+| HarmonyOS | ArkTS 保持本地 HAR／目录。仓颉保持 CJPM 相对路径模块，分别记录 HarmonyOS 工具链。 | ArkTS 验证 HAR 产物与独立消费者。仓颉验证库包、目标编译和真实 HAP 消费。 [HarmonyOS 本地依赖](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-dependencies) · [仓颉 CJPM](https://docs.cangjie-lang.cn/docs/1.0.5/tools/source_zh_cn/cmd-tools/cjpm_manual.html) |
+
+建议将需要保密的自有源码置于本机 Git 或受控私有仓，在干净工作区按固定版本准备到 Demo 的相对依赖目录。公开工程如需继续可构建，可保留公开示例并通过同一接口接入有权访问的私有实现。各生态先交付可安装的本地包及独立消费证据。外部发布仅在另行授权后对分发副本启用。
+
+## 四、<span id="order">对齐顺序与验收</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- **先确认可恢复的私有交付边界。** 从干净目录拿到工程、指定版本的本地包和必要资源。新工程的 Git 归属按既有独立工程边界决定，验证父仓导航能带到正确的来源。公开工作流只构建可公开的源码和产物。包含私有实现的构建与产物存放在本机或授权的私有边界。
+- **再落地第一个双基准样板。** 用联系人字母索引核对从首页进入、字母点按与拖动、列表随动、当前字母状态、无该字母数据、无障碍和退出重开。用三个现有 iOS Pod 消费方及 Flutter 路径包验证。随后核对 Android 双宿主同包消费、ArkTS HAR 和仓颉本地包。包内留可复用能力和资源，App 留目录路由、示例数据、业务状态及宿主权限。
+- **随后统一骨架与通用能力。** 优先对齐主题三态与重启恢复、十语与系统回退、搜索与最近、分组置顶和记忆、公共导航、刷新空态及生命周期。再推进头像／认证、网络与 WebSocket、数据库持久化及设备能力。Web、移动和小程序分别以真实目标验收。
+- **构建证据随源码版本登记。** 11-28 的资产表记录 Flutter iOS Simulator Debug、Android Debug APK 和 754 项测试通过，原生 Android 双端有 APK 与模拟器抽测，ArkTS 有未签名 HAP，仓颉本地包测试 4 项通过。父仓 11-27 排查记录的是当时远端失败的具体提交，原生侧止于 OCR 归档下载，Flutter 止于依赖兼容的静态分析。现有工作树包含后续改动。承接时分别核验源码、构建、安装、真实交互及同一提交的 CI 回执。 [Flutter](../JobsBaseConfig@JobsFlutterBaseConfigDemo/项目相关报告/Flutter-App骨架资产盘点.md) · [Android Java](<../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>) · [Android Kotlin](<../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>) · [ArkTS](<../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>) · [仓颉](<../JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>) · [GitHub Actions 历史排查](<./2026-11-27 GitHub Actions 排查.md>)
+
+## 五、<span id="hands-on-regression-20261129">联系人、搜索与头像轮播实机巡检修正</span>
+
+| 入口 | 本轮改动与验证 |
+| --- | --- |
+| 联系人字母索引 | Swift UIKit、SwiftUI、OC 新旧和 Flutter 的现有 Demo 将列表置于导航栏下，右侧 A–Z／# 紧凑居中。圆形头像显示姓名首个完整字符，点击显示 Tips 并交给宿主回调。Swift UIKit、SwiftUI 和 OC 新旧均已验证模拟器交互。Flutter 已通过组件回归、iOS 模拟器构建和明暗界面打开。Android Java 与 Kotlin 也已接入独立联系人索引，页面验证见两端资产盘点。JobsIM iOS 复用同一索引规则及缺图头像，保留头像素材和行点按聊天各自的业务流程。JobsIM iOS 模拟器验证通过。 |
+| 首页搜索 | Swift UIKit 与 OC 新旧的过滤结果带回原分组序号，结果行复用普通 Cell 配置。Swift UIKit 单独命中「编辑个人资料」显示第 14 组，行内省略控制器类名。Android Java 与 Kotlin 已跟 Swift UIKit 一样复用目录卡片、条目和原分组序号。SwiftUI 与 HarmonyOS 沿用各自现有结果结构。Flutter、React Native、原生 JavaScript 和 uni-app 的匹配行同步各自的普通行内容。 |
+| 头像来源与轮播 | Swift UIKit、SwiftUI、OC 新旧、Flutter、Android Java／Kotlin、React Native、ArkTS、Vue 3、uni-app 中存在的头像 Demo 接入同类来源面板。相册和照相带图标并同组，取消独立红底白字。各端沿用现有媒体选取权限。轮播支持图片、视频、中央缓冲和当前视频声音开关。Swift UIKit 使用 BMPlayer，OC 新旧使用 ZFPlayer，Android Java／Kotlin 使用 AndroidX Media3。JobsIM iOS 换头像亦复用 Swift 来源面板。 |
+| 搜索历史与崩溃日志 | 已有搜索历史的页面将单条删除改为只有图标，保留读屏名称。清空前确认，左「清空」右「取消」。Swift UIKit 与 OC 新旧的崩溃日志入口改为按次打开详情。平台未提供此日志入口时，保留实际有的搜索和导航结构。 |
+
+Swift UIKit 五项、SwiftUI 四项、OC 新旧共十项、JobsIM 两项模拟器专项通过。Flutter 的联系人、头像轮播与首页目录共 21 项回归通过。React Native 的头像轮播和搜索历史已通过 iOS 模拟器专项。原生 JavaScript、Vue 3 与 uni-app 在移动视口的浏览器核对搜索历史交互。ArkTS 生成未签名 HAP。Android Java 与 Kotlin 均生成 Debug APK，并在 API 37 模拟器核对来源弹层、搜索历史和视频的解码恢复及喇叭切换。实体相机、系统诊断投递和硬件触感按各平台的验收范围记录。
+
+[Swift UIKit](../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md) · [SwiftUI](../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/项目相关报告/App骨架功能盘点.md) · [OC 新](../../JobsOCBaseConfigDemo@ByPods/项目相关报告.md/App骨架功能盘点.md) · [OC 旧](../JobsBaseConfig@JobsOCBaseConfigDemo/项目相关报告/App骨架功能盘点.md) · [Flutter](../JobsBaseConfig@JobsFlutterBaseConfigDemo/项目相关报告/Flutter-App骨架资产盘点.md) · [Android Java](<../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>) · [Android Kotlin](<../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>) · [JobsIM](../../JobsProds/JobsIM/项目相关报告/资产盘点/README.md#ios-contact-index-layout-avatar-20261129)
+
+[React Native](<../JobsBaseConfig@JobsRNBaseConfigDemo/项目相关报告/RN App 骨架资产盘点.md>) · [ArkTS](<../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>) · [原生 JavaScript](<../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/项目相关报告/JavaScript App 骨架资产盘点.md>) · [Vue 3](<../JobsBaseConfig@JobsVue3BaseConfigDemo/项目相关报告/Vue 3 App 骨架资产盘点.md>) · [uni-app](<../JobsBaseConfig@JobsUniAppBaseConfigDemo/项目相关报告/uni-app App 骨架资产盘点.md>)
+
+## 六、<span id="demo-round-two-20261129">消息、空态、头像配色与刷新 Demo</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 功能 | 入口、状态与验证 |
+| --- | --- |
+| 一般站内信与进阶系统消息 | Swift UIKit、SwiftUI、OC 新旧、Flutter、RN、Android Java／Kotlin、ArkTS、Vue 3、uni-app 与原生 JavaScript 使用两项入口与各生态的可复用进阶列表。默认启用长按，编辑用稳定 ID 保存本次多选。列表和网格共用数据，删除先确认。原有普通站内信和详情保留。SwiftUI／RN／OC 新旧通过原生模拟器关键用例，Flutter 通过组件测试及 iOS 模拟器构建安装，Android 双端通过 API 37 模拟器实触，三个 Web 端通过移动视口。ArkTS 通过 OHPM 与 unsigned HAP。仓颉补接源码，本机缺少授权构建插件和 native sysroot。 |
+| 崩溃日志 | Swift UIKit、OC 新旧共用各自进阶列表，关闭长按，空页只留一个「暂无数据」。按记录打开详情。Swift UIKit 按记录保存界面删除状态，由「清空」操作统一清除原始归档。OC 删除当次记录并保留其他日志。实际异常采集仍以平台诊断为准。 |
+| 联系人头像着色 | Swift UIKit、SwiftUI、OC 新旧、Flutter 和 JobsIM iOS 的缺图联系人使用十色圆形占位，白字保留首个完整字符。Unicode NFKC、去首尾空格、POSIX 小写、UTF-8 FNV-1a 产生稳定索引。JobsIM 优先按用户名着色，照片和视频沿用原路径。JobsIM 模型及路由 UI、OC 新旧 UI、Flutter VM 与 Chrome 验证通过。 |
+| 本地相册视频与通用空态 | Swift UIKit、SwiftUI、OC 新旧与 RN 通过 iOS 模拟器真实系统相册选择已导入的 MP4 并切换声音。视频经复制后加入轮播，页面离开或删除时清理临时数据。Swift UIKit 轮播不再叠加无业务用途的空态，通用空态副标题按明暗主题更新。相册设备和远程云媒体待验。 |
+| Swift → Flutter | 单一 FlutterEngine 启动入口，Dart 就绪后才发送路由。故障可见并复位，模拟器连续两次显示、回传、退出均通过。 |
+| 按钮覆盖 Cell 与按钮语法糖 | Swift UIKit 与 OC 新旧的覆盖列表有主副标题、两项紧凑 Cell 及缩短的导航下间距。Swift UIKit 另为 UIButton 语法糖加入圈数字，iOS 模拟器两页用例通过，OC 新旧整包通过。 |
+| 双轴刷新 | Swift UIKit、Flutter、RN、Android Java／Kotlin、Vue 3 和 uni-app 的实际页面先展示自述，再展示可折叠的动画选择，下面是横向和竖向演示。Swift UIKit 四个槽位接入独立的同款动画实例，复用 JobsSwiftRefresher 与 JobsFuseAnimation。Swift UIKit 工程未找到通用折叠 Section Pod。RN 用原生动画近似 GIF／Lottie 预设。仅有镜像目录的工程已移除对应重复的闭包入口。Swift UIKit 及 RN 通过模拟器交互，Android 双端实测四个触发方向与共用动画，Flutter 6 项组件回归，Vue 3／uni-app 通过移动视口。 |
+
+## 七、<span id="demo-follow-up-20261129">2026-11-29 消息、语音与首页联动复核</span>
+
+| 入口 | 当前状态 |
+| --- | --- |
+| Swift UIKit、SwiftUI 站内信 | 进阶 Demo 固定显示表格，框架保留独立的表格与集合 Cell 配置。Swift UIKit 普通、进阶站内信复用左滑和长按两项 Pod。默认左滑删除只显示图标，保留读屏名称。SwiftUI 工作区及三项 Pod 的 8 个运行时用例通过。 |
+| 崩溃日志 | Swift UIKit、OC 新旧以连续列表显示三条内置测试数据及独立真实日志。组删空即移除，完全为空时隐藏工具栏。样本删除按安装保存。OC 新工程由本地 Pod 提供左滑及长按扩展，旧工程编入主 target，两套 OC 通过分组、详情返回、删除、空态与重启专项。 |
+| 首页联动 | Swift UIKit 去掉第二条入口副标题，两条目的页调整明暗主题对比及长文字换行，保留原联动框架。iPhone 13 模拟器核对六个明暗画面。OC 新旧对应页面通过构建。Flutter 真实页面调整配色、换行与目录，19 项组件测试及主入口构建通过。Android 双端、RN、Vue、鸿蒙 ArkTS／仓颉的已有目录同步第二项文案，目的页依各工程盘点。 |
+| Swift UIKit 语音 | 内容从实际 GK 导航栏下开始，iOS 27.2 模拟器截图核对波形、时长及播放入口完整可见。 |
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

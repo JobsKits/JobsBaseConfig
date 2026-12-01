@@ -1,0 +1,217 @@
+name: React Native Demo build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'JobsBaseConfig@JobsRNBaseConfigDemo/**'
+      - '.github/workflows/rn-demo-build.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'JobsBaseConfig@JobsRNBaseConfigDemo/**'
+      - '.github/workflows/rn-demo-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: JobsBaseConfig@JobsRNBaseConfigDemo
+
+env:
+  NODE_VERSION: '26.13.1'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  checks:
+    name: RN install, types, catalog and Android bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the triggering revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: JobsBaseConfig@JobsRNBaseConfigDemo/package-lock.json
+
+      - name: Install locked dependencies and run the postinstall hook
+        run: npm ci --no-audit --no-fund
+
+      - name: Check types and the demo catalog
+        run: |
+          npm run typecheck
+          npm run check:catalog
+
+      - name: Bundle Android JavaScript and assets
+        run: npm run bundle:android
+
+  ios:
+    name: RN iOS Simulator Release
+    needs: checks
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      COCOAPODS_DISABLE_STATS: 'true'
+      LANG: en_US.UTF-8
+
+    steps:
+      - name: Check out the triggering revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: JobsBaseConfig@JobsRNBaseConfigDemo/package-lock.json
+
+      - name: Verify Apple build tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/rn-ci-logs"
+          {
+            df -h .
+            node --version
+            npm --version
+            pod --version
+            test -d "$DEVELOPER_DIR"
+            test "$(uname -m)" = arm64
+            xcode_version="$(xcodebuild -version)"
+            printf '%s\n' "$xcode_version"
+            test "${xcode_version%%$'\n'*}" = 'Xcode 27.2'
+            simulator_sdk="$(xcrun --sdk iphonesimulator --show-sdk-version)"
+            printf 'iPhoneSimulator SDK %s\n' "$simulator_sdk"
+            test "$simulator_sdk" = 27.2
+          } 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/toolchain.log"
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/npm.log"
+
+      - name: Generate iOS and install CocoaPods
+        run: |
+          npm run prebuild -- --platform ios --no-install 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/prebuild.log"
+          pod install --project-directory=ios 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/pods.log"
+
+      - name: Compile the unsigned Release Simulator app
+        run: |
+          df -h .
+          xcodebuild -workspace ios/JobsRNDemo.xcworkspace -scheme JobsRNDemo \
+            -configuration Release -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ci-ios ARCHS=arm64 CODE_SIGNING_ALLOWED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO build 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/xcodebuild.log"
+
+      - name: Verify and archive the iOS app
+        run: |
+          df -h .
+          app=build/ci-ios/Build/Products/Release-iphonesimulator/JobsRNDemo.app
+          test -s "$app/main.jsbundle"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.jobs.JobsRNBaseConfigDemo
+          executable="$(plutil -extract CFBundleExecutable raw "$app/Info.plist")"
+          test "$(lipo -archs "$app/$executable")" = arm64
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/JobsRNDemo.app.zip"
+
+      - name: Upload the iOS Simulator app
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-rn-ios-simulator-arm64
+          path: ${{ runner.temp }}/JobsRNDemo.app.zip
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload iOS build logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-rn-ios-build-logs
+          path: ${{ runner.temp }}/rn-ci-logs/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  android:
+    name: RN Android arm64 Debug
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out the triggering revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: JobsBaseConfig@JobsRNBaseConfigDemo/package-lock.json
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install the Expo SDK 58 Android build tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/rn-ci-logs"
+          {
+            df -h .
+            node --version
+            npm --version
+            java -version
+            sdkmanager --install 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+          } 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/toolchain.log"
+
+      - name: Install locked dependencies and generate Android
+        run: |
+          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/npm.log"
+          npm run prebuild -- --platform android --no-install 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/prebuild.log"
+
+      - name: Compile the arm64 Debug APK
+        working-directory: JobsBaseConfig@JobsRNBaseConfigDemo/android
+        run: |
+          df -h .
+          bash ./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a \
+            --no-daemon --console=plain --max-workers=3 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/gradle.log"
+
+      - name: Verify the Android APK
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          unzip -tq "$apk"
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/rn-ci-logs/apk-entries.txt"
+          grep -Fx 'lib/arm64-v8a/libreactnative.so' "$RUNNER_TEMP/rn-ci-logs/apk-entries.txt"
+
+      - name: Upload the Android Debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-rn-android-arm64-debug
+          path: JobsBaseConfig@JobsRNBaseConfigDemo/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Android build logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-rn-android-build-logs
+          path: ${{ runner.temp }}/rn-ci-logs/
+          if-no-files-found: ignore
+          retention-days: 7
