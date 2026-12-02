@@ -2,11 +2,11 @@
 
 ![Jobs倾情奉献](https://picsum.photos/1500/400 "Jobs出品，必属精品")
 
-查阅[直属项目仓库](#submodule-quick-look)及[按平台发布项目仓库链接](#platform-readme-publish)。子仓下载、关联修复与清单补缺见[Git 子模块脚本](#submodule-scripts)。
+查阅[直属项目仓库](#submodule-quick-look)。子仓下载、关联修复与清单补缺见[Git 子模块脚本](#submodule-scripts)。
 
-手机与电脑终端互发消息见 [WebSocket 局域网联调](#websocket-lan-chat)。
+运行 Demo 的设备与电脑终端互发消息见 [WebSocket 局域网联调](#websocket-lan-chat)。
 
-iPhone 真机与 iOS 模拟器自动巡检覆盖下列四套原生工程。每包独立操作本工程 App，保存步骤、截图和结果，并附零基础教程。 [OC 新工程](../JobsOCBaseConfigDemo@ByPods/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md) · [OC 老工程](./JobsBaseConfig@JobsOCBaseConfigDemo/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md) · [Swift UIKit](./JobsBaseConfig@JobsSwiftBaseConfigDemo/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md) · [SwiftUI](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)
+各工程的[自动巡检](#app-inspection)覆盖 iPhone 真机、iOS 模拟器、Android、HarmonyOS 和浏览器等实际运行目标。每个工具独立操作对应工程，保存步骤、截图和结果，并附上手说明。
 
 <strong id="markdown-toc-sync">同步后文档目录：本地 `[toc]`，提交后发布折叠目录</strong>
 
@@ -95,53 +95,34 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 维护模式补齐或新增登记时，不自动写入 `branch = main`；已有 `branch` 与缺省状态均保留。显式 `branch` 严格指定目标分支，`.` 继承直接父仓分支；未配置时跟随子仓远端默认分支。目标不存在、直接父仓分支无法确定或远端默认分支无法确定时停止。
 
-<strong id="submodule-quick-look">父子仓多平台地址速览</strong>
+<strong id="submodule-quick-look">直属项目仓库</strong>
 
-同名的兄弟子仓使用相对地址，例如：
-
-```ini
-[submodule "JobsBaseConfig@JobsOCBaseConfigDemo"]
-    path = JobsBaseConfig@JobsOCBaseConfigDemo
-    url = ../JobsOCBaseConfigDemo.git
-    branch = main
-```
-
-从下列父仓地址全新克隆、没有本地 URL 覆盖时，结果如下。前两行来自本地已配置的 [**GitHub**](https://github.com) / [**Gitee**](https://gitee.com) 远端；自建平台仅为结构示例，未部署。
-
-| 平台 | 父仓克隆地址 | 子仓解析地址 |
-| --- | --- | --- |
-| GitHub | `git@github.com:JobsKits/JobsBaseConfig.git` | `git@github.com:JobsKits/JobsOCBaseConfigDemo.git` |
-| Gitee | `git@gitee.com:JobsGo/JobsBaseConfig.git` | `git@gitee.com:JobsGo/JobsOCBaseConfigDemo.git` |
-| 自建平台，仅结构示例 | `ssh://git@git.example.com:2222/team/JobsBaseConfig.git` | `ssh://git@git.example.com:2222/team/JobsOCBaseConfigDemo.git` |
-
-`path` 是本地目录，`url` 是远端仓库位置；相对 URL 跟随父仓默认远端的平台、组织、协议与端口，前提是该平台已有对应子仓及父仓锁定的提交。已有克隆须核对默认远端和本地子模块配置，仅新增 remote 不会切换线路。
-
-以下 12 个项目是父仓的直属 Git 子模块，各自有独立历史与 README。项目名链接打开当前发布平台的代码仓库，也可点击对应的平台列直接访问。
+以下 12 个项目是父仓的直属 Git 子模块。项目名链接打开本站的代码仓库，目录名链接打开该项目的 README。
 
 <!-- jobs-readme-links:start -->
 
-| 项目仓库 | 本地目录与 README | GitHub | Gitee |
-| --- | --- | --- | --- |
-| [JobsAndroidJavaBaseConfigDemo](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo) | [`JobsBaseConfig@JobsAndroidJavaBaseConfigDemo`](./JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-android-java-base-config-demo) |
-| [JobsAndroidKotlinBaseConfigDemo](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo) | [`JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo`](./JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-android-kotlin-base-config-demo) |
-| [JobsFlutterBaseConfigDemo](https://github.com/JobsKits/JobsFlutterBaseConfigDemo) | [`JobsBaseConfig@JobsFlutterBaseConfigDemo`](./JobsBaseConfig@JobsFlutterBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsFlutterBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/JobsFlutterBaseConfigDemo) |
-| [JobsHarmonyOSArkTSBaseConfigDemo](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo) | [`JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo`](./JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-harmony-osark-tsbase-config-demo) |
-| [JobsHarmonyOSCangjieBaseConfigDemo](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo) | [`JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo`](./JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-harmony-oscangjie-base-config-demo) |
-| [JobsJavaScriptBaseConfigDemo](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo) | [`JobsBaseConfig@JobsJavaScriptBaseConfigDemo`](./JobsBaseConfig@JobsJavaScriptBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-java-script-base-config-demo) |
-| [JobsOCBaseConfigDemo](https://github.com/JobsKits/JobsOCBaseConfigDemo) | [`JobsBaseConfig@JobsOCBaseConfigDemo`](./JobsBaseConfig@JobsOCBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsOCBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/JobsOCBaseConfigDemo/tree/main) |
-| [JobsRNBaseConfigDemo](https://github.com/JobsKits/JobsRNBaseConfigDemo) | [`JobsBaseConfig@JobsRNBaseConfigDemo`](./JobsBaseConfig@JobsRNBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsRNBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-rnbase-config-demo) |
-| [JobsSwiftBaseConfigDemo](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) | [`JobsBaseConfig@JobsSwiftBaseConfigDemo`](./JobsBaseConfig@JobsSwiftBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/JobsSwiftBaseConfigDemo) |
-| [JobsSwiftUIBaseConfigDemo](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo) | [`JobsBaseConfig@JobsSwiftUIBaseConfigDemo`](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/JobsSwiftUIBaseConfigDemo) |
-| [JobsUniAppBaseConfigDemo](https://github.com/JobsKits/JobsUniAppBaseConfigDemo) | [`JobsBaseConfig@JobsUniAppBaseConfigDemo`](./JobsBaseConfig@JobsUniAppBaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsUniAppBaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-uni-app-base-config-demo) |
-| [JobsVue3BaseConfigDemo](https://github.com/JobsKits/JobsVue3BaseConfigDemo) | [`JobsBaseConfig@JobsVue3BaseConfigDemo`](./JobsBaseConfig@JobsVue3BaseConfigDemo/README.md) | [GitHub](https://github.com/JobsKits/JobsVue3BaseConfigDemo) | [Gitee](https://gitee.com/JobsGo/jobs-vue3-base-config-demo) |
+| 项目仓库 | 本地目录与 README |
+| --- | --- |
+| [JobsAndroidJavaBaseConfigDemo](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo) | [`JobsBaseConfig@JobsAndroidJavaBaseConfigDemo`](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/README.md) |
+| [JobsAndroidKotlinBaseConfigDemo](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo) | [`JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo`](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo/blob/main/README.md) |
+| [JobsFlutterBaseConfigDemo](https://github.com/JobsKits/JobsFlutterBaseConfigDemo) | [`JobsBaseConfig@JobsFlutterBaseConfigDemo`](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/blob/main/README.md) |
+| [JobsHarmonyOSArkTSBaseConfigDemo](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo) | [`JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo`](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/README.md) |
+| [JobsHarmonyOSCangjieBaseConfigDemo](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo) | [`JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo`](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/README.md) |
+| [JobsJavaScriptBaseConfigDemo](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo) | [`JobsBaseConfig@JobsJavaScriptBaseConfigDemo`](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md) |
+| [JobsOCBaseConfigDemo](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main) | [`JobsBaseConfig@JobsOCBaseConfigDemo`](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/README.md) |
+| [JobsRNBaseConfigDemo](https://github.com/JobsKits/JobsRNBaseConfigDemo) | [`JobsBaseConfig@JobsRNBaseConfigDemo`](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/README.md) |
+| [JobsSwiftBaseConfigDemo](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) | [`JobsBaseConfig@JobsSwiftBaseConfigDemo`](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/README.md) |
+| [JobsSwiftUIBaseConfigDemo](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo) | [`JobsBaseConfig@JobsSwiftUIBaseConfigDemo`](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/blob/main/README.md) |
+| [JobsUniAppBaseConfigDemo](https://github.com/JobsKits/JobsUniAppBaseConfigDemo) | [`JobsBaseConfig@JobsUniAppBaseConfigDemo`](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/README.md) |
+| [JobsVue3BaseConfigDemo](https://github.com/JobsKits/JobsVue3BaseConfigDemo) | [`JobsBaseConfig@JobsVue3BaseConfigDemo`](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md) |
 
 <!-- jobs-readme-links:end -->
 
-其中 Android、HarmonyOS、JavaScript、RN、uni-app 和 Vue 3 共 8 个子仓在两端的仓名不同。`.gitmodules` 为这 8 个子仓登记 GitHub HTTPS 地址，从任一父仓远端克隆时都默认从 GitHub 获取。若需从 Gitee 获取，可将右列仓库的克隆地址写入父仓的 `git config --local submodule.<本地目录名>.url <镜像地址>`，再检出对应子模块。这 8 个子模块首次登记时使用 `main` 上的空提交，实际检出版本以当前父仓的 gitlink 为准。OC 此处链接到 `main` 分支，与父仓登记的工程版本对应。
+<strong id="submodule-clone-addresses">子模块克隆地址</strong>
 
-<strong id="platform-readme-publish">按平台发布项目仓库链接</strong>
+同一命名空间下的同名兄弟仓可使用相对地址。从 `https://github.com/JobsKits/JobsBaseConfig.git` 克隆时，配置中的 `../JobsOCBaseConfigDemo.git` 解析到 `https://github.com/JobsKits/JobsOCBaseConfigDemo.git`，该目录检出 OC 项目的 `main` 分支。
 
-本地 `main` 的项目名使用 GitHub 链接。GitHub 沿用 `git push GitHub main`。父仓 [README 链接过滤器](./.jobs-readme-links/README.md) 在 Gitee 发布时生成单独的提交，使用表中实际 Gitee 地址替换项目名链接，并更新 `码云/main`。两边的项目链接对应不同提交，仍共用一个本地开发分支。
+`.gitmodules` 也可以登记完整克隆地址。它决定初始下载线路，项目表用于本站浏览。若需要改用本站子仓下载，在父仓设置 `git config --local submodule.<本地目录名>.url <本站克隆地址>`，然后检出对应子模块。目标子仓须包含父仓 gitlink 锁定的提交。
 
 ## 一、项目白皮书 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -149,20 +130,20 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 > 程序员是一个高消耗的职业，除了日常基本的业务开发以外，新事物的不断涌现也需要持续性的学习，所以是一件非常消耗精力的事；而且由于长期的高压、高情绪、熬夜，**会打乱人体内正常的内分泌节奏**，大概率也会逐渐的引发各种职业疾病。业内普遍认为程序员的**黄金年龄在25～35周岁**。那么，还是希望，在我们（亦或者是暂时性的）离开这个行业的时候，一定要为自己或者后人，留下点什么，算是这么多年的一个工作总结。此外，能最大化的辅助人，帮助其在极短的时间内去：<u>回忆/上手/学习/实验</u>这个编程语言下的工程项目。所以，此项目就一定是要结合商业需求去务实拓展，解决当前痛点。
 
-跨端工程状态、OC 新工程与 Swift UIKit 双基准、本地包与源码可见性见[大前端 Demo 聚合与本地公共包巡检](<./项目相关报告/大前端 Demo 聚合与本地公共包巡检.md>)。
+跨端工程状态、OC `byPods` 分支与 Swift UIKit 双基准、本地包与源码可见性见[大前端 Demo 聚合与本地公共包巡检](<./项目相关报告/大前端 Demo 聚合与本地公共包巡检.md>)。
 
 * 此项目名下管理了：
   * [**Flutter**](https://flutter.dev/)@[实例代码工程项目](https://github.com/JobsKits/JobsFlutterBaseConfigDemo)
-  * [**Objc**]()@[实例代码工程项目](https://github.com/JobsKits/JobsOCBaseConfigDemo)
+  * **Objective-C** · [`main` 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main) · [`byPods` 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods)
   * [**Swift**]()@[实例代码工程项目](https://github.com/JobsKits/JobsSwiftBaseConfigDemo)
-  * [**React Native**](https://reactnative.dev/)@[RN Demo 工程](./JobsBaseConfig@JobsRNBaseConfigDemo/README.md) · [Swift UIKit 对齐盘点](<./JobsBaseConfig@JobsRNBaseConfigDemo/项目相关报告/RN App 骨架资产盘点.md>) · [编译回归](./.github/workflows/rn-demo-build.yml)
-  * [**JavaScript**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)@[独立 Web Demo 工程](./JobsBaseConfig@JobsJavaScriptBaseConfigDemo/README.md) · [资产盘点](<./JobsBaseConfig@JobsJavaScriptBaseConfigDemo/项目相关报告/JavaScript App 骨架资产盘点.md>) · [编译回归](./.github/workflows/web-demo-build.yml)
-  * [**Vue 3**](https://cn.vuejs.org/)@[独立 Web Demo 工程](./JobsBaseConfig@JobsVue3BaseConfigDemo/README.md) · [资产盘点](<./JobsBaseConfig@JobsVue3BaseConfigDemo/项目相关报告/Vue 3 App 骨架资产盘点.md>) · [编译回归](./.github/workflows/web-demo-build.yml)
-  * [**Vue 3 + uni-app**](https://uniapp.dcloud.net.cn/)@[uni-app Demo 工程](./JobsBaseConfig@JobsUniAppBaseConfigDemo/README.md) · [Swift UIKit 对齐盘点](<./JobsBaseConfig@JobsUniAppBaseConfigDemo/项目相关报告/uni-app App 骨架资产盘点.md>) · [编译回归](./.github/workflows/uni-app-demo-build.yml)
-  * [**Android Java**](https://developer.android.com/)@[独立 Java Demo 工程](./JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/README.md) · [编译回归](./.github/workflows/android-native-demo-build.yml)
-  * [**Android Kotlin**](https://developer.android.com/kotlin)@[独立 Kotlin Demo 工程](./JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/README.md) · [编译回归](./.github/workflows/android-native-demo-build.yml)
-  * [**HarmonyOS ArkTS**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/start-with-ets-stage/)@[独立 ArkTS Demo 工程](./JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/README.md) · [编译回归](./.github/workflows/harmony-native-demo-build.yml)
-  * [**HarmonyOS 仓颉**](https://developer.huawei.com/consumer/cn/cangjie)@[独立仓颉 Demo 工程](./JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/README.md) · [编译回归](./.github/workflows/harmony-native-demo-build.yml)
+  * [**React Native**](https://reactnative.dev/)@[RN Demo 工程](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/README.md) · [Swift UIKit 对齐盘点](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/%E9%A1%B9%E7%9B%AE%E7%9B%B8%E5%85%B3%E6%8A%A5%E5%91%8A/RN%20App%20%E9%AA%A8%E6%9E%B6%E8%B5%84%E4%BA%A7%E7%9B%98%E7%82%B9.md) · [编译回归](./.github/workflows/rn-demo-build.yml)
+  * [**JavaScript**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)@[独立 Web Demo 工程](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md) · [资产盘点](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/%E9%A1%B9%E7%9B%AE%E7%9B%B8%E5%85%B3%E6%8A%A5%E5%91%8A/JavaScript%20App%20%E9%AA%A8%E6%9E%B6%E8%B5%84%E4%BA%A7%E7%9B%98%E7%82%B9.md) · [编译回归](./.github/workflows/web-demo-build.yml)
+  * [**Vue 3**](https://cn.vuejs.org/)@[独立 Web Demo 工程](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md) · [资产盘点](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/%E9%A1%B9%E7%9B%AE%E7%9B%B8%E5%85%B3%E6%8A%A5%E5%91%8A/Vue%203%20App%20%E9%AA%A8%E6%9E%B6%E8%B5%84%E4%BA%A7%E7%9B%98%E7%82%B9.md) · [编译回归](./.github/workflows/web-demo-build.yml)
+  * [**Vue 3 + uni-app**](https://uniapp.dcloud.net.cn/)@[uni-app Demo 工程](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/README.md) · [Swift UIKit 对齐盘点](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/%E9%A1%B9%E7%9B%AE%E7%9B%B8%E5%85%B3%E6%8A%A5%E5%91%8A/uni-app%20App%20%E9%AA%A8%E6%9E%B6%E8%B5%84%E4%BA%A7%E7%9B%98%E7%82%B9.md) · [编译回归](./.github/workflows/uni-app-demo-build.yml)
+  * [**Android Java**](https://developer.android.com/)@[独立 Java Demo 工程](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/android-native-demo-build.yml)
+  * [**Android Kotlin**](https://developer.android.com/kotlin)@[独立 Kotlin Demo 工程](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/android-native-demo-build.yml)
+  * [**HarmonyOS ArkTS**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/start-with-ets-stage/)@[独立 ArkTS Demo 工程](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/harmony-native-demo-build.yml)
+  * [**HarmonyOS 仓颉**](https://developer.huawei.com/consumer/cn/cangjie)@[独立仓颉 Demo 工程](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/harmony-native-demo-build.yml)
 
 ## 二、<span id="submodule-scripts">Git 子模块脚本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -229,23 +210,36 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 | 项目 | 适配落点 | 本轮验证 | 详细说明 |
 | --- | --- | --- | --- |
-| OC | 根列表与欢迎页随窗口重排；自绘 TabBar 逐边安全区与子页面额外 inset；本地图片渲染接收调用方 trait | `9b4d5156` 的 [完整构建工作流](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/40054135112)成功：iOS 27.1 Simulator 完整主 App 构建、打包上传及下载 App 摘要、身份与 SDK 核验通过 | [OC README](./JobsBaseConfig@JobsOCBaseConfigDemo/README.md) |
-| Swift | 登录表单、朋友圈高度缓存、发布网格、抽屉及自绘栏按所属视图更新；密度变化刷新图像 | `80e7ec2f` 的 [完整工作流](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/actions/runs/40049391857)成功：64 个自建 Pod、主 App / 测试包构建与 27 项 hosted 回归通过，0 失败；下载 App 摘要、身份及 SDK 27.1 核验通过 | [Swift README](./JobsBaseConfig@JobsSwiftBaseConfigDemo/README.md) |
-| SwiftUI | 使用系统场景与导航容器；浮钮遵循当前安全区；动画 / 分页在矮窗口可滚动，Popover 宽度可收缩 | `17c8bba` 的 [完整工作流](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/actions/runs/40050717252)成功：iOS 27.1 SDK，Debug / Release 完整 App 构建、上传及下载 App 摘要、身份与 SDK 核验通过 | [SwiftUI README](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/README.md#iphone-duo) |
-| Flutter | 三种 Runner 动态布局及逐边 SafeArea；保留框架 metrics 回调；轮播、弹层、WebView 读取局部空间 | `76f0614` 的 [完整工作流](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/actions/runs/40049224954)成功：明确范围的分析、21 项回归、iOS 27.1 Simulator 完整构建与下载 App 核验通过 | [Flutter README](./JobsBaseConfig@JobsFlutterBaseConfigDemo/README.md) |
+| OC `main` | 根列表与欢迎页随窗口重排；自绘 TabBar 逐边安全区与子页面额外 inset；本地图片渲染接收调用方 trait | `9b4d5156` 的 [完整构建工作流](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/40054135112)成功：iOS 27.1 Simulator 完整主 App 构建、打包上传及下载 App 摘要、身份与 SDK 核验通过 | [OC README](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/README.md) |
+| Swift | 登录表单、朋友圈高度缓存、发布网格、抽屉及自绘栏按所属视图更新；密度变化刷新图像 | `80e7ec2f` 的 [完整工作流](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/actions/runs/40049391857)成功：64 个自建 Pod、主 App / 测试包构建与 27 项 hosted 回归通过，0 失败；下载 App 摘要、身份及 SDK 27.1 核验通过 | [Swift README](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/README.md) |
+| SwiftUI | 使用系统场景与导航容器；浮钮遵循当前安全区；动画 / 分页在矮窗口可滚动，Popover 宽度可收缩 | `17c8bba` 的 [完整工作流](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/actions/runs/40050717252)成功：iOS 27.1 SDK，Debug / Release 完整 App 构建、上传及下载 App 摘要、身份与 SDK 核验通过 | [SwiftUI README](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/blob/main/README.md#iphone-duo) |
+| Flutter | 三种 Runner 动态布局及逐边 SafeArea；保留框架 metrics 回调；轮播、弹层、WebView 读取局部空间 | `76f0614` 的 [完整工作流](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/actions/runs/40049224954)成功：明确范围的分析、21 项回归、iOS 27.1 Simulator 完整构建与下载 App 核验通过 | [Flutter README](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/blob/main/README.md) |
 
-Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入和请求状态保持，见其 [README](./JobsBaseConfig@JobsSwiftBaseConfigDemo/my_flutter/README.md)。
+Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入和请求状态保持，见其 [README](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/my_flutter/README.md)。
 
-GitHub 验收记录更新于 2026-10-24；只对表中精确提交与运行负责，不把工作区中其他任务的未提交改动算作已经通过。OC 的 [协议图工作流](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/40049466303)也已成功。Duo 完整姿态交互仍待可用环境验收：前轮模拟器启动报 `Data Migration Failed`，构建和自动回归不能替代闭合、半折、展开及左右分屏的实际操作。
+验收记录更新于 2026-10-24，对应表中所列提交和运行。OC `main` 分支的[协议图工作流](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/40049466303)也已成功。Duo 完整姿态交互仍待可用环境验收。前轮模拟器启动报 `Data Migration Failed`，闭合、半折、展开及左右分屏需要实际操作验收。
 
 验证记录与未处理边界以各子仓 README 为准。第三方、供应商、生成源码和他人署名文件保持原样；无调用方上下文的历史全局尺寸 / 渲染入口仍有兼容边界，不能据此宣称全仓已消除屏幕假设。折痕保留区、自定义铰链交互、相机双屏、App Store 截图与上架不属于基础动态布局的验收结果。
 
 ## 四、<span id="websocket-lan-chat">WebSocket 局域网联调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-OC 新工程、OC 老工程、Swift UIKit 的「WebSocket 双向通信」和 Flutter iOS 的「双向网络通信」在页面显示固定的只读地址 `ws://192.168.1.15:8765`。让 iPhone 和 Mac 连入可互访的同一 Wi‑Fi，在 Mac 启动下列任一终端工具，确认终端显示相同地址，然后在手机点「连接」。Flutter 其他平台仍可在 Demo 内填写用于实验的 WebSocket 地址。
+让运行 Demo 的设备与 Mac 加入可互访的局域网。在 Mac 启动一个终端工具，确认看到本次的 `ws://主机:端口`，再从相应 Demo 连接。终端显示客户端发送的文字，在终端输入一行并回车可回复客户端。
 
-- [OC 老工程工具](./JobsBaseConfig@JobsOCBaseConfigDemo/tools/【MacOS】websocket_chat.command/README.md)
-- [OC 新工程工具](../JobsOCBaseConfigDemo@ByPods/tools/【MacOS】websocket_chat.command/README.md)
-- [Swift UIKit 工程工具](./JobsBaseConfig@JobsSwiftBaseConfigDemo/tools/【MacOS】websocket_chat.command/README.md)
+- 终端入口 · [OC `main` 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/tools/%E3%80%90MacOS%E3%80%91websocket_chat.command/README.md) · [OC `byPods` 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/tools/%E3%80%90MacOS%E3%80%91websocket_chat.command/README.md) · [Swift UIKit](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/tools/%E3%80%90MacOS%E3%80%91websocket_chat.command/README.md)
+- 固定地址的客户端 · OC `main`、OC `byPods`、Swift UIKit 及 Flutter iOS 使用 `ws://192.168.1.15:8765`。Flutter 其它运行目标可以填写地址。
+- 可配置地址的客户端 · [SwiftUI](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/blob/main/README.md) · [React Native](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/README.md) · [Android Java](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/README.md#websocket-chat) · [Android Kotlin](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo/blob/main/README.md#websocket-chat) · [HarmonyOS ArkTS](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/README.md#websocket-chat) · [HarmonyOS 仓颉](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/README.md#websocket-chat)
+- 浏览器客户端 · [JavaScript](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md#websocket-chat) · [Vue 3](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md#websocket-chat) · [uni-app H5](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/README.md#websocket-chat)。HTTP 开发页可以使用局域网明文 `ws://`，HTTPS 页面需要可用的 `wss://` 服务。
+
+## 五、<span id="app-inspection">各工程自动巡检</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+巡检由各子仓独立启动。按工程选择 iPhone 真机、iOS 模拟器、Android 设备、HarmonyOS 目标或浏览器，保存实际执行步骤、截图与结果。可用目标和安装前提见对应工程的上手说明。
+
+| 工程 | 巡检入口与范围 |
+| --- | --- |
+| OC `main`、OC `byPods`、Swift UIKit、SwiftUI | [OC `main`](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/ScriptsByPods/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E7%9B%B8%E5%85%B3%E8%84%9A%E6%9C%AC/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [OC `byPods`](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/ScriptsByPods/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E7%9B%B8%E5%85%B3%E8%84%9A%E6%9C%AC/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [Swift UIKit](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/ScriptsByDevTools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [SwiftUI](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/blob/main/ScriptsByDevTools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md#websocket-inspection)。使用各自的 iPhone 真机和 iOS 模拟器巡检包。 |
+| Flutter、React Native | [Flutter](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/blob/main/docs/%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C%E5%AE%A4.md#websocket-inspection) · [React Native](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/Tests/Inspection/README.md)。走原生应用入口，检查 WebSocket 双向通信。运行平台按各工程的工具和可用目标选择。 |
+| Android Java、Android Kotlin | [Java](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/tools/inspect_app.py/README.md) · [Kotlin](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo/blob/main/tools/inspect_app.py/README.md)。在所选设备启动已安装的 App，读取可见界面、保存截图并写入结果。 |
+| HarmonyOS ArkTS、HarmonyOS 仓颉 | [ArkTS](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/Tools/inspect_app.py/README.md) · [仓颉](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/Tools/inspect_app.py/README.md)。使用 HDC 启动应用，保存组件树、截图和结果。 |
+| JavaScript、Vue 3、uni-app H5 | [JavaScript](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md#websocket-chat) · [Vue 3](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md#websocket-chat) · [uni-app H5](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/README.md#websocket-chat)。在浏览器验证首页、WebSocket 联调和断开，保存截图和 JSON 结果。 |
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

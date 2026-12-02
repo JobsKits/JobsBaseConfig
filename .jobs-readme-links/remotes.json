@@ -1,0 +1,15 @@
+{
+  "JobsBaseConfig": "https://gitee.com/JobsGo/JobsBaseConfig",
+  "JobsAndroidJavaBaseConfigDemo": "https://gitee.com/JobsGo/jobs-android-java-base-config-demo",
+  "JobsAndroidKotlinBaseConfigDemo": "https://gitee.com/JobsGo/jobs-android-kotlin-base-config-demo",
+  "JobsFlutterBaseConfigDemo": "https://gitee.com/JobsGo/JobsFlutterBaseConfigDemo",
+  "JobsHarmonyOSArkTSBaseConfigDemo": "https://gitee.com/JobsGo/jobs-harmony-osark-tsbase-config-demo",
+  "JobsHarmonyOSCangjieBaseConfigDemo": "https://gitee.com/JobsGo/jobs-harmony-oscangjie-base-config-demo",
+  "JobsJavaScriptBaseConfigDemo": "https://gitee.com/JobsGo/jobs-java-script-base-config-demo",
+  "JobsOCBaseConfigDemo": "https://gitee.com/JobsGo/JobsOCBaseConfigDemo",
+  "JobsRNBaseConfigDemo": "https://gitee.com/JobsGo/jobs-rnbase-config-demo",
+  "JobsSwiftBaseConfigDemo": "https://gitee.com/JobsGo/JobsSwiftBaseConfigDemo",
+  "JobsSwiftUIBaseConfigDemo": "https://gitee.com/JobsGo/JobsSwiftUIBaseConfigDemo",
+  "JobsUniAppBaseConfigDemo": "https://gitee.com/JobsGo/jobs-uni-app-base-config-demo",
+  "JobsVue3BaseConfigDemo": "https://gitee.com/JobsGo/jobs-vue3-base-config-demo"
+}

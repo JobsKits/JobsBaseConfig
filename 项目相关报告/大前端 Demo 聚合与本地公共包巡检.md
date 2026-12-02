@@ -35,7 +35,7 @@
 | React Native | 118／2／43 | 6 个 npm workspace 包。五组数据库基于 Expo SQLite，CONNECT、TRACE 和部分原生设备能力待适配。 [路由对照](<../JobsBaseConfig@JobsRNBaseConfigDemo/项目相关报告/RN 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsRNBaseConfigDemo/package.json) |
 | uni-app | 117／2／44 | 3 个 npm workspace 包。数据库示例走 uni 本地存储，H5、微信小程序和离线 App 的能力及验证分别登记。 [路由对照](<../JobsBaseConfig@JobsUniAppBaseConfigDemo/项目相关报告/uni-app 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsUniAppBaseConfigDemo/package.json) |
 | Vue 3 | 117／2／44 | 3 个 npm workspace 包。数据库示例走 localStorage，跨域请求受 HTTPS、CORS 和浏览器方法限制。 [路由对照](<../JobsBaseConfig@JobsVue3BaseConfigDemo/项目相关报告/Vue 3 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsVue3BaseConfigDemo/package.json) |
-| 原生 JavaScript | 22／45／96 | 1 个 npm workspace 包。头像、WebSocket、手写板、双风格认证等仍待移植。 [路由对照](<../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/项目相关报告/JavaScript 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/package.json) |
+| 原生 JavaScript | 22／45／96（基线） | 1 个 npm workspace 包。WebSocket 已接入浏览器目录并通过实际联调，见下文。头像、手写板、双风格认证等按现行路由表核对。 [路由对照](<../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/项目相关报告/JavaScript 路由对照表.md>) · [包声明](../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/package.json) |
 | Android Java | 104／6／53 | `:app → :shell,:demos`，`:demos → :jobsui`。五个同名数据库入口目前由 Android SQLite helper 分文件演示。 [路由对照](<../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/项目相关报告/Android 路由对照表.md>) · [Gradle 模块](../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/settings.gradle) |
 | Android Kotlin | 104／6／53 | 同样使用本地 Gradle 模块。两工程 `jobsui/src` 当前逐文件相同，各自维护了物理副本。AppDoor 宿主示例的密码下限已出现 Java 4、Kotlin 6 的差异，基准行为需同表核对。 [路由对照](<../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/项目相关报告/Android 路由对照表.md>) · [Gradle 模块](../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/settings.gradle) |
 | HarmonyOS ArkTS | 50／0／113 | 通过本地 `file:` 消费 HAR。48 个既有实验之外，头像和认证已有实际入口，原路由报告仍显示 48／0／115。目录中的数据库示例目前以 Preferences 演示。 [路由对照](<../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/项目相关报告/HarmonyOS 路由对照表.md>) · [路由分发](../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/entry/src/main/ets/pages/Index.ets) |
@@ -101,5 +101,18 @@ Swift UIKit 五项、SwiftUI 四项、OC 新旧共十项、JobsIM 两项模拟�
 | 崩溃日志 | Swift UIKit、OC 新旧以连续列表显示三条内置测试数据及独立真实日志。组删空即移除，完全为空时隐藏工具栏。样本删除按安装保存。OC 新工程由本地 Pod 提供左滑及长按扩展，旧工程编入主 target，两套 OC 通过分组、详情返回、删除、空态与重启专项。 |
 | 首页联动 | Swift UIKit 去掉第二条入口副标题，两条目的页调整明暗主题对比及长文字换行，保留原联动框架。iPhone 13 模拟器核对六个明暗画面。OC 新旧对应页面通过构建。Flutter 真实页面调整配色、换行与目录，19 项组件测试及主入口构建通过。Android 双端、RN、Vue、鸿蒙 ArkTS／仓颉的已有目录同步第二项文案，目的页依各工程盘点。 |
 | Swift UIKit 语音 | 内容从实际 GK 导航栏下开始，iOS 27.2 模拟器截图核对波形、时长及播放入口完整可见。 |
+
+## 八、<span id="inspection-and-websocket-20261201">自动巡检与 WebSocket 联调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+内网终端继续使用 WebSocket 文本协议。新增运行入口保存各自的步骤、截图与结果。实际目标验证分列如下。
+
+| 工程 | 入口、地址和运行 | 本轮验证 |
+| --- | --- | --- |
+| JavaScript、Vue 3、uni-app H5 | 功能目录的「WebSocket 双向通信」。浏览器选用当前页面的主机并可手工改 URL，运行状态随当前页面会话。各仓 `npm run automation` 产出截图和 JSON。 | 各有五项 Chrome 巡检通过，与原 Dart 终端真实双向收发并断开。JS、Vue 3 生产构建及 uni-app H5／微信小程序／App 编译通过。小程序和 App 的浏览器巡检不在本轮。 |
+| Android Java、Android Kotlin | 功能实验室的 WebSocket 条目，可编辑本轮地址。独立 ADB 巡检启动已安装的应用，保存截图、界面树和结果。 | 两套均通过 Debug APK、Lint、模拟器启动巡检及与原 Dart 终端双向收发。通信实测使用 ADB 临时端口转发，物理 Wi-Fi 待验。 |
+| HarmonyOS ArkTS、HarmonyOS 仓颉 | 功能实验室的 WebSocket 条目，按本轮地址连接。ArkTS 使用系统 WebSocket，仓颉宿主使用其随包网页。独立 HDC 巡检保存组件树、截图和结果。 | ArkTS unsigned HAP 构建通过。仓颉随包聊天逻辑和原 Dart 终端的文本往返通过，HAP 缺授权仓颉插件。两套 HDC 通过正常与失败夹具，实际目标运行待验。 |
+| SwiftUI | 新的 WebSocket 条目、可编辑地址和 iOS 本地网络权限。沿用已有巡检工具的独立 WebSocket 专项。 | iPhone 17 Pro / iOS 27.2 模拟器两场景通过，含实际 WebSocket 握手、发收和主动断开。真机待验。 |
+| Flutter | 「网络与存储 → 双向网络通信」。iOS 默认固定地址保留，其他目标继续可填地址。独立集成测试使用回环服务。 | macOS 实际运行，三步通信与三张截图通过。iOS 本轮未运行该专项。 |
+| React Native | 现有 WebSocket 条目支持编辑地址。Dart 与 Maestro 专项记录 JUnit、服务日志和截图。 | 双端 Metro 打包、类型检查和目录检查通过。巡检编排已用夹具验证，Maestro 原生执行待验。 |
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

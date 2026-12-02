@@ -6,34 +6,73 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const mainRef = 'refs/heads/main';
-const giteeRemote = '码云';
-const publicationMessage = 'Publish Gitee README links';
+const manifestPath = '.jobs-readme-links/remotes.json';
+const sourceVariable = 'JOBS_README_LINKS_SOURCE';
+const legacyMessage = 'Publish Gitee README links';
+const publicationMessage = 'Publish Gitee README';
 const tableStart = '<!-- jobs-readme-links:start -->';
 const tableEnd = '<!-- jobs-readme-links:end -->';
-const projectRow = /^(\| \[(Jobs\w+)\]\()(https:\/\/[^)]+)(\) \| \[`JobsBaseConfig@\2`\]\(\.\/JobsBaseConfig@\2\/README\.md\) \| \[GitHub\]\((https:\/\/github\.com\/[^)]+)\) \| \[Gitee\]\((https:\/\/gitee\.com\/[^)]+)\) \|\r?)$/;
+const projectRow = /^\| \[(Jobs\w+)\]\(https:\/\/github\.com\/JobsKits\/\1(?:\/tree\/main)?\) \| \[`JobsBaseConfig@\1`\]\(https:\/\/github\.com\/JobsKits\/\1\/blob\/main\/README\.md\) \|\r?$/;
+const legacyRow = /^(\| \[(Jobs\w+)\]\()(https:\/\/[^)]+)(\) \| \[`JobsBaseConfig@\2`\]\(\.\/JobsBaseConfig@\2\/README\.md\) \| \[GitHub\]\((https:\/\/github\.com\/[^)]+)\) \| \[Gitee\]\((https:\/\/gitee\.com\/[^)]+)\) \|\r?)$/;
 
-function render(markdown, platform) {
+function projectTable(markdown) {
   const [before, rest, ...extraStarts] = markdown.split(tableStart);
   const [table, after, ...extraEnds] = (rest ?? '').split(tableEnd);
   if (after === undefined || before.includes(tableEnd) || extraStarts.length || extraEnds.length) {
     throw new Error('README 需要一对项目链接表标记。');
   }
+  return { before, table, after };
+}
 
-  const projects = new Set();
-  const rendered = table.split('\n').map((line) => {
+function renderLegacyGitee(markdown) {
+  const { before, table, after } = projectTable(markdown);
+  const projected = table.split('\n').map((line) => {
     if (!line.startsWith('| [')) return line;
-
-    const row = projectRow.exec(line);
-    if (!row || projects.has(row[2])) throw new Error(`项目链接行有误：${line}`);
-
-    const [, prefix, name, , suffix, github, gitee] = row;
-    projects.add(name);
-    const link = platform === 'gitee' ? gitee : github;
-    return `${prefix}${link}${suffix}`;
+    const row = legacyRow.exec(line);
+    if (!row) throw new Error('无法核对上一版 Gitee 项目表。');
+    return row[1] + row[6] + row[4];
   }).join('\n');
-  if (!projects.size) throw new Error('README 项目链接表为空。');
+  return before + tableStart + projected + tableEnd + after;
+}
 
-  return `${before}${tableStart}${rendered}${tableEnd}${after}`;
+function readManifest(source) {
+  const input = source ? git(['show', `${source}:${manifestPath}`]) : readFileSync(join(root, manifestPath), 'utf8');
+  return JSON.parse(input);
+}
+
+function render(markdown, platform, repos) {
+  const { table } = projectTable(markdown);
+  const projects = new Set();
+  for (const line of table.trim().split(/\r?\n/).slice(2)) {
+    const row = projectRow.exec(line);
+    if (!row || projects.has(row[1]) || !Object.hasOwn(repos, row[1])) {
+      throw new Error(`项目表仅接受一个项目链接和一个 README 链接，核对这一行：${line}`);
+    }
+    projects.add(row[1]);
+  }
+  if (!projects.size || projects.size !== Object.keys(repos).length - 1) {
+    throw new Error('README 项目表和仓库映射数量不一致。');
+  }
+  if (/(?:gitee|码云)/i.test(markdown)) {
+    throw new Error('编辑版 README 只能引用 GitHub，Gitee 地址请写入仓库映射。');
+  }
+  if (platform === 'github') return markdown;
+
+  const result = markdown
+    .replace(/ · \[编译回归\]\(\.\/\.github\/workflows\/[^)]+\)/g, '')
+    .replace(/\[([^\]]+)\]\(https:\/\/github\.com\/JobsKits\/[^/]+\/actions\/runs\/\d+\)/g, '$1')
+    .replace(/https:\/\/github\.com\/JobsKits\/([\w.-]+)/g, (url, repository) => {
+      const name = repository.replace(/\.git$/, '');
+      const target = repos[name];
+      if (!Object.hasOwn(repos, name) || !/^https:\/\/gitee\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(target)) {
+        throw new Error(`缺少有效的 Gitee 仓库地址：${url}`);
+      }
+      return repository.endsWith('.git') ? `${target}.git` : target;
+    });
+  if (/github|jobskits/i.test(result)) {
+    throw new Error('Gitee 版 README 仍包含 GitHub 内容，请修正源文档或更新转换规则。');
+  }
+  return result;
 }
 
 function git(args, { input, env = process.env, allowMissing = false, inherit = false } = {}) {
@@ -69,21 +108,57 @@ function readmeMode(commit) {
 
 function previousPublicationSource(previous) {
   const [commit, source] = git(['rev-list', '--parents', '-n', '1', previous]).trim().split(' ');
-  if (commit !== previous || !source || git(['show', '-s', '--format=%s', previous]).trim() !== publicationMessage) {
-    return null;
-  }
+  if (commit !== previous || !source) return null;
+  const message = git(['show', '-s', '--format=%s', previous]).trim();
+  if (message !== publicationMessage && message !== legacyMessage) return null;
 
   const paths = git(['diff-tree', '--no-commit-id', '--name-only', '-r', source, previous]).trim();
   if (paths !== 'README.md' || readmeMode(source) !== readmeMode(previous)) return null;
-  return readme(previous) === render(readme(source), 'gitee') ? source : null;
+  try {
+    const expected = message === legacyMessage
+      ? renderLegacyGitee(readme(source))
+      : render(readme(source), 'gitee', readManifest(source));
+    return readme(previous) === expected ? source : null;
+  } catch {
+    return null;
+  }
 }
 
-function publishGitee(dryRun, useHttps) {
+function filteredBlob(source, markdown, platform, env = process.env) {
+  const attribute = git([`--attr-source=${source}`, 'check-attr', 'filter', '--', 'README.md'], { env }).trim();
+  if (attribute !== 'README.md: filter: jobs-readme-links') {
+    throw new Error('请在提交中保留根 README.md 的 Git 过滤器属性。');
+  }
+  return git([
+    `--attr-source=${source}`,
+    '-c', `filter.jobs-readme-links.clean=node ./.jobs-readme-links/ReadmeLinks.mjs clean ${platform}`,
+    '-c', 'filter.jobs-readme-links.required=true',
+    'hash-object', '-w', '--path=README.md', '--stdin',
+  ], { env: { ...env, [sourceVariable]: source }, input: markdown }).trim();
+}
+
+function push(target, commit, dryRun) {
+  const args = ['push', '--no-follow-tags', '--recurse-submodules=no'];
+  if (dryRun) args.push('--dry-run');
+  git([...args, '--', target, `${commit}:${mainRef}`], { inherit: true });
+}
+
+function publish(platform, dryRun, useHttps) {
   const source = git(['rev-parse', '--verify', mainRef]).trim();
   const markdown = readme(source);
-  if (markdown !== render(markdown, 'github')) throw new Error('请先将本地 main 的项目主链接统一为 GitHub 并提交。');
+  const mode = readmeMode(source);
+  const repos = readManifest(source);
+  const output = render(markdown, platform, repos);
+  if (platform === 'github') {
+    const blob = filteredBlob(source, markdown, platform);
+    if (blob !== git(['rev-parse', `${source}:README.md`]).trim()) {
+      throw new Error('本地 main 的 README 与 GitHub 过滤结果不同，请重新暂存并提交。');
+    }
+    push('GitHub', source, dryRun);
+    return;
+  }
 
-  const urls = git(['remote', 'get-url', '--push', '--all', giteeRemote]).trim().split('\n');
+  const urls = git(['remote', 'get-url', '--push', '--all', '码云']).trim().split('\n');
   if (urls.length !== 1 || !urls[0]) throw new Error('码云须配置唯一的推送地址。');
   let [url] = urls;
   if (useHttps) {
@@ -101,7 +176,7 @@ function publishGitee(dryRun, useHttps) {
     if (!previousSource || !isAncestor(previousSource, source)) {
       throw new Error('码云 main 含独立提交。请先处理远端改动再发布。');
     }
-    if (previousSource === source) {
+    if (previousSource === source && readme(previous) === output) {
       console.log(`码云 main 已发布此版本 ${previous}`);
       return;
     }
@@ -112,22 +187,15 @@ function publishGitee(dryRun, useHttps) {
   try {
     const env = { ...process.env, GIT_INDEX_FILE: join(temporary, 'index') };
     git(['read-tree', source], { env });
-    const blob = git([
-      `--attr-source=${source}`,
-      '-c', 'filter.jobs-readme-links.clean=node ./.jobs-readme-links/ReadmeLinks.mjs clean gitee',
-      '-c', 'filter.jobs-readme-links.required=true',
-      'hash-object', '-w', '--path=README.md', '--stdin',
-    ], { env, input: markdown }).trim();
-    const expected = git(['hash-object', '--stdin'], { input: render(markdown, 'gitee') }).trim();
+    const blob = filteredBlob(source, markdown, platform, env);
+    const expected = git(['hash-object', '--stdin'], { input: output }).trim();
     if (blob !== expected) throw new Error('README Git 过滤结果与 Gitee 预览不一致。');
 
-    git(['update-index', '--cacheinfo', `${readmeMode(source)},${blob},README.md`], { env });
+    git(['update-index', '--cacheinfo', `${mode},${blob},README.md`], { env });
     const tree = git(['write-tree'], { env }).trim();
     const commit = git(['commit-tree', tree, ...parents, '-m', publicationMessage]).trim();
     console.log(`本地 main ${source}\nGitee 发布提交 ${commit}`);
-    const args = ['push', '--no-follow-tags', '--recurse-submodules=no'];
-    if (dryRun) args.push('--dry-run');
-    git([...args, '--', url, `${commit}:${mainRef}`], { inherit: true });
+    push(url, commit, dryRun);
   } finally {
     rmSync(temporary, { recursive: true, force: true });
   }
@@ -136,17 +204,21 @@ function publishGitee(dryRun, useHttps) {
 try {
   const args = process.argv.slice(2);
   const [action, option] = args;
+  const usage = '用法：ReadmeLinks.mjs preview <github|gitee>、push-github [--dry-run] 或 push-gitee [--dry-run] [--https]';
   if (args.length === 2 && (action === 'preview' || action === 'clean') && ['github', 'gitee'].includes(option)) {
     const input = action === 'clean' ? 0 : join(root, 'README.md');
-    process.stdout.write(render(readFileSync(input, 'utf8'), option));
-  } else if (action === 'push-gitee') {
+    const source = action === 'clean' ? process.env[sourceVariable] : undefined;
+    process.stdout.write(render(readFileSync(input, 'utf8'), option, readManifest(source)));
+  } else if (action === 'push-github' || action === 'push-gitee') {
     const options = args.slice(1);
-    if (new Set(options).size !== options.length || options.some((flag) => !['--dry-run', '--https'].includes(flag))) {
-      throw new Error('用法：ReadmeLinks.mjs push-gitee [--dry-run] [--https]');
+    const platform = action.slice('push-'.length);
+    const allowed = platform === 'gitee' ? ['--dry-run', '--https'] : ['--dry-run'];
+    if (new Set(options).size !== options.length || options.some((flag) => !allowed.includes(flag))) {
+      throw new Error(usage);
     }
-    publishGitee(options.includes('--dry-run'), options.includes('--https'));
+    publish(platform, options.includes('--dry-run'), options.includes('--https'));
   } else {
-    throw new Error('用法：ReadmeLinks.mjs preview <github|gitee> 或 push-gitee [--dry-run] [--https]');
+    throw new Error(usage);
   }
 } catch (error) {
   console.error(error.message);
