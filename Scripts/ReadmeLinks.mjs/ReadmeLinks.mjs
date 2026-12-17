@@ -4,9 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = fileURLToPath(new URL('../../', import.meta.url));
 const mainRef = 'refs/heads/main';
-const manifestPath = '.jobs-readme-links/remotes.json';
+const manifestPath = 'Scripts/ReadmeLinks.mjs/remotes.json';
+const legacyManifestPath = '.jobs-readme-links/remotes.json';
 const sourceVariable = 'JOBS_README_LINKS_SOURCE';
 const legacyMessage = 'Publish Gitee README links';
 const publicationMessage = 'Publish Gitee README';
@@ -36,8 +37,18 @@ function renderLegacyGitee(markdown) {
 }
 
 function readManifest(source) {
-  const input = source ? git(['show', `${source}:${manifestPath}`]) : readFileSync(join(root, manifestPath), 'utf8');
-  return JSON.parse(input);
+  if (!source) return JSON.parse(readFileSync(join(root, manifestPath), 'utf8'));
+  // 识别迁移前的发布提交需要读取当时提交中的映射。
+  const path = git(['ls-tree', '--name-only', source, '--', manifestPath]).trim() || legacyManifestPath;
+  return JSON.parse(git(['show', `${source}:${path}`]));
+}
+
+function withoutGitHubBadges(markdown) {
+  // 只移除封面前独占一行的 GitHub 徽标，正文和混排链接继续接受跨站校验。
+  const cover = markdown.indexOf('![Jobs出品，必属精品](');
+  if (cover < 0) return markdown;
+  const badge = /^\[!\[[^\]\r\n]+\]\(https:\/\/img\.shields\.io\/github\/[^\s)]+\)\]\([^\s)]+\)(?:<br>)?\r?\n/gm;
+  return markdown.slice(0, cover).replace(badge, '') + markdown.slice(cover);
 }
 
 function render(markdown, platform, repos) {
@@ -58,7 +69,7 @@ function render(markdown, platform, repos) {
   }
   if (platform === 'github') return markdown;
 
-  const result = markdown
+  const result = withoutGitHubBadges(markdown)
     .replace(/ · \[编译回归\]\(\.\/\.github\/workflows\/[^)]+\)/g, '')
     .replace(/\[([^\]]+)\]\(https:\/\/github\.com\/JobsKits\/[^/]+\/actions\/runs\/\d+\)/g, '$1')
     .replace(/https:\/\/github\.com\/JobsKits\/([\w.-]+)/g, (url, repository) => {
@@ -69,7 +80,7 @@ function render(markdown, platform, repos) {
       }
       return repository.endsWith('.git') ? `${target}.git` : target;
     });
-  if (/github|jobskits/i.test(result)) {
+  if (/\b(?:github\.com|jobskits)\b/i.test(result)) {
     throw new Error('Gitee 版 README 仍包含 GitHub 内容，请修正源文档或更新转换规则。');
   }
   return result;
@@ -131,7 +142,7 @@ function filteredBlob(source, markdown, platform, env = process.env) {
   }
   return git([
     `--attr-source=${source}`,
-    '-c', `filter.jobs-readme-links.clean=node ./.jobs-readme-links/ReadmeLinks.mjs clean ${platform}`,
+    '-c', `filter.jobs-readme-links.clean=node ./Scripts/ReadmeLinks.mjs/ReadmeLinks.mjs clean ${platform}`,
     '-c', 'filter.jobs-readme-links.required=true',
     'hash-object', '-w', '--path=README.md', '--stdin',
   ], { env: { ...env, [sourceVariable]: source }, input: markdown }).trim();

@@ -4,13 +4,19 @@ on:
   push:
     branches: [main]
     paths:
+      - '.gitmodules'
+      - 'JobsBaseConfig@JobsJavaScriptBaseConfigDemo'
       - 'JobsBaseConfig@JobsJavaScriptBaseConfigDemo/**'
+      - 'JobsBaseConfig@JobsVue3BaseConfigDemo'
       - 'JobsBaseConfig@JobsVue3BaseConfigDemo/**'
       - '.github/workflows/web-demo-build.yml'
   pull_request:
     branches: [main]
     paths:
+      - '.gitmodules'
+      - 'JobsBaseConfig@JobsJavaScriptBaseConfigDemo'
       - 'JobsBaseConfig@JobsJavaScriptBaseConfigDemo/**'
+      - 'JobsBaseConfig@JobsVue3BaseConfigDemo'
       - 'JobsBaseConfig@JobsVue3BaseConfigDemo/**'
       - '.github/workflows/web-demo-build.yml'
   workflow_dispatch:
@@ -47,6 +53,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check out the pinned demo submodule
+        working-directory: ${{ github.workspace }}
+        env:
+          DEMO_PATH: ${{ matrix.project }}
+        run: git submodule update --init --depth 1 -- "$DEMO_PATH"
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

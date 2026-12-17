@@ -10,6 +10,33 @@
 
 巡检日期为 2026-11-29。范围是父仓内的 12 套 Demo，以及同级目录的 OC 新工程。依据当前工作区的源码、目录注册、包清单、Git 索引和已有验收记录，另核对 GitHub 仓库及包目录的可见性。以下条目数按各自口径记录，跨端比较以同一功能的实际行为为准。本轮做了静态巡检、现有 npm 本地包校验和部分 Node 测试，构建和设备结果注明对应历史批次。
 
+## <span id="home-clock-20261213">2026-12-13 · 首页浮钟与世界时钟</span>
+
+父仓内 12 套 Demo 和同级 OC 新工程统一首页操作。浮钟默认显示，短按进入「世界时钟」，标题相对页面水平居中。原地长按后松手直接关闭，回到首页或重启遵守已保存的选择。可在首页设置中重新开启。长按移动后吸边，拖回原点或取消手势不会关闭或跳转。离开首页时临时隐藏不改写偏好。
+
+各工程的设置键、生命周期、实现文件与验收记录见下表链接。原生构建、模拟器操作和手势逻辑测试分开记录。
+
+| 工程与资产盘点 | 本轮实现及验证 |
+| --- | --- |
+| [Flutter](<../JobsBaseConfig@JobsFlutterBaseConfigDemo/项目相关报告/Flutter-App骨架资产盘点.md#world-clock-contract>) | iOS 27.0 模拟器实测关闭、重启、设置恢复、短按进入及标题居中。首页、浮动控件、时钟及开屏 44 项通过。主工程共 884 项通过，2 项按需截图测试跳过。 |
+| [Swift UIKit](<../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[SwiftUI](<../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/项目相关报告/App骨架功能盘点.md>) | 两套临时副本构建通过，iOS 27.0 模拟器验证长按关闭、设置恢复、短按跳转及标题中线。两套都验证了拖动后进入世界时钟、返回保留位置。UIKit 另验时间格式记忆，SwiftUI 另验重启后继续隐藏及读屏入口消失。临时依赖处理详见各自盘点。 |
+| [OC 旧](<../JobsBaseConfig@JobsOCBaseConfigDemo/项目相关报告/App骨架功能盘点.md>)、[OC 新](<../../JobsOCBaseConfigDemo@ByPods/项目相关报告.md/App骨架功能盘点.md>) | 两套控制器都由现有首页设置持久化显隐，长按识别后跟踪整段移动。两套 Debug 构建通过，iOS 27.2 模拟器分别实测拖动、短按、标题居中、长按无弹窗关闭及设置恢复。未实测关闭状态跨重启。 |
+| [Android Java](<../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>)、[Android Kotlin](<../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>) | 两份 Debug APK 构建通过。API 36 模拟器分别验证短按、标题居中、长按、重启、设置恢复、拖动吸边、拖回及取消。 |
+| [ArkTS](<../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>)、[仓颉](<../JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>) | ArkTS 签名 HAP 构建及 10 项手势用例通过，未连接设备。仓颉在本地时间之外补齐 37 个 UTC 偏移的实时日期与时间，按偏移标示。170 条路由及资源校验通过，缺配套 SDK，构建及实屏待验。 |
+| [JavaScript](<../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/项目相关报告/JavaScript App 骨架资产盘点.md>)、[Vue 3](<../JobsBaseConfig@JobsVue3BaseConfigDemo/项目相关报告/Vue 3 App 骨架资产盘点.md>)、[uni-app](<../JobsBaseConfig@JobsUniAppBaseConfigDemo/项目相关报告/uni-app App 骨架资产盘点.md>) | 三套 H5 生产包在 Chrome 两种尺寸验证鼠标和触屏操作，共 12 轮通过。uni-app 额外阻止关闭时点中下层 Demo。原生宿主及小程序设备待验。 |
+| [React Native](<../JobsBaseConfig@JobsRNBaseConfigDemo/项目相关报告/RN App 骨架资产盘点.md>) | TypeScript 检查、3 项目录测试、6 项临时手势测试和双端 Expo 导出通过。原生设备交互待验。 |
+
+## <span id="semantic-theme-20261212">2026-12-12 · 模板主题色与外观切换</span>
+
+| 子工程资产盘点 | 配色入口 | 验证范围 |
+| --- | --- | --- |
+| [iOS UIKit](<../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[OC 老工程](<../JobsBaseConfig@JobsOCBaseConfigDemo/项目相关报告/App骨架功能盘点.md>)、[OC 新工程](<../../JobsOCBaseConfigDemo@ByPods/项目相关报告.md/App骨架功能盘点.md>) | 世界时钟的文字、卡片等角色接入宿主主题资源，旧主题包按角色回退。 | 三份生产主题实现均在模拟器中核对了浅色、深色及旧包回退。 |
+| [SwiftUI](<../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/项目相关报告/App骨架功能盘点.md>) | 页面通过 AppPalette 获取动态色，根视图继续使用原主题偏好。 | 模拟器核对了世界时钟和浮钟的明暗色值。 |
+| [Java](<../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>)、[Kotlin](<../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>) | 壳层色表集中定义日夜角色，沿用现有访问接口。 | 两个 Debug APK 构建通过。 |
+| [ArkTS](<../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>)、[仓颉](<../JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>) | ArkUI 与仓颉分别从各自壳层色表读取当前模式对应的角色。 | ArkTS 签名 HAP 构建通过。仓颉核对了 5 组共 10 个色值，本机缺少匹配 SDK，HAP 待验。 |
+| [Flutter](<../JobsBaseConfig@JobsFlutterBaseConfigDemo/项目相关报告/Flutter-App骨架资产盘点.md>)、[React Native](<../JobsBaseConfig@JobsRNBaseConfigDemo/项目相关报告/RN App 骨架资产盘点.md>) | Flutter 复用 ThemeExtension，React Native 通过偏好 Context 分发独立色表。 | Flutter 与 React Native 自动化回归通过。 |
+| [JavaScript](<../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/项目相关报告/JavaScript App 骨架资产盘点.md>)、[Vue 3](<../JobsBaseConfig@JobsVue3BaseConfigDemo/项目相关报告/Vue 3 App 骨架资产盘点.md>)、[uni-app](<../JobsBaseConfig@JobsUniAppBaseConfigDemo/项目相关报告/uni-app App 骨架资产盘点.md>) | 主题文件集中定义颜色，经根节点样式或响应式状态交付已打开的页面。 | 三个 H5 产物在 Chrome 验证了浅色、深色及切回浅色。 |
+
 ## 一、<span id="baseline">OC 新工程与 Swift UIKit 双基准</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 工程 | 巡检定位 | 当前证据 |
@@ -22,7 +49,7 @@
 两套基准的当前数据库目录均包含 Core Data、FMDB、Realm、WCDB、ObjectBox。SwiftUI 的对应目录现有 FMDB、Realm、Core Data。其他端按 CRUD、重启持久化、异常回滚、路径与日志反馈核对行为，使用各自可用的数据库和 API。OC 新工程的模块边界与 Swift UIKit 的资产条目应合并逐项对照。同一能力只登记一次，保留双源链接、入口、默认值、持久化、生命周期和验证用例。现有 169 条 Swift 目录可作为起点，再纳入 OC 独有项和 Swift 后续增量。每个端可继续保留自己的平台专属示例。 [原生 iOS Demo 需求复核](<./原生 iOS Demo 需求复核.md>)
 
 - **两套基准本身也有差异。** OC 新工程开屏 8 秒、初始偏好为白天，Swift UIKit 开屏 5 秒、初始偏好为跟随系统。先把差异登记到能力表，再确定各端共同默认值。 [OC 新工程骨架盘点](../../JobsOCBaseConfigDemo@ByPods/项目相关报告.md/App骨架功能盘点.md) · [Swift UIKit 骨架盘点](../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md)
-- **冻结巡检清单已有路径迁移和摘要变化。** 以 `routes.json`、`Flows.json` 内的唯一 `catalogDigests` 为口径，OC 新工程 764 个键中，428 个文件路径缺失、30 个摘要变化。Swift UIKit 512 个键中，291 个路径缺失、130 个摘要变化。更新目录与摘要后再用作对齐输入，169 条跨端目录继续作为旧快照复核。 [OC 新巡检清单](../../JobsOCBaseConfigDemo@ByPods/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/Coverage/routes.json) · [Swift 巡检规则](../JobsBaseConfig@JobsSwiftBaseConfigDemo/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/README.md)
+- **冻结巡检清单已有路径迁移和摘要变化。** 以 `routes.json`、`Flows.json` 内的唯一 `catalogDigests` 为口径，OC 新工程 764 个键中，428 个文件路径缺失、30 个摘要变化。Swift UIKit 512 个键中，291 个路径缺失、130 个摘要变化。更新目录与摘要后再用作对齐输入，169 条跨端目录继续作为旧快照复核。 [OC 新巡检清单](../../JobsOCBaseConfigDemo@ByPods/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/Coverage/routes.json) · [Swift 巡检规则](../JobsBaseConfig@JobsSwiftBaseConfigDemo/Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/README.md)
 
 ## 二、<span id="coverage">各端覆盖与可复用能力</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -114,5 +141,30 @@ Swift UIKit 五项、SwiftUI 四项、OC 新旧共十项、JobsIM 两项模拟�
 | SwiftUI | 新的 WebSocket 条目、可编辑地址和 iOS 本地网络权限。沿用已有巡检工具的独立 WebSocket 专项。 | iPhone 17 Pro / iOS 27.2 模拟器两场景通过，含实际 WebSocket 握手、发收和主动断开。真机待验。 |
 | Flutter | 「网络与存储 → 双向网络通信」。iOS 默认固定地址保留，其他目标继续可填地址。独立集成测试使用回环服务。 | macOS 实际运行，三步通信与三张截图通过。iOS 本轮未运行该专项。 |
 | React Native | 现有 WebSocket 条目支持编辑地址。Dart 与 Maestro 专项记录 JUnit、服务日志和截图。 | 双端 Metro 打包、类型检查和目录检查通过。巡检编排已用夹具验证，Maestro 原生执行待验。 |
+
+## 九、<span id="cross-platform-media-grid-20261204">跨端九宫格与朋友圈</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+「九宫格」用于单独核验组件，「朋友圈」复用只读九宫格。列表路由、示例动态及社交状态由宿主管理。九宫格展示最多九项，编辑时末尾留添加格，拖删后向前补齐。预览默认静音，图片、动图和视频共用一个浏览器。示例中的列表、草稿、点赞和评论只保存于当前演示会话。视频使用现有开屏视频。
+
+| 工程与入口 | 模块和本轮验收 |
+| --- | --- |
+| Swift UIKit、OC 新旧 | 保留 UIKit／JobsAsyncUIKit 两套九宫格演示及 JobsAsyncUIKit 的朋友圈。Swift 与 OC 新工程使用本地 Pod，OC 旧工程编入主 target。 [Swift UIKit](../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md) · [OC 旧](../JobsBaseConfig@JobsOCBaseConfigDemo/项目相关报告/App骨架功能盘点.md) |
+| SwiftUI | `JobsSwiftUIMediaGrid` 本地 Pod 复用 UIKit 行为。iPhone 17 Pro 模拟器已打开两个页面，Stability 两项通过。 [组件与页面](../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/项目相关报告/App骨架功能盘点.md#media-grid-and-moments) |
+| Android Java、Android Kotlin | 两个宿主都集成独立的 `jobsmediagrid` Gradle 模块，各提供两个独立入口。两套 Debug APK 和 Lint 通过，手势、相机及触感待设备验证。Android API 26–27 的 GIF 显示静态帧。 [Java](<../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>) · [Kotlin](<../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/项目相关报告/Android App 骨架资产盘点.md>) |
+| HarmonyOS ArkTS、仓颉 | 各用独立的本地模块和各自的两个路由。ArkTS 签名 HAP 构建通过。仓颉目录、模块引用和资源检查通过，缺配套仓颉 SDK 及 `@ohos/cangjie-build-support`，尚未执行源码编译。 [ArkTS](<../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>) · [仓颉](<../JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/项目相关报告/HarmonyOS App 骨架资产盘点.md>) |
+| Flutter | 本地 `JobsMediaGridByPub` 用于新九宫格和更新后的朋友圈页面。iOS 模拟器 App、Android Debug APK 及四项 Widget 回归通过，覆盖添加尾格、容量、长按交换和删除、阅览及评论。 [Flutter](../JobsBaseConfig@JobsFlutterBaseConfigDemo/项目相关报告/Flutter-App骨架资产盘点.md#media-grid-and-moments) |
+| 原生 JavaScript、Vue 3、uni-app | 各以私有 workspace 安装。JavaScript／Vue 3 通过生产构建及移动尺寸 Chromium 的拖删、尾格、视频静音和菜单测试。JavaScript 的两套 WebView 宿主均构建通过。uni-app 的 H5、微信小程序和 App 构建通过，H5 实测模式切换、视频预览和菜单收起，小程序与 App 手势待验。 [JavaScript](<../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/项目相关报告/JavaScript App 骨架资产盘点.md>) · [Vue 3](<../JobsBaseConfig@JobsVue3BaseConfigDemo/项目相关报告/Vue 3 App 骨架资产盘点.md>) · [uni-app](<../JobsBaseConfig@JobsUniAppBaseConfigDemo/项目相关报告/uni-app App 骨架资产盘点.md>) |
+| React Native | 私有 `@jobs-rn/media-grid` workspace，九宫格及朋友圈均已注册。双端 Metro、iOS Release 模拟器构建启动及 Android Debug APK 通过。两个 Demo 的原生逐项触控待验。 [React Native](<../JobsBaseConfig@JobsRNBaseConfigDemo/项目相关报告/RN App 骨架资产盘点.md>) |
+| JobsIM 移动端 | iOS、Android、HarmonyOS 的发起申请使用编辑九宫格，接收确认使用只读九宫格。iOS 四项本地回归通过，Android APK、55 项单测及测试 APK 构建通过，HarmonyOS 未签名 HAP 构建通过。 [三端业务盘点](../../JobsProds/JobsIM/项目相关报告/资产盘点/README.md#mobile-friend-request-grid-20261204) |
+
+## 十、<span id="demo-sections-20261212">Demo 按首页 Section 整理</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 工程 | 源码与分组 | 本轮验收 |
+| --- | --- | --- |
+| Flutter | 首页 23 组对应顶层 Section。405 个原有 Demo 目录归入现有组，另有 25 个 Flutter／GetX Builder 独立示例。每组 README 提供入口。主题和导航沿用功能实验室。 | 工作区分析、完整 Widget 回归及主入口 Debug bundle 另见 [Flutter 资产盘点](../JobsBaseConfig@JobsFlutterBaseConfigDemo/项目相关报告/Flutter-App骨架资产盘点.md#demo-sections-and-builder-20261212)。 |
+| iOS Swift UIKit、SwiftUI、OC 新旧 | 根据四个原生首页注册表整理 48 个 Section 和 334 项自维护源码路径。复用、第三方与生成代码由分组 README 引用。 | 4 个 Xcode 配置可解析，目标成员、README 链接和 Swift 语法通过检查。整包构建与模拟器运行待验。 |
+| Android Java、Kotlin；鸿蒙 ArkTS、仓颉；JavaScript、React Native、uni-app、Vue 3 | 共 143 个首页 Section，移动 132 个实现文件。按平台现有注册表整理，仓颉的分组数据可生成随包目录。共享或依赖固定包结构的实现由分组说明指向。 | README 链接与迁移后的引用通过核对。RN 3 项、uni-app 4 项通过，两套鸿蒙目录检查各通过 170 条。Android 与部分 Web 整包受工具链和依赖限制。 |
+
+跨仓仍使用各仓原来的路由 ID、分组顺序和偏好键。Swift UIKit 目录迁移后，下游活动注册表一并更新，1,172 条 Swift 源码引用已核对可达。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

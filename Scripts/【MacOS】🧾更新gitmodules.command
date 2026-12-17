@@ -485,7 +485,7 @@ show_script_intro_and_wait() {
   intro_line body "日志：${LOG_FILE}；--dry-run / DRY_RUN=1 只预览，Ctrl+C 取消。"
   for argument in "$@"; do
     case "$argument" in
-      --help|-h) print -r -- '用法：脚本 [--dry-run]；脚本放在仓库根目录或其直属同名脚本目录。'; exit 0 ;;
+      --help|-h) print -r -- '用法：Scripts/【MacOS】🧾更新gitmodules.command [--dry-run]'; exit 0 ;;
       --dry-run) DRY_RUN=1 ;;
       *) print -u2 -r -- "未知参数：${argument}"; exit 1 ;;
     esac
@@ -579,7 +579,7 @@ check_environment() {
   elif [[ -e "${SCRIPT_DIR:h}/.git" ]]; then
     candidate="${SCRIPT_DIR:h}"
   else
-    fail '脚本应位于父仓根目录，或其直属的同名脚本目录。'; return 1
+    fail '未找到父仓，请从该仓的 Scripts 目录运行脚本。'; return 1
   fi
   root="$(git -C "$candidate" rev-parse --show-toplevel)" || return 1
   REPO_ROOT="${root:A}"

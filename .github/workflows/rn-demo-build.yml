@@ -4,11 +4,15 @@ on:
   push:
     branches: [main]
     paths:
+      - '.gitmodules'
+      - 'JobsBaseConfig@JobsRNBaseConfigDemo'
       - 'JobsBaseConfig@JobsRNBaseConfigDemo/**'
       - '.github/workflows/rn-demo-build.yml'
   pull_request:
     branches: [main]
     paths:
+      - '.gitmodules'
+      - 'JobsBaseConfig@JobsRNBaseConfigDemo'
       - 'JobsBaseConfig@JobsRNBaseConfigDemo/**'
       - '.github/workflows/rn-demo-build.yml'
   workflow_dispatch:
@@ -40,6 +44,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check out the pinned demo submodule
+        working-directory: ${{ github.workspace }}
+        run: git submodule update --init --depth 1 -- JobsBaseConfig@JobsRNBaseConfigDemo
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -74,6 +82,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check out the pinned demo submodule
+        working-directory: ${{ github.workspace }}
+        run: git submodule update --init --depth 1 -- JobsBaseConfig@JobsRNBaseConfigDemo
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -155,6 +167,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check out the pinned demo submodule
+        working-directory: ${{ github.workspace }}
+        run: git submodule update --init --depth 1 -- JobsBaseConfig@JobsRNBaseConfigDemo
+
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -168,6 +184,11 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ''
+
       - name: Install the Expo SDK 58 Android build tools
         run: |
           mkdir -p "$RUNNER_TEMP/rn-ci-logs"
@@ -176,6 +197,9 @@ jobs:
             node --version
             npm --version
             java -version
+            test -d "$ANDROID_HOME"
+            printf "Android SDK root: %s\n" "$ANDROID_HOME"
+            sdkmanager --version
             sdkmanager --install 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
           } 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/toolchain.log"
 
