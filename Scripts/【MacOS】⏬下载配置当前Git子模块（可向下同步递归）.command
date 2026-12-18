@@ -582,7 +582,7 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # >>> Jobs Homebrew install choice >>>
 # 输出安装诊断，避免混入返回的命令路径。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
@@ -903,7 +903,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -3331,25 +3331,20 @@ main_menu_loop() {
 }
 # 打印脚本内置自述，并按运行入口决定是否等待用户确认。
 show_script_intro_and_wait() {
-  print -r -- '============================== 脚本内置自述 ==============================' | jobs_intro_style title
-  print -r -- '脚本名称：【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command' | jobs_intro_style title
-  print -r -- '核心用途：按脚本清单下载、更新或添加 Git 子模块；默认向下逐层同步，可在菜单切换为仅直属一层。' | jobs_intro_style body
-  print -r -- '递归边界：从运行脚本对应仓库向下，仅处理所选子树，各层读取自己的 .gitmodules；不向上处理。' | jobs_intro_style body
-  print -r -- '影响范围：父仓登记和提交指针、子仓代码与分支；默认自动提交父仓，不自动推送。' | jobs_intro_style body
-  print -r -- '同步策略：全量按清单逐仓处理；已有子仓复用更新，空目录首次初始化，不删除已有子树或旧仓名目录。' | jobs_intro_style body
-  print -r -- '文档目录：已配置过滤器才执行本仓 restore / verify；无配置跳过，不自动安装。' | jobs_intro_style body
-  print -r -- '关键风险：分支会对齐远端最新；未提交内容红字加粗标明仓库，循环等待 YES 放弃当前仓改动，或在外部处理后按回车复检。' | jobs_intro_style body | jobs_prompt_filter
-  print -r -- "日志文件：$LOG_FILE" | jobs_intro_style body
-  print -r -- '取消方式：按 Ctrl+C 终止；自述确认前不执行真实业务。' | jobs_intro_style body
-  print -r -- '============================================================================' | jobs_intro_style title
+  print -r -- 'Git 子模块同步 · 默认向下递归所选子树，可切换为仅直属一层。' | jobs_intro_style title
+  print -r -- '对齐各分支远端最新，补全登记。默认提交父仓，不自动推送。' | jobs_intro_style body
+  print -r -- '放弃未提交改动须输入 YES，也可先处理改动再回车复检。' | jobs_intro_style body
+  print -r -- "日志：$LOG_FILE" | jobs_intro_style body
   if [[ ! -t 0 ]]; then
     print -u2 -r -- '当前没有可交互输入，请在终端中重新运行。'
     exit 1
   fi
-  if ! read -r "?$(jobs_prompt_render "👉 已了解脚本用途与影响，按回车继续；按 Ctrl+C 取消：")" _; then
-    print -u2 -r -- '输入已结束，未执行后续业务。'
-    exit 1
-  fi
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 以入口位置定位父仓，保留独立副本原有的根目录与同名目录布局。
 initialize_script_paths() {
@@ -3470,7 +3465,7 @@ select_download_operation_mode() {
   print -r -- '同步策略：只拉取跟随各层目标分支最新；维护模式保留本仓清单及原提交开关。' | jobs_intro_style body
   print -r -- "目标父仓：$REPO_ROOT" | jobs_intro_style body
   print -r -- '只拉取不暂存、不提交、不推送；维护模式会登记子仓，沿用 AUTO_PARENT_*。危险舍弃另需 YES。' | jobs_intro_style body
-  print -r -- '先通过 fzf 选择用途，再阅读对应自述并回车确认；← 从维护菜单返回本页，Esc / Ctrl+C 取消。' | jobs_intro_style body | jobs_prompt_filter
+  print -r -- '先通过 fzf 选择用途，再阅读对应自述并回车确认；← 从维护菜单返回本页，Esc / Ctrl+C 取消。' | jobs_intro_style body
   if [[ ! -t 0 || ! -t 1 ]]; then
     print -u2 -r -- '当前没有可交互终端，未执行任何同步；请在终端重新运行。'
     return 1
@@ -3727,15 +3722,15 @@ sanitize_stream() {
 # 显示内置自述；SourceTree 转交终端，终端先确认再进入业务。
 show_script_intro_and_wait() {
   prepare_display_context "$@"
-  print -r -- "${COLOR_RED}================ 只拉取远程代码 ================${COLOR_RESET}"
-  print -r -- "${COLOR_BLUE}1、同步当前仓库明确的远程上游，再向下检出各子仓目标分支的远端最新提交；不提交、不推送。${COLOR_RESET}"
-  print -r -- "${COLOR_BLUE}2、先获取远程；本地改动、未跟踪文件和独有提交须精确输入 YES 才舍弃。${COLOR_RESET}"
-  print -r -- "${COLOR_BLUE}3、子模块按 .gitmodules 分支（缺省为远端默认分支）更新并保持分支态；子仓源码、暂存指针、分叉和独有游离提交均停止。${COLOR_RESET}"
-  print -r -- "${COLOR_BLUE}游离入口：先确定分支并获取远端，检查历史与工作区后才恢复本地跟踪分支；独有历史或脏源码停止。${COLOR_RESET}"
-  print -r -- "${COLOR_BLUE}4、已配置目录过滤器才执行本仓 restore / verify；无配置跳过，不自动安装。${COLOR_RESET}"
-  jobs_prompt_output print -r -- "${COLOR_BLUE}5、SourceTree 打开独立终端；回车继续，Ctrl+C 取消；日志：${LOG_FILE}${COLOR_RESET}"
-  print -r -- "${COLOR_BLUE}6、首次下载缓存跨运行保留；默认单次传输最多900秒、网络失败最多3次，JOBS_DOWNLOAD_* 可调整；未完成的 pack 可能重下。${COLOR_RESET}"
-  print -r -- "${COLOR_BLUE}7、先查远端最新提交；完成标记与本地状态匹配才跳过当前仓下载 / 检出，后代仍独立检查。${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}================ 只拉取远程代码 ================${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}1、同步当前仓库明确的远程上游，再向下检出各子仓目标分支的远端最新提交；不提交、不推送。${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}2、先获取远程；本地改动、未跟踪文件和独有提交须精确输入 YES 才舍弃。${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}3、子模块按 .gitmodules 分支（缺省为远端默认分支）更新并保持分支态；子仓源码、暂存指针、分叉和独有游离提交均停止。${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}游离入口：先确定分支并获取远端，检查历史与工作区后才恢复本地跟踪分支；独有历史或脏源码停止。${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}4、已配置目录过滤器才执行本仓 restore / verify；无配置跳过，不自动安装。${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}5、SourceTree 打开独立终端；回车继续，Ctrl+C 取消；日志：${LOG_FILE}${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}6、首次下载缓存跨运行保留；默认单次传输最多900秒、网络失败最多3次，JOBS_DOWNLOAD_* 可调整；未完成的 pack 可能重下。${COLOR_RESET}"
+  print -r -- "${COLOR_GREEN}7、先查远端最新提交；完成标记与本地状态匹配才跳过当前仓下载 / 检出，后代仍独立检查。${COLOR_RESET}"
   if (( IS_SOURCETREE_RUNTIME )); then
     open_terminal_for_repository "$@"
     exit $?
@@ -3744,9 +3739,12 @@ show_script_intro_and_wait() {
     jobs_prompt_output print -u2 -r -- "请在可交互终端运行；非交互输入不能代替回车或 YES 确认。"
     exit 1
   fi
-  local answer=""
-  IFS= read -r "answer?$(jobs_prompt_render '👉 已了解用途与风险，按回车继续；Ctrl+C 取消：')" || exit 1
-  [[ -z "$answer" ]] || { print -r -- '已取消。'; exit 2; }
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 用 AppleScript argv 和 shell 引号传递路径，启动器不执行 Git 业务。
 open_terminal_for_repository() {

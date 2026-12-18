@@ -458,10 +458,10 @@ typeset -gA SUBMODULE_URLS REGISTRATION_URLS EXISTING_SECTION_NAMES EXISTING_SEC
 typeset -gA CHILD_GIT_DIRS CHILD_HEADS CHILD_BRANCHES CHILD_REFS CHILD_INDEXES CHILD_STATES CHILD_REMOTES CHILD_CONFIGS
 typeset -gA NEED_ABSORB NEED_WORKTREE RENAMED_FROM
 
-# 红色标题与蓝色正文仅用于可彩色终端，自述不读取外部文件。
+# 绿色标题与正文仅用于可彩色终端，自述不读取外部文件。
 intro_line() {
-  local role="$1" message="$2" color="0;34"
-  [[ "$role" == title ]] && color="1;31"
+  local role="$1" message="$2" color="0;32"
+  [[ "$role" == title ]] && color="1;32"
   if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" &&
         "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
     printf '\033[%sm%s\033[0m\n' "$color" "$message"
@@ -493,7 +493,12 @@ show_script_intro_and_wait() {
   [[ "$DRY_RUN" == 0 || "$DRY_RUN" == 1 ]] || { print -u2 -- 'DRY_RUN 只能为 0 或 1。'; exit 1; }
   [[ "$DRY_RUN" == 1 ]] && return 0
   [[ -t 0 ]] || { print -u2 -- '没有可交互输入，请在终端运行，或使用 --dry-run。'; exit 1; }
-  IFS= read -r "answer?$(jobs_prompt_render '已了解影响范围，按回车查看计划；Ctrl+C 取消：')" || exit 1
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 日志使用原始字符串，避免路径中的反斜线被解释。
 log() {
