@@ -18,7 +18,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：18（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [访问官网](https://jobskits.github.io/JobsBaseConfig/) · [产品说明](../README.md) · [查看发布进度](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/website-pages.yml)
 
@@ -34,6 +34,8 @@
 ## 二、<span id="preview">在本机预览</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 顶栏依次直达[功能目录](./index.html#tools)和[对照两个端的实现](./index.html#guide)。[页面脚本](./app.js)在加载和切换语言后按正文标题同步导航，窄屏下链接另起一行。在[首页](./index.html)选择分类、输入关键词或按 `/` 搜索。卡片在新标签页打开 GitHub 仓库或对应项目目录，下载入口在新标签页打开 Releases。主题、语言偏好保存在浏览器。
+
+滚动时顶栏始终可见，当前分组标题贴在顶栏下方，直到本组结束。右下角箭头立即跳到页首或页尾。页面中间可选两个方向，到达端点后只显示可用方向，整页可见时隐藏。验证范围见[官网资产盘点](<../.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#website-navigation>)。
 
 对照电脑上的开发界面、Web 预览和两部手机，查看同一条图文消息。选择 Apple、Android 与鸿蒙、跨端与 Web 时，模型会突出对应的设备。本地和在线访问都可拖动模型，或用左右键旋转、Home 复位。设备无法使用 WebGL 2 时显示静态预览。
 

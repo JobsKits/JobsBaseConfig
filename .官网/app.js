@@ -14,7 +14,30 @@ function applyTheme() {
   root.toggleAttribute('data-dark', theme.value==='dark'||(theme.value!=='light'&&media.matches))
   root.dataset.theme=theme.value
 }
-function jump() { $('.jump').hidden = root.scrollHeight <= innerHeight+1 }
+const header = $('header')
+const jumpBar = $('.jump')
+const [up, down] = jumpBar.querySelectorAll('a')
+function jump() {
+  const limit = root.scrollHeight - root.clientHeight
+  up.hidden = scrollY <= 1
+  down.hidden = limit - scrollY <= 1
+  jumpBar.hidden = limit <= 1
+}
+for (const link of [up, down]) {
+  link.onclick = event => {
+    event.preventDefault()
+    if (link.hidden || jumpBar.hidden) return
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+    window.scrollTo({top:link === up ? 0 : root.scrollHeight, behavior:'instant'})
+    jump()
+  }
+}
+// 长译文和窄屏会增加导航行数，分组与键盘焦点都按实高避让。
+const bars = document.querySelectorAll('section > .bar')
+function measureBars() {
+  root.style.setProperty('--header-height', header.offsetHeight+'px')
+  for (const bar of bars) bar.parentElement.style.setProperty('--bar-height', bar.offsetHeight+'px')
+}
 function filter() {
   const active = buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')-1
   const query = input.value.trim().toLowerCase()
@@ -75,6 +98,7 @@ function localize() {
   for(const el of items)el.querySelector('p').textContent=el.dataset[lang==='zh'||lang==='tw'?'zh':'alt']
   for(const el of document.querySelectorAll('[data-copy]')) el.textContent=el.dataset[lang==='zh'||lang==='tw'?'zh':'en']
   syncNavigation()
+  measureBars()
   filter()
 }
 for(const menu of [theme,language]){
@@ -92,7 +116,11 @@ window.addEventListener('pageshow', event => {
   if (event.persisted || !location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return
   requestAnimationFrame(() => $('main > section:target')?.scrollIntoView())
 })
-input.oninput=filter
+input.oninput=()=>{
+  const tools = $('#tools')
+  if (tools.getBoundingClientRect().top < header.offsetHeight) tools.scrollIntoView()
+  filter()
+}
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target!==input){
     e.preventDefault()
@@ -100,7 +128,11 @@ document.addEventListener('keydown',e=>{
   }
   if(e.key==='Escape'&&e.target===input){input.value='';filter()}
 })
+const barObserver = new ResizeObserver(measureBars)
+barObserver.observe(header)
+for (const bar of bars) barObserver.observe(bar)
 new ResizeObserver(jump).observe(document.body)
+window.addEventListener('scroll',jump,{passive:true})
 window.addEventListener('resize',jump)
 applyTheme()
 localize()

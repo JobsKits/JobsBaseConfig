@@ -270,7 +270,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 | 入口与资产盘点 | 窗口变化时的首页行为 |
 | --- | --- |
-| [Swift UIKit](<./JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[OC 主工程](<./JobsBaseConfig@JobsOCBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>)、OC byPods | 旋转计时与“按”默认分居右下、左下，左上时钟跟随导航栏底边。拖动后保留吸附边。 |
+| [Swift UIKit](<./JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>)、[OC 主工程](<./JobsBaseConfig@JobsOCBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>)、OC byPods | 旋转计时与“按”默认分居右下、左下，左上时钟跟随导航栏底边。拖动后保留吸附边。 |
 | [SwiftUI](<./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>) | 保留原有右下浮钟，随安全区重排。该首页没有独立的旋转计时按钮。 |
 | [Flutter](<./JobsBaseConfig@JobsFlutterBaseConfigDemo/.项目相关报告/Flutter-App骨架资产盘点.md>)、[React Native](<./JobsBaseConfig@JobsRNBaseConfigDemo/.项目相关报告/RN App 骨架资产盘点.md>) | 使用当前工具栏高度与窗口可用范围，折展时重算按钮位置。 |
 | [JavaScript 宿主](<./JobsBaseConfig@JobsJavaScriptBaseConfigDemo/.项目相关报告/JavaScript App 骨架资产盘点.md>)、[uni-app](<./JobsBaseConfig@JobsUniAppBaseConfigDemo/.项目相关报告/uni-app App 骨架资产盘点.md>)、[Vue 3 H5](<./JobsBaseConfig@JobsVue3BaseConfigDemo/.项目相关报告/Vue 3 App 骨架资产盘点.md>) | 触控窗口按实际导航、可见视口与安全区定位，宽屏下浮控跟随可用边界。 |
