@@ -1,1 +1,25 @@
-/README.md filter=jobs-readme-links
+# 日常暂存生成折叠目录，双站链接由 .Scripts/ReadmeLinks.mjs 在发布时映射。
+
+# jobs-markdown-toc:start
+"/.jobs-markdown-toc/README.md" filter=jobs-markdown-toc
+"/README.md" filter=jobs-markdown-toc
+"/.\351\241\271\347\233\256\347\233\270\345\205\263\346\212\245\345\221\212/2026-11-27 GitHub Actions \346\216\222\346\237\245.md" filter=jobs-markdown-toc
+"/.\351\241\271\347\233\256\347\233\270\345\205\263\346\212\245\345\221\212/2026-12-02 GitHub Actions \345\267\241\346\243\200.md" filter=jobs-markdown-toc
+"/.\351\241\271\347\233\256\347\233\270\345\205\263\346\212\245\345\221\212/\345\216\237\347\224\237 iOS Demo \351\234\200\346\261\202\345\244\215\346\240\270.md" filter=jobs-markdown-toc
+"/.\351\241\271\347\233\256\347\233\270\345\205\263\346\212\245\345\221\212/\345\244\247\345\211\215\347\253\257 Demo \350\201\232\345\220\210\344\270\216\346\234\254\345\234\260\345\205\254\345\205\261\345\214\205\345\267\241\346\243\200.md" filter=jobs-markdown-toc
+"/.\351\241\271\347\233\256\347\233\270\345\205\263\346\212\245\345\221\212/JobsRemoteKits/README.md" filter=jobs-markdown-toc
+"/.Scripts/README.md" filter=jobs-markdown-toc
+"/.Scripts/ReadmeLinks.mjs/README.md" filter=jobs-markdown-toc
+"/.\345\255\220Git\351\205\215\347\275\256.md" filter=jobs-markdown-toc
+"/.\351\241\271\347\233\256\347\233\270\345\205\263\346\212\245\345\221\212/JobsMobileDB/README.md" filter=jobs-markdown-toc
+"/.官网/README.md" filter=jobs-markdown-toc
+# jobs-markdown-toc:end
+
+# jobs-pages:start
+"/.官网/index.html" jobs-pages
+"/.官网/style.css" jobs-pages
+"/.官网/app.js" jobs-pages
+"/.官网/Scene.runtime.js" jobs-pages text eol=lf
+"/.官网/Preview.png" jobs-pages
+"/.官网/Vendor/LICENSE" jobs-pages
+# jobs-pages:end

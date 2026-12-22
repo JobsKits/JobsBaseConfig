@@ -314,6 +314,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -485,7 +487,7 @@ show_script_intro_and_wait() {
   intro_line body "日志：${LOG_FILE}；--dry-run / DRY_RUN=1 只预览，Ctrl+C 取消。"
   for argument in "$@"; do
     case "$argument" in
-      --help|-h) print -r -- '用法：Scripts/【MacOS】🧾更新gitmodules.command [--dry-run]'; exit 0 ;;
+      --help|-h) print -r -- '用法：.Scripts/【MacOS】🧾更新gitmodules.command [--dry-run]'; exit 0 ;;
       --dry-run) DRY_RUN=1 ;;
       *) print -u2 -r -- "未知参数：${argument}"; exit 1 ;;
     esac
@@ -584,7 +586,7 @@ check_environment() {
   elif [[ -e "${SCRIPT_DIR:h}/.git" ]]; then
     candidate="${SCRIPT_DIR:h}"
   else
-    fail '未找到父仓，请从该仓的 Scripts 目录运行脚本。'; return 1
+    fail '未找到父仓，请从该仓的 .Scripts 目录运行脚本。'; return 1
   fi
   root="$(git -C "$candidate" rev-parse --show-toplevel)" || return 1
   REPO_ROOT="${root:A}"

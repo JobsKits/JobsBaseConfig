@@ -564,6 +564,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -701,7 +703,7 @@ jobs_prompt_tee() {
 # JOBS_INPUT_CHOICE_STYLE_END
 
 jobs_brew_note() {
-  print -u2 -r -- "ℹ $*"
+  print -r -- "ℹ $*" | jobs_prompt_filter display >&2
 }
 # 验证候选能够执行；共享安装只读不代表未安装。
 jobs_brew_candidate_ok() {
@@ -744,7 +746,7 @@ jobs_brew_choose_installation() {
   print -u2 -r -- "   这表示你准备向系统目录安装；官方安装器可能随后要求管理员密码，并自行验证权限。"
   jobs_prompt_output print -r -- "2、其它输入或直接回车：选择用户目录 ${JOBS_HOMEBREW_INSTALL_PREFIX:-$HOME/.local/homebrew}，不使用 sudo；有管理员权限也可选此路径。" >&2
   print -u2 -r -- "本步骤只选择路径，不收集或验证密码；选定路径失败就停止，不自动切换。按 Ctrl+C 取消整个任务。"
-  print -u2 -n -r -- "➤ 安装路径选择："
+  print -u2 -n -r -- "$(jobs_prompt_render '➤ 安装路径选择：')"
   if ! IFS= read -r answer; then
     jobs_brew_note "输入已取消或结束，停止安装。"
     return 1
@@ -887,9 +889,7 @@ jobs_brew_install_or_exit() {
 # <<< Jobs Homebrew install choice <<<
 jobs_intro_style() {
   local intro_color=0
-  if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-     [ -z "${NO_COLOR+x}" ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] &&
-     [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]; then
+  if [ -t 1 ] && jobs_prompt_color_ready; then
     intro_color=1
   fi
   /usr/bin/awk -v color="$intro_color" -v role="${1:-body}" '
@@ -972,7 +972,7 @@ success_echo() { log "✅ $*"; }
 # 按当前输出级别记录终端信息，并同步写入脚本日志。
 warn_echo()    { log "⚠️  $*"; }
 # 按当前输出级别记录终端信息，并同步写入脚本日志。
-error_echo()   { printf '%s\n' "❌ $*" >&2; printf '%s\n' "❌ $*" >> "$LOG_FILE"; }
+error_echo()   { printf '%s\n' "❌ $*" | jobs_prompt_tee "$LOG_FILE" >&2; }
 # 按当前输出级别记录终端信息，并同步写入脚本日志。
 note_echo()    { log "📝 $*"; }
 
@@ -1333,7 +1333,7 @@ exit $result;
     if (( result != 124 )) && ! LC_ALL=C /usr/bin/grep -Eiq 'could not resolve (host|proxy)|failed to connect|connection (reset|refused|timed out|closed|aborted)|operation timed out|operation too slow|timeout was reached|curl (18|28|35|52|55|56|92)|network is unreachable|early EOF|unexpected disconnect|remote end hung up|SSL_ERROR_SYSCALL|TLS connection was non-properly terminated|HTTP/2 stream .*not closed cleanly|requested URL returned error: (408|429|5[0-9][0-9])|RPC failed' "$error_file"; then
       return "$result"
     fi
-    print -u2 -r -- "⚠ Git ${git_operation} 网络失败（退出码 ${result}）；${retry_delay} 秒后重试 $(( attempt + 1 ))/${attempt_limit}。"
+    print -r -- "⚠ Git ${git_operation} 网络失败（退出码 ${result}）；${retry_delay} 秒后重试 $(( attempt + 1 ))/${attempt_limit}。" | jobs_prompt_filter display >&2
     if (( retry_delay > 0 )); then
       /bin/sleep "$retry_delay" &
       watchdog_pid=$!
@@ -3352,7 +3352,7 @@ initialize_script_paths() {
   SCRIPT_DIR="${SCRIPT_FILE:h}"
   SCRIPT_BASENAME="${SCRIPT_FILE:t:r}"
   REPO_ROOT="$SCRIPT_DIR"
-  if [[ "${SCRIPT_DIR:t}" == Scripts || "${SCRIPT_DIR:t}" == "${SCRIPT_FILE:t}" ]]; then
+  if [[ "${SCRIPT_DIR:t}" == .Scripts || "${SCRIPT_DIR:t}" == Scripts || "${SCRIPT_DIR:t}" == "${SCRIPT_FILE:t}" ]]; then
     REPO_ROOT="${SCRIPT_DIR:h}"
   fi
   LOG_FILE="${TMPDIR:-/tmp}/${SCRIPT_BASENAME}.log"
@@ -3749,11 +3749,23 @@ show_script_intro_and_wait() {
 # 用 AppleScript argv 和 shell 引号传递路径，启动器不执行 Git 业务。
 open_terminal_for_repository() {
   [[ "$#" -eq 1 && -d "$1" ]] || { print -u2 -r -- 'SourceTree 必须传入一个有效仓库目录（$REPO）。'; return 1; }
-  /usr/bin/osascript - "$SCRIPT_PATH" "${1:A}" <<'APPLESCRIPT'
+  # 新终端自行判断颜色能力，保留子进程退出码，不退出交互 Shell。
+  local exit_report='
+    if [[ -t 1 && -n ${TERM:-} && $TERM != dumb && -z ${NO_COLOR+x} && ${PLAIN_OUTPUT:-0} != 1 && ${IS_SOURCETREE_RUNTIME:-0} != 1 ]] &&
+        ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE "^(SOURCETREE|SOURCE_TREE)" >/dev/null; then
+      local tone=31
+      [[ $1 == 0 ]] && tone=32
+      printf "\n只拉取结束，退出码：\033[1;%sm%s\033[0m\n" "$tone" "$1"
+    else
+      printf "\n只拉取结束，退出码：%s\n" "$1"
+    fi
+    exit "$1"
+  '
+  /usr/bin/osascript - "$SCRIPT_PATH" "${1:A}" "$exit_report" <<'APPLESCRIPT'
 on run argv
   set scriptPath to item 1 of argv
   set repositoryPath to item 2 of argv
-  set shellCommand to "/bin/zsh " & quoted form of scriptPath & " --terminal-run " & quoted form of repositoryPath & "; jobs_pull_result=$?; printf '\n只拉取结束，退出码：%s\n' \"$jobs_pull_result\""
+  set shellCommand to "/bin/zsh " & quoted form of scriptPath & " --terminal-run " & quoted form of repositoryPath & "; /bin/zsh -f -c " & quoted form of item 3 of argv & " jobs-status \"$?\""
   tell application "Terminal"
     activate
     do script shellCommand

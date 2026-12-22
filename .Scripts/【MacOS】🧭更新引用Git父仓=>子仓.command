@@ -314,6 +314,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -485,7 +487,7 @@ show_script_intro_and_wait() {
   intro_line body "日志：${LOG_FILE}；--dry-run / DRY_RUN=1 只预览，Ctrl+C 取消。"
   for argument in "$@"; do
     case "$argument" in
-      --help|-h) print -r -- '用法：Scripts/【MacOS】🧭更新引用Git父仓=>子仓.command [--dry-run]'; exit 0 ;;
+      --help|-h) print -r -- '用法：.Scripts/【MacOS】🧭更新引用Git父仓=>子仓.command [--dry-run]'; exit 0 ;;
       --dry-run) DRY_RUN=1 ;;
       *) print -u2 -r -- "未知参数：${argument}"; exit 1 ;;
     esac
@@ -559,11 +561,11 @@ initialize_script_runtime() {
   CHILD_STATES=(); CHILD_REMOTES=(); CHILD_CONFIGS=(); NEED_ABSORB=(); NEED_WORKTREE=(); RENAMED_FROM=()
   : > "$LOG_FILE"
 }
-# Scripts 与独立同名脚本包都只向上一层定位。
+# .Scripts、Scripts 与独立同名脚本包都只向上一层定位。
 resolve_parent_repo_dir() {
   if [[ -e "$SCRIPT_DIR/.git" ]]; then
     print -r -- "$SCRIPT_DIR"
-  elif [[ ( "${SCRIPT_DIR:t}" == Scripts || "${SCRIPT_DIR:t}" == "${SCRIPT_SOURCE:t}" ) && -e "${SCRIPT_DIR:h}/.git" ]]; then
+  elif [[ ( "${SCRIPT_DIR:t}" == .Scripts || "${SCRIPT_DIR:t}" == Scripts || "${SCRIPT_DIR:t}" == "${SCRIPT_SOURCE:t}" ) && -e "${SCRIPT_DIR:h}/.git" ]]; then
     print -r -- "${SCRIPT_DIR:h}"
   else
     return 1
@@ -723,7 +725,7 @@ check_environment() {
   for variable in GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR; do
     [[ -z "${(P)variable}" ]] || { fail "检测到 ${variable}，请在普通仓库终端运行。"; return 1; }
   done
-  PARENT_REPO_DIR="$(resolve_parent_repo_dir)" || { fail '未找到父仓，请从该仓的 Scripts 目录运行脚本。'; return 1; }
+  PARENT_REPO_DIR="$(resolve_parent_repo_dir)" || { fail '未找到父仓，请从该仓的 .Scripts 目录运行脚本。'; return 1; }
   root="$(git -C "$PARENT_REPO_DIR" rev-parse --show-toplevel)" || return 1
   [[ "${root:A}" == "$PARENT_REPO_DIR" ]] || { fail '目标不是独立父仓根目录。'; return 1; }
   PARENT_GIT_DIR="$(git -C "$PARENT_REPO_DIR" rev-parse --absolute-git-dir)" || return 1

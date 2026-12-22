@@ -4,6 +4,10 @@
 
 ---
 
+## 🔥 前言
+
+> 当前总行数：9（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ## 一、Git 子模块维护
 
 三条 macOS 入口可直接双击，也可从终端用绝对路径执行。脚本按自身位置解析父仓的 Git 工作区，日志位置以终端输出为准。完整菜单和配置见[父仓使用说明](../README.md#submodule-scripts)。
@@ -14,6 +18,6 @@
 
 ## 二、README 项目链接
 
-[README 链接过滤器](./ReadmeLinks.mjs/README.md)使用 Git 和 Node.js，预览项目链接，并按目标站点过滤父仓根 `README.md`。只有显式调用发布命令才访问对应远端。
+[README 链接过滤器](./ReadmeLinks.mjs/README.md)使用 Git 和 Node.js 20 及以上版本，先生成与[整文件暂存](../.jobs-markdown-toc/README.md)一致的折叠目录，再预览父仓根 `README.md` 在两个站点上的项目链接。只有显式调用发布命令才访问对应远端。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

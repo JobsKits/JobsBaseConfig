@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "files": [
+    ".官网/README.md",
+    ".jobs-markdown-toc/README.md",
+    "README.md",
+    ".项目相关报告/JobsRemoteKits/README.md",
+    ".项目相关报告/2026-11-27 GitHub Actions 排查.md",
+    ".项目相关报告/2026-12-02 GitHub Actions 巡检.md",
+    ".项目相关报告/原生 iOS Demo 需求复核.md",
+    ".项目相关报告/大前端 Demo 聚合与本地公共包巡检.md"
+  ],
+  "countOnly": [
+    ".Scripts/README.md",
+    ".Scripts/ReadmeLinks.mjs/README.md",
+    ".子Git配置.md",
+    ".项目相关报告/JobsMobileDB/README.md"
+  ]
+}

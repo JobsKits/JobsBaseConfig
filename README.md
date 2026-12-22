@@ -1,37 +1,54 @@
-# <span id="前言">JobsBaseConfig</span>
+# JobsBaseConfig
 
-[![collection · Demo Projects](https://img.shields.io/badge/collection-Demo%20Projects-0369a1?logo=git&logoColor=white)](#submodule-quick-look)
-[![Android · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/android-native-demo-build.yml?branch=main&label=Android&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/android-native-demo-build.yml?query=branch%3Amain)
-[![HarmonyOS · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/harmony-native-demo-build.yml?branch=main&label=HarmonyOS&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/harmony-native-demo-build.yml?query=branch%3Amain)
-[![RN · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/rn-demo-build.yml?branch=main&label=RN&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/rn-demo-build.yml?query=branch%3Amain)
-[![uni-app · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/uni-app-demo-build.yml?branch=main&label=uni-app&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/uni-app-demo-build.yml?query=branch%3Amain)
-[![Web · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/web-demo-build.yml?branch=main&label=Web&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/web-demo-build.yml?query=branch%3Amain)<br>
-[![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsBaseConfig?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsBaseConfig)
-[![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsBaseConfig?style=flat&color=2563a9)](https://github.com/JobsKits/JobsBaseConfig/forks)
-[![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsBaseConfig?color=c05621)](https://github.com/JobsKits/JobsBaseConfig/issues)
-[![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsBaseConfig?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsBaseConfig/pulls)
-[![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsBaseConfig?color=b43671)](https://github.com/JobsKits/JobsBaseConfig/commits/main/)
-[![GitHub 统计的语言数](https://img.shields.io/github/languages/count/JobsKits/JobsBaseConfig?color=0f766e)](https://github.com/JobsKits/JobsBaseConfig)
-[![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsBaseConfig?color=0369a1)](https://github.com/JobsKits/JobsBaseConfig/tree/main)
-[![许可证](https://img.shields.io/github/license/JobsKits/JobsBaseConfig?color=31783f)](./LICENSE)
+[![collection · Demo Projects](https://img.shields.io/badge/collection-Demo%20Projects-0369a1?logo=git&logoColor=white)](#submodule-quick-look) [![Android · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/android-native-demo-build.yml?branch=main&label=Android&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/android-native-demo-build.yml?query=branch%3Amain) [![HarmonyOS · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/harmony-native-demo-build.yml?branch=main&label=HarmonyOS&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/harmony-native-demo-build.yml?query=branch%3Amain) [![RN · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/rn-demo-build.yml?branch=main&label=RN&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/rn-demo-build.yml?query=branch%3Amain) [![uni-app · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/uni-app-demo-build.yml?branch=main&label=uni-app&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/uni-app-demo-build.yml?query=branch%3Amain) [![Web · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/web-demo-build.yml?branch=main&label=Web&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/web-demo-build.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsBaseConfig?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsBaseConfig) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsBaseConfig?style=flat&color=2563a9)](https://github.com/JobsKits/JobsBaseConfig/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsBaseConfig?color=c05621)](https://github.com/JobsKits/JobsBaseConfig/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsBaseConfig?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsBaseConfig/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsBaseConfig?color=b43671)](https://github.com/JobsKits/JobsBaseConfig/commits/main/) [![GitHub 统计的语言数](https://img.shields.io/github/languages/count/JobsKits/JobsBaseConfig?color=0f766e)](https://github.com/JobsKits/JobsBaseConfig) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsBaseConfig?color=0369a1)](https://github.com/JobsKits/JobsBaseConfig/tree/main) [![许可证](https://img.shields.io/github/license/JobsKits/JobsBaseConfig?color=31783f)](./LICENSE)
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
 
-查阅[直属项目仓库](#submodule-quick-look)。子仓下载、关联修复与清单补缺见[Git 子模块脚本](#submodule-scripts)。
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、获取工程与阅读文档](#checkout-guide)
+  - [1.1、本地目录与发布目录](#markdown-toc-sync)
+  - [1.2、只拉取与维护子模块](#readonly-submodule-mode)
+  - [1.3、下载缓存与断点恢复](#download-resume-cache)
+  - [1.4、完成标记与网络重试](#download-complete-marker)
+  - [1.5、直属项目仓库](#submodule-quick-look)
+  - [1.6、子模块克隆地址](#submodule-clone-addresses)
+- [二、项目白皮书](#jobs-toc-heading-9)
+- [三、Git 子模块脚本](#submodule-scripts)
+  - [【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command](#jobs-toc-heading-11)
+  - [【MacOS】🧭更新引用Git父仓=\>子仓.command](#jobs-toc-heading-12)
+  - [【MacOS】🧾更新gitmodules.command](#jobs-toc-heading-13)
+  - [ReadmeLinks.mjs](#jobs-toc-heading-14)
+- [四、iPhone Duo 与动态窗口适配](#iphone-duo)
+- [五、WebSocket 局域网联调](#websocket-lan-chat)
+- [六、各工程自动巡检](#app-inspection)
+- [七、子仓 Codex Skills](#project-codex-skills)
+- [八、持续集成 GitHub Actions](#github-actions)
 
-运行 Demo 的设备与电脑终端互发消息见 [WebSocket 局域网联调](#websocket-lan-chat)。
+</details>
+<!-- jobs-toc:end -->
 
-<strong id="jobs-mobile-db">跨端移动数据库</strong>　在各工程首页展开「数据库」，选择 [**JobsMobileDB**](./项目相关报告/JobsMobileDB/README.md)。生成样例、离线发一条消息，再打开核对待发状态。重复确认后仍应只有一条已发送消息。[12 个子仓及独立 OC 新工程的入口、编译结果和实测记录](./项目相关报告/JobsMobileDB/README.md#hosts)分别列出已验证能力与未验平台。
+---
 
-独立媒体九宫格支持编辑、拖动换位与删除、图片／视频统一预览。各工程的「九宫格」与「朋友圈」入口和验收记录见 [跨端九宫格与朋友圈](<./项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#cross-platform-media-grid-20261204>)。
+## 🔥 <span id="前言">前言</span>
 
-各工程的[自动巡检](#app-inspection)覆盖 iPhone 真机、iOS 模拟器、Android、HarmonyOS 和浏览器等实际运行目标。每个工具独立操作对应工程，保存步骤、截图和结果，并附上手说明。
+> 当前总行数：190（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-<strong id="markdown-toc-sync">同步后文档目录：本地 `[toc]`，提交后发布折叠目录</strong>
+[**JobsBaseConfig 官网**](https://jobskits.github.io/JobsBaseConfig/) · [官网说明](./.官网/README.md) · [部署记录](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/website-pages.yml)
 
-本地编辑保留独占行 `[toc]`；整文件暂存时由 [**Git**](https://git-scm.com/) 过滤器生成按标题层级缩进、默认收起的可折叠目录，正常提交推送后供远端展示。下载入口逐仓检查已生效的 `filter.jobs-markdown-toc` 配置，再决定是否恢复当前工作区；父仓配置不能代替子仓配置。
+JobsBaseConfig 汇集同一组功能在不同技术栈中的实现。要比较一个示例，先选工程，再从该工程首页的「功能实验室」进入。要复现父仓的一次构建，请以当次提交锁定的子模块版本为准。
+
+## 一、<span id="checkout-guide">获取工程与阅读文档</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+先看 [12 个直属项目仓库](#submodule-quick-look)。父仓的[官网源码](./.官网/)、[项目报告](./.项目相关报告/)、[管理脚本](./.Scripts/)和[子仓配置笔记](./.子Git配置.md)均以点开头。在 Finder 中按 `⌘⇧.` 可切换显示。子仓下载、关联修复与清单补缺见[Git 子模块脚本](#submodule-scripts)。
+
+### 1.1、<span id="markdown-toc-sync">本地目录与发布目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+[父仓目录过滤器](./.jobs-markdown-toc/README.md)只处理[清单](./.jobs-markdown-toc/manifest.json)内的文件。本地编辑保留独占行 `[toc]`；整文件暂存时由 [**Git**](https://git-scm.com/) 过滤器生成按标题层级缩进、默认收起的可折叠目录，正常提交推送后供远端展示。下载入口逐仓检查已生效的 `filter.jobs-markdown-toc` 配置，再决定是否恢复当前工作区；父仓配置不能代替子仓配置。
 
 | 本仓配置与工具 | 同步入口处理 | 结果与依赖 |
 | --- | --- | --- |
@@ -41,7 +58,7 @@
 
 默认只拉取的首次克隆先以 `--no-checkout` 复制已预检对象，记录真实远端地址后才首次安全检出，让按真实 URL 匹配的机器过滤器有机会生效；不会为此再次联网获取未经预检的提交。已有生成目录的恢复以当前磁盘正文为来源，不从旧 `HEAD` 或暂存区覆盖正文，也不自动暂存、提交或推送。当前机器尚未注册或换机后没有有效配置时，仍按表中“跳过”处理，不能承诺首次落盘已经是 `[toc]`。
 
-<strong id="readonly-submodule-mode">先选用途：只拉取电脑默认跟随分支最新，子仓保持本地分支</strong>
+### 1.2、<span id="readonly-submodule-mode">只拉取与维护子模块</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 用途、维护菜单、子仓多选和同步深度统一使用 [**fzf**](https://formulae.brew.sh/formula/fzf)。两种模式启动前都需已有可用 fzf，缺失或损坏时安全停止并提示修复，不自动退回数字菜单。维护菜单按 `←` 返回用途页，子仓与深度页按 `←` 返回维护菜单；返回后保留当前深度并恢复菜单位置。子仓多选用回车勾选 / 取消、空格确认、`Ctrl+A` 全选、`Ctrl+D` 清空；空选不启动同步，`Esc` / `Ctrl+C` 取消本轮。返回只改变后续选择，已经完成的父仓更新不会撤销。
 
@@ -62,7 +79,7 @@
 
 下文关于清单新增、多选、可切换同步深度、目录清理及自动提交的既有流程，均指显式选择的**维护模式**。只拉取模式默认向下递归到分支最新，不使用这些写入父仓的开关；子仓最新提交与父仓 gitlink 可能不同，父仓会显示待审阅的子模块指针改动。两种模式都保留各仓独立清单和来源显示；两种模式均使用本次私有随机日志，终端会输出实际路径。
 
-<strong id="download-resume-cache">网络不稳定时：保留下载缓存，安全发布工作树</strong>
+### 1.3、<span id="download-resume-cache">下载缓存与断点恢复</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 只拉取与维护模式都会复用已有工作树。首次下载先把目标分支获取到持久裸对象库，再在实际 Git 元数据目录内的本次临时目录以 `--no-checkout` 复制对象、设置真实远端、检出并核验固定提交；全部成功后才移入经过复检的空目标目录。获取或检出失败时只清理本次临时目录，保留持久缓存供重跑使用，不把半成品工作树留在目标位置，不覆盖已有非空目录。已有条件过滤器仍在真实远端配置完成后的首次检出参与转换，不额外联网获取未经预检的提交。
 
@@ -70,7 +87,7 @@
 
 需要同步时正常获取最新分支，已完整下载的对象参与增量协商；后续某仓失败不会清除前面已下载成功的准备对象。**这不是半截 pack 按字节续传**：当前尚未完整接收的 pack 仍可能重新传输。只拉取的首次下载使用 `--depth=1`；维护模式沿用 `SUBMODULE_SHALLOW_CLONE`、`SUBMODULE_DEPTH` 和 `SUBMODULE_FETCH_TAGS`。已有完整仓不改成浅仓，已有工作树更新不重新设置浅克隆深度；浅克隆主要减少历史，当前工作文件中的大包仍须下载。
 
-<strong id="download-complete-marker">每仓完成标记：先查询远端，版本匹配才跳过</strong>
+### 1.4、<span id="download-complete-marker">完成标记与网络重试</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 每次运行先用 `ls-remote` 查询目标分支的远端最新提交，再核对该仓实际 Git 目录中的 `jobs-download-complete`。标记记录来源签名（包含配置来源与实际展开 URL 的哈希）、目标分支和已完成提交；本地 `HEAD`、当前分支、远端提交和标记全部匹配，并通过源码风险检查，默认才跳过**当前仓库**的下载与检出。来源哈希避免把带凭据的原始地址写进完成标记。
 
@@ -109,14 +126,14 @@ git rev-parse --git-path jobs-download-complete
 
 ```shell
 JOBS_DOWNLOAD_TIMEOUT=1800 \
-  /bin/zsh './Scripts/【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command'
+  /bin/zsh './.Scripts/【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command'
 ```
 
 终端来源块后会显示 `下载缓存（重跑复用已完成对象）` 及其实际路径。这里的下载对象缓存与 `modules/` 中已有子模块的索引、配置和历史不同；后者仍按原有归属及索引保护规则处理，不能为重试删除它们。
 
 维护模式补齐或新增登记时，不自动写入 `branch = main`；已有 `branch` 与缺省状态均保留。显式 `branch` 严格指定目标分支，`.` 继承直接父仓分支；未配置时跟随子仓远端默认分支。目标不存在、直接父仓分支无法确定或远端默认分支无法确定时停止。
 
-<strong id="submodule-quick-look">直属项目仓库</strong>
+### 1.5、<span id="submodule-quick-look">直属项目仓库</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 以下 12 个项目是父仓的直属 Git 子模块。项目名链接打开本站的代码仓库，目录名链接打开该项目的 README。
 
@@ -139,40 +156,50 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 <!-- jobs-readme-links:end -->
 
-<strong id="submodule-clone-addresses">子模块克隆地址</strong>
+### 1.6、<span id="submodule-clone-addresses">子模块克隆地址</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 同一命名空间下的同名兄弟仓可使用相对地址。从 `https://github.com/JobsKits/JobsBaseConfig.git` 克隆时，配置中的 `../JobsOCBaseConfigDemo.git` 解析到 `https://github.com/JobsKits/JobsOCBaseConfigDemo.git`，该目录检出 OC 项目的 `main` 分支。
 
 `.gitmodules` 也可以登记完整克隆地址。它决定初始下载线路，项目表用于本站浏览。若需要改用本站子仓下载，在父仓设置 `git config --local submodule.<本地目录名>.url <本站克隆地址>`，然后检出对应子模块。目标子仓须包含父仓 gitlink 锁定的提交。
 
-## 一、项目白皮书 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-9" data-jobs-toc="v2">二、项目白皮书 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-[父仓脚本目录](./Scripts/README.md)内的 `.command` 入口先显示内置自述，标题和正文使用绿色，误输入时重新等待空回车；在终端按回车确认后才进入原有流程，按 `Ctrl+C` 取消。非彩色终端显示纯文本；没有可交互输入时停止，避免确认缺失后继续执行。
+运行 Demo 的设备与电脑终端互发消息见 [WebSocket 局域网联调](#websocket-lan-chat)。
+
+<strong id="jobs-mobile-db">跨端移动数据库</strong>　在各工程首页展开「数据库」，选择 [**JobsMobileDB**](./.项目相关报告/JobsMobileDB/README.md)。生成样例、离线发一条消息，再打开核对待发状态。重复确认后仍应只有一条已发送消息。[12 个子仓及独立 OC 新工程的入口、编译结果和实测记录](./.项目相关报告/JobsMobileDB/README.md#hosts)分别列出已验证能力与未验平台。
+
+<strong id="jobs-remote-kits">屏幕共享与控制授权</strong>　在各工程搜索 [JobsRemoteKits](./.项目相关报告/JobsRemoteKits/README.md)。打开本机练习桌面，先点画面验证拒绝，再申请并允许控制，收回后再次点击应被拦截。12 个子仓和独立 OC 新工程共用同一份离线组件，各端实测范围分别记录。
+
+独立媒体九宫格支持编辑、拖动换位与删除、图片／视频统一预览。各工程的「九宫格」与「朋友圈」入口和验收记录见 [跨端九宫格与朋友圈](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#cross-platform-media-grid-20261204>)。
+
+各工程的[自动巡检](#app-inspection)覆盖 iPhone 真机、iOS 模拟器、Android、HarmonyOS 和浏览器等实际运行目标。每个工具独立操作对应工程，保存步骤、截图和结果，并附上手说明。
+
+[父仓脚本目录](./.Scripts/README.md)内的 `.command` 入口先显示内置自述，标题和正文使用绿色，误输入时重新等待空回车；在终端按回车确认后才进入原有流程，按 `Ctrl+C` 取消。非彩色终端显示纯文本；没有可交互输入时停止，避免确认缺失后继续执行。
 
 > 程序员是一个高消耗的职业，除了日常基本的业务开发以外，新事物的不断涌现也需要持续性的学习，所以是一件非常消耗精力的事；而且由于长期的高压、高情绪、熬夜，**会打乱人体内正常的内分泌节奏**，大概率也会逐渐的引发各种职业疾病。业内普遍认为程序员的**黄金年龄在25～35周岁**。那么，还是希望，在我们（亦或者是暂时性的）离开这个行业的时候，一定要为自己或者后人，留下点什么，算是这么多年的一个工作总结。此外，能最大化的辅助人，帮助其在极短的时间内去：<u>回忆/上手/学习/实验</u>这个编程语言下的工程项目。所以，此项目就一定是要结合商业需求去务实拓展，解决当前痛点。
 
-跨端工程状态、OC `byPods` 分支与 Swift UIKit 双基准、本地包与源码可见性见[大前端 Demo 聚合与本地公共包巡检](<./项目相关报告/大前端 Demo 聚合与本地公共包巡检.md>)。
+跨端工程状态、OC `byPods` 分支与 Swift UIKit 双基准、本地包与源码可见性见[大前端 Demo 聚合与本地公共包巡检](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md>)。
 
-[Demo 首页浮钟](<./项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#home-clock-20261213>)短按进入「世界时钟」，原地长按松手直接关闭，长按拖动可吸边。关闭后可在首页设置中重新开启。
+[Demo 首页浮钟](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#home-clock-20261213>)短按进入「世界时钟」，原地长按松手直接关闭，长按拖动可吸边。关闭后可在首页设置中重新开启。
 
-各子仓的 Demo 源码按首页 Section 组织，统一从各仓的分组说明定位。 [本轮迁移与验证](<./项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#demo-sections-20261212>)
+各子仓的 Demo 源码按首页 Section 组织，统一从各仓的分组说明定位。 [本轮迁移与验证](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#demo-sections-20261212>)
 
 * 此项目名下管理了：
   * [**Flutter**](https://flutter.dev/)@[实例代码工程项目](https://github.com/JobsKits/JobsFlutterBaseConfigDemo)
   * **Objective-C** · [`main` 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main) · [`byPods` 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods)
-  * [**Swift**]()@[实例代码工程项目](https://github.com/JobsKits/JobsSwiftBaseConfigDemo)
-  * [**React Native**](https://reactnative.dev/)@[RN Demo 工程](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/README.md) · [Swift UIKit 对齐盘点](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/%E9%A1%B9%E7%9B%AE%E7%9B%B8%E5%85%B3%E6%8A%A5%E5%91%8A/RN%20App%20%E9%AA%A8%E6%9E%B6%E8%B5%84%E4%BA%A7%E7%9B%98%E7%82%B9.md) · [编译回归](./.github/workflows/rn-demo-build.yml)
-  * [**JavaScript**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)@[独立 Web Demo 工程](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md) · [资产盘点](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/%E9%A1%B9%E7%9B%AE%E7%9B%B8%E5%85%B3%E6%8A%A5%E5%91%8A/JavaScript%20App%20%E9%AA%A8%E6%9E%B6%E8%B5%84%E4%BA%A7%E7%9B%98%E7%82%B9.md) · [编译回归](./.github/workflows/web-demo-build.yml)
-  * [**Vue 3**](https://cn.vuejs.org/)@[独立 Web Demo 工程](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md) · [资产盘点](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/%E9%A1%B9%E7%9B%AE%E7%9B%B8%E5%85%B3%E6%8A%A5%E5%91%8A/Vue%203%20App%20%E9%AA%A8%E6%9E%B6%E8%B5%84%E4%BA%A7%E7%9B%98%E7%82%B9.md) · [编译回归](./.github/workflows/web-demo-build.yml)
-  * [**Vue 3 + uni-app**](https://uniapp.dcloud.net.cn/)@[uni-app Demo 工程](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/README.md) · [Swift UIKit 对齐盘点](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/%E9%A1%B9%E7%9B%AE%E7%9B%B8%E5%85%B3%E6%8A%A5%E5%91%8A/uni-app%20App%20%E9%AA%A8%E6%9E%B6%E8%B5%84%E4%BA%A7%E7%9B%98%E7%82%B9.md) · [编译回归](./.github/workflows/uni-app-demo-build.yml)
+  * [**Swift**](https://www.swift.org/) · [UIKit 工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) · [SwiftUI 工程](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo)
+  * [**React Native**](https://reactnative.dev/)@[RN Demo 工程](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/rn-demo-build.yml)
+  * [**JavaScript**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)@[独立 Web Demo 工程](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/web-demo-build.yml)
+  * [**Vue 3**](https://cn.vuejs.org/)@[独立 Web Demo 工程](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/web-demo-build.yml)
+  * [**Vue 3 + uni-app**](https://uniapp.dcloud.net.cn/)@[uni-app Demo 工程](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/uni-app-demo-build.yml)
   * [**Android Java**](https://developer.android.com/)@[独立 Java Demo 工程](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/android-native-demo-build.yml)
   * [**Android Kotlin**](https://developer.android.com/kotlin)@[独立 Kotlin Demo 工程](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/android-native-demo-build.yml)
   * [**HarmonyOS ArkTS**](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/start-with-ets-stage/)@[独立 ArkTS Demo 工程](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/harmony-native-demo-build.yml)
   * [**HarmonyOS 仓颉**](https://developer.huawei.com/consumer/cn/cangjie)@[独立仓颉 Demo 工程](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/README.md) · [编译回归](./.github/workflows/harmony-native-demo-build.yml)
 
-## 二、<span id="submodule-scripts">Git 子模块脚本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 三、<span id="submodule-scripts">Git 子模块脚本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### [【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command](./Scripts/【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command)
+### <span id="jobs-toc-heading-11" data-jobs-toc="v2">[【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command](./.Scripts/【MacOS】⏬下载配置当前Git子模块（可向下同步递归）.command)</span><!-- jobs-toc:heading-end -->
 
 
 > **目的：** 默认递归拉取已登记子模块目标分支的最新提交，保持本地跟踪分支；显式维护模式保留清单与登记能力。
@@ -203,7 +230,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 * 默认自动提交入口父仓的关联变化，不自动推送。
   * 设置 `AUTO_PARENT_COMMIT=0`：跳过提交；`AUTO_PARENT_PUSH=1`：启用父仓推送。
 
-### [【MacOS】🧭更新引用Git父仓=>子仓.command](./Scripts/【MacOS】🧭更新引用Git父仓=%3E子仓.command)
+### <span id="jobs-toc-heading-12" data-jobs-toc="v2">[【MacOS】🧭更新引用Git父仓=>子仓.command](./.Scripts/【MacOS】🧭更新引用Git父仓=%3E子仓.command)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 修复目录改名、旧路径残留或元数据指向错误，让父仓关联符合当前磁盘布局。
 
@@ -216,7 +243,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 * 修复可证明失效的工作树指向，暂存各子仓当前提交号，用官方命令归集元数据并补齐父仓本地登记。
 * 核对磁盘目录、清单和父仓子模块指针是否一致，输出状态；不拉取代码、不提交、不推送。
 
-### [【MacOS】🧾更新gitmodules.command](./Scripts/【MacOS】🧾更新gitmodules.command)
+### <span id="jobs-toc-heading-13" data-jobs-toc="v2">[【MacOS】🧾更新gitmodules.command](./.Scripts/【MacOS】🧾更新gitmodules.command)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 将新放入的直属子仓完整纳入父仓子模块管理，保留已有登记与指针。
 
@@ -229,11 +256,28 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 * 补齐 `.gitmodules` 和缺失的子模块指针，初始化本地登记，将元数据归集到父仓。
 * 核验父子关系和子仓提交号；仅暂存必要关联，不联网拉取、不提交、不推送。
 
-父仓项目链接的双站预览和发布流程见 [README 链接过滤器](./Scripts/ReadmeLinks.mjs/README.md)。
+### <span id="jobs-toc-heading-14" data-jobs-toc="v2">[ReadmeLinks.mjs](./.Scripts/ReadmeLinks.mjs/ReadmeLinks.mjs)</span><!-- jobs-toc:heading-end -->
 
-## 三、<span id="iphone-duo">iPhone Duo 与动态窗口适配</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+> **目的**　保留同一份折叠目录，让项目表指向当前站点的实际仓库和 README。
 
-四个项目按 [**Apple 动态窗口适配步骤**](https://developer.apple.com/iphone-duo/prepare/)检查当前容器尺寸、运行中重新布局、逐边安全区、场景窗口和图片显示密度。使用 [**Xcode**](https://developer.apple.com/xcode) 27.1 / iOS 27.1 SDK 或更新版本构建；各项目原有最低系统版本继续保留。
+- 用 [双站预览命令](./.Scripts/ReadmeLinks.mjs/README.md)读取工作区正文，核对目录及各仓链接。预览不访问远端。
+- 发布入口读取本地 `main` 的已提交版本，校验目录和项目映射。源站直接推送该提交，另一站通过临时索引生成只改 README 的发布版本。
+- 仅演练时使用 `--dry-run`，仍需联网检查。目标分支有独立变更时停止。
+
+## 四、<span id="iphone-duo">iPhone Duo 与动态窗口适配</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**2026-12-22 首页复核**。本目录 12 个子项目中，8 个有 iOS 应用、跨端入口或可在 iOS 访问的 H5。另核对同级独立工程 `JobsOCBaseConfigDemo@ByPods`。Android Java、Android Kotlin 和两套鸿蒙工程没有 iOS 宿主。
+
+| 入口与资产盘点 | 窗口变化时的首页行为 |
+| --- | --- |
+| [Swift UIKit](<./JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[OC 主工程](<./JobsBaseConfig@JobsOCBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>)、OC byPods | 旋转计时与“按”默认分居右下、左下，左上时钟跟随导航栏底边。拖动后保留吸附边。 |
+| [SwiftUI](<./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>) | 保留原有右下浮钟，随安全区重排。该首页没有独立的旋转计时按钮。 |
+| [Flutter](<./JobsBaseConfig@JobsFlutterBaseConfigDemo/.项目相关报告/Flutter-App骨架资产盘点.md>)、[React Native](<./JobsBaseConfig@JobsRNBaseConfigDemo/.项目相关报告/RN App 骨架资产盘点.md>) | 使用当前工具栏高度与窗口可用范围，折展时重算按钮位置。 |
+| [JavaScript 宿主](<./JobsBaseConfig@JobsJavaScriptBaseConfigDemo/.项目相关报告/JavaScript App 骨架资产盘点.md>)、[uni-app](<./JobsBaseConfig@JobsUniAppBaseConfigDemo/.项目相关报告/uni-app App 骨架资产盘点.md>)、[Vue 3 H5](<./JobsBaseConfig@JobsVue3BaseConfigDemo/.项目相关报告/Vue 3 App 骨架资产盘点.md>) | 触控窗口按实际导航、可见视口与安全区定位，宽屏下浮控跟随可用边界。 |
+
+**实测范围**。iOS 27.3 Duo 模拟器上，Swift UIKit、SwiftUI、OC 新旧、Flutter、React Native、JavaScript 七个宿主均完成构建、安装和首页验证。Vue 3、uni-app 的 H5 生产包在临时 WKWebView 中通过本机 HTTP 运行。逐图检查闭合、半折、展开、转向及还原，核对导航可见、时钟与现有底部按钮的位置。未覆盖真机、左右分屏、每个 Demo 子页面、Safari 或 uni-app 原生 IPA。
+
+**2026-10-24 构建基线**。以下四个项目按 [**Apple 动态窗口适配步骤**](https://developer.apple.com/iphone-duo/prepare/)检查当前容器尺寸、运行中重新布局、逐边安全区、场景窗口和图片显示密度。使用 [**Xcode**](https://developer.apple.com/xcode) 27.1 / iOS 27.1 SDK 或更新版本构建；各项目原有最低系统版本继续保留。
 
 | 项目 | 适配落点 | 本轮验证 | 详细说明 |
 | --- | --- | --- | --- |
@@ -244,11 +288,11 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入和请求状态保持，见其 [README](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/my_flutter/README.md)。
 
-验收记录更新于 2026-10-24，对应表中所列提交和运行。OC `main` 分支的[协议图工作流](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/40049466303)也已成功。Duo 完整姿态交互仍待可用环境验收。前轮模拟器启动报 `Data Migration Failed`，闭合、半折、展开及左右分屏需要实际操作验收。
+上表仅对应当时所列提交和运行。OC `main` 分支的[协议图工作流](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/40049466303)也已成功。当时模拟器启动报 `Data Migration Failed`，未验证各姿态。后续本地模拟器验收范围见各子项目资产盘点。
 
 验证记录与未处理边界以各子仓 README 为准。第三方、供应商、生成源码和他人署名文件保持原样；无调用方上下文的历史全局尺寸 / 渲染入口仍有兼容边界，不能据此宣称全仓已消除屏幕假设。折痕保留区、自定义铰链交互、相机双屏、App Store 截图与上架不属于基础动态布局的验收结果。
 
-## 四、<span id="websocket-lan-chat">WebSocket 局域网联调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 五、<span id="websocket-lan-chat">WebSocket 局域网联调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 让运行 Demo 的设备与 Mac 加入可互访的局域网。在 Mac 启动一个终端工具，确认看到本次的 `ws://主机:端口`，再从相应 Demo 连接。终端显示客户端发送的文字，在终端输入一行并回车可回复客户端。
 
@@ -257,7 +301,7 @@ Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入
 - 可配置地址的客户端 · [SwiftUI](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/blob/main/README.md) · [React Native](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/README.md) · [Android Java](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/README.md#websocket-chat) · [Android Kotlin](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo/blob/main/README.md#websocket-chat) · [HarmonyOS ArkTS](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/README.md#websocket-chat) · [HarmonyOS 仓颉](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/README.md#websocket-chat)
 - 浏览器客户端 · [JavaScript](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md#websocket-chat) · [Vue 3](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md#websocket-chat) · [uni-app H5](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/README.md#websocket-chat)。HTTP 开发页可以使用局域网明文 `ws://`，HTTPS 页面需要可用的 `wss://` 服务。
 
-## 五、<span id="app-inspection">各工程自动巡检</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 六、<span id="app-inspection">各工程自动巡检</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 巡检由各子仓独立启动。按工程选择 iPhone 真机、iOS 模拟器、Android 设备、HarmonyOS 目标或浏览器，保存实际执行步骤、截图与结果。可用目标和安装前提见对应工程的上手说明。
 
@@ -269,7 +313,7 @@ Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入
 | HarmonyOS ArkTS、HarmonyOS 仓颉 | [ArkTS](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/Scripts/Tools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AA%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80.command/README.md) · [仓颉](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/Scripts/Tools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AA%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80.command/README.md)。使用 HDC 启动应用，保存组件树、截图和结果。 |
 | JavaScript、Vue 3、uni-app H5 | [JavaScript](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md#websocket-chat) · [Vue 3](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md#websocket-chat) · [uni-app H5](https://github.com/JobsKits/JobsUniAppBaseConfigDemo/blob/main/README.md#websocket-chat)。在浏览器验证首页、WebSocket 联调和断开，保存截图和 JSON 结果。 |
 
-## 六、<span id="project-codex-skills">子仓 Codex Skills</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 七、<span id="project-codex-skills">子仓 Codex Skills</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 12 个直属子仓在根目录的 `Scripts/` 管理工程脚本。进入任一子仓后可独立运行对应的项目级 Skills 同步。
 
@@ -280,5 +324,23 @@ Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入
 所有子仓同步 `jobs-github-actions`、`jobs-git-repository`、`jobs-markdown-docs` 和 `jobs-macos-shell`。工程专用条目见各自的 `Scripts/ScriptsByAI.command/Skills.list`。脚本分别验证 Node.js、`npx`、通过 `npx` 启动的 `skills` CLI 和 Git，再从 JobsSkills 仓库安装或更新清单项。生成的 Skill 目录、版本锁和同步锁由项目 Git 忽略。
 
 OC、Swift UIKit、SwiftUI 和 Flutter 有随仓维护的 Podfile。常规 `pod install` 集成完成后调用同一脚本，同步失败时会提示。可用 `JOBS_SKIP_AI_SKILLS=1` 跳过本次自动同步。React Native 的 Expo iOS 工程由工具生成，其 CocoaPods 规范通过独立脚本安装。
+
+<!-- jobs-readme-links:github-only:start -->
+
+## 八、<span id="github-actions">持续集成 [**GitHub Actions**](https://docs.github.com/actions)</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+父仓按提交中的子模块指针检出工程。推送到 `main` 或向它发起拉取请求时，只有命中各工作流列出的子模块、`.gitmodules` 或相关配置路径才运行。也可手动选择工作流。仅修改本页不会触发父仓构建。
+
+| 工作流 | 检查与产物 |
+| --- | --- |
+| [Android](./.github/workflows/android-native-demo-build.yml) | 分别检查 Java、Kotlin 工程的启动配置，编译、运行 Lint，核验 Debug APK |
+| [HarmonyOS](./.github/workflows/harmony-native-demo-build.yml) | 构建并校验 ArkTS 未签名 HAP，核对仓颉依赖和目录。仓颉 HAP 仅在 `main` 手动勾选 `cangjie_hap` 时由自托管机器构建 |
+| [React Native](./.github/workflows/rn-demo-build.yml) | 类型与功能目录检查、Android 脚本打包，通过后构建 iOS 模拟器 Release 应用及 Android arm64 Debug APK |
+| [uni-app](./.github/workflows/uni-app-demo-build.yml) | 联合检出 uni-app 与 RN，检查类型和目录，编译 H5、微信小程序及 App 资源 |
+| [Web](./.github/workflows/web-demo-build.yml) | 分别测试、构建 JavaScript 和 Vue 3，上传静态站点 |
+
+在[父仓运行记录](https://github.com/JobsKits/JobsBaseConfig/actions)的 **Artifacts** 中下载产物或日志，保留期为 7 天。各技术栈自身的提交、构建与测试记录见[各子仓 README](#submodule-quick-look) 的「持续集成」章节。
+
+<!-- jobs-readme-links:github-only:end -->
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -3,16 +3,19 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkMarkdown, cleanMarkdown } from '../../.jobs-markdown-toc/MarkdownToc.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const mainRef = 'refs/heads/main';
-const manifestPath = 'Scripts/ReadmeLinks.mjs/remotes.json';
+const manifestPath = '.Scripts/ReadmeLinks.mjs/remotes.json';
 const legacyManifestPath = '.jobs-readme-links/remotes.json';
 const sourceVariable = 'JOBS_README_LINKS_SOURCE';
 const legacyMessage = 'Publish Gitee README links';
 const publicationMessage = 'Publish Gitee README';
 const tableStart = '<!-- jobs-readme-links:start -->';
 const tableEnd = '<!-- jobs-readme-links:end -->';
+const githubStart = '<!-- jobs-readme-links:github-only:start -->';
+const githubEnd = '<!-- jobs-readme-links:github-only:end -->';
 const projectRow = /^\| \[(Jobs\w+)\]\(https:\/\/github\.com\/JobsKits\/\1(?:\/tree\/main)?\) \| \[`JobsBaseConfig@\1`\]\(https:\/\/github\.com\/JobsKits\/\1\/blob\/main\/README\.md\) \|\r?$/;
 const legacyRow = /^(\| \[(Jobs\w+)\]\()(https:\/\/[^)]+)(\) \| \[`JobsBaseConfig@\2`\]\(\.\/JobsBaseConfig@\2\/README\.md\) \| \[GitHub\]\((https:\/\/github\.com\/[^)]+)\) \| \[Gitee\]\((https:\/\/gitee\.com\/[^)]+)\) \|\r?)$/;
 
@@ -39,16 +42,26 @@ function renderLegacyGitee(markdown) {
 function readManifest(source) {
   if (!source) return JSON.parse(readFileSync(join(root, manifestPath), 'utf8'));
   // 识别迁移前的发布提交需要读取当时提交中的映射。
-  const path = git(['ls-tree', '--name-only', source, '--', manifestPath]).trim() || legacyManifestPath;
+  const candidates = [manifestPath, 'Scripts/ReadmeLinks.mjs/remotes.json', legacyManifestPath];
+  const files = git(['ls-tree', '--name-only', source, '--', ...candidates]).trim().split('\n');
+  const path = candidates.find(file => files.includes(file));
+  if (!path) throw new Error('该提交缺少双站仓库映射。');
   return JSON.parse(git(['show', `${source}:${path}`]));
 }
 
 function withoutGitHubBadges(markdown) {
-  // 只移除封面前独占一行的 GitHub 徽标，正文和混排链接继续接受跨站校验。
+  // 仅处理封面前的纯徽标行，保留混排正文供跨站校验，兼容旧版单行徽标和行尾 <br>。
   const cover = markdown.indexOf('![Jobs出品，必属精品](');
   if (cover < 0) return markdown;
-  const badge = /^\[!\[[^\]\r\n]+\]\(https:\/\/img\.shields\.io\/github\/[^\s)]+\)\]\([^\s)]+\)(?:<br>)?\r?\n/gm;
-  return markdown.slice(0, cover).replace(badge, '') + markdown.slice(cover);
+  const badge = /\[!\[[^\]\r\n]+\]\(([^\s)]+)\)\]\([^\s)]+\)/g;
+  const header = markdown.slice(0, cover).replace(/^(\[!\[.*?)(?:<br>)?(\r?\n)/gm, (line, group, eol) => {
+    if (group.replace(badge, '').trim()) return line;
+    const badges = [...group.matchAll(badge)];
+    const kept = badges.filter(([, image]) => !image.startsWith('https://img.shields.io/github/'));
+    if (kept.length === badges.length) return line;
+    return kept.length ? kept.map(([link]) => link).join(' ') + eol : '';
+  });
+  return header + markdown.slice(cover);
 }
 
 function render(markdown, platform, repos) {
@@ -67,9 +80,19 @@ function render(markdown, platform, repos) {
   if (/(?:gitee|码云)/i.test(markdown)) {
     throw new Error('编辑版 README 只能引用 GitHub，Gitee 地址请写入仓库映射。');
   }
+  // 旧发布记录没有专属章节，核对历史版本时保留当时的目录形态。
+  if (markdown.includes(githubStart) || markdown.includes(githubEnd)) {
+    const [before, rest, ...extraStarts] = markdown.split(githubStart);
+    const [section, after, ...extraEnds] = (rest ?? '').split(githubEnd);
+    if (!section.trim() || after === undefined || before.includes(githubEnd) || extraStarts.length || extraEnds.length) {
+      throw new Error('README 需要一对完整的 GitHub 专属章节标记。');
+    }
+    if (platform === 'gitee') markdown = cleanMarkdown(before + after.replace(/^\r?\n\r?\n/, ''));
+  }
   if (platform === 'github') return markdown;
 
   const result = withoutGitHubBadges(markdown)
+    .replace(/^\[\*\*JobsBaseConfig 官网\*\*\]\(https:\/\/jobskits\.github\.io\/JobsBaseConfig\/\) · (\[官网说明\]\(\.\/\.?官网\/README\.md\)) · \[部署记录\]\(https:\/\/github\.com\/JobsKits\/JobsBaseConfig\/actions\/workflows\/website-pages\.yml\)$/m, '$1')
     .replace(/ · \[编译回归\]\(\.\/\.github\/workflows\/[^)]+\)/g, '')
     .replace(/\[([^\]]+)\]\(https:\/\/github\.com\/JobsKits\/[^/]+\/actions\/runs\/\d+\)/g, '$1')
     .replace(/https:\/\/github\.com\/JobsKits\/([\w.-]+)/g, (url, repository) => {
@@ -137,13 +160,14 @@ function previousPublicationSource(previous) {
 
 function filteredBlob(source, markdown, platform, env = process.env) {
   const attribute = git([`--attr-source=${source}`, 'check-attr', 'filter', '--', 'README.md'], { env }).trim();
-  if (attribute !== 'README.md: filter: jobs-readme-links') {
-    throw new Error('请在提交中保留根 README.md 的 Git 过滤器属性。');
+  if (attribute !== 'README.md: filter: jobs-markdown-toc' || !checkMarkdown(markdown)) {
+    throw new Error('请核对根 README.md 的目录过滤器，整文件暂存生成折叠目录后再提交。');
   }
+  // 只在这一条 hash-object 命令中叠加站点映射，不改变日常暂存和检出驱动。
   return git([
     `--attr-source=${source}`,
-    '-c', `filter.jobs-readme-links.clean=node ./Scripts/ReadmeLinks.mjs/ReadmeLinks.mjs clean ${platform}`,
-    '-c', 'filter.jobs-readme-links.required=true',
+    '-c', `filter.jobs-markdown-toc.clean=node ./.Scripts/ReadmeLinks.mjs/ReadmeLinks.mjs clean ${platform}`,
+    '-c', 'filter.jobs-markdown-toc.required=true',
     'hash-object', '-w', '--path=README.md', '--stdin',
   ], { env: { ...env, [sourceVariable]: source }, input: markdown }).trim();
 }
@@ -219,7 +243,7 @@ try {
   if (args.length === 2 && (action === 'preview' || action === 'clean') && ['github', 'gitee'].includes(option)) {
     const input = action === 'clean' ? 0 : join(root, 'README.md');
     const source = action === 'clean' ? process.env[sourceVariable] : undefined;
-    process.stdout.write(render(readFileSync(input, 'utf8'), option, readManifest(source)));
+    process.stdout.write(render(cleanMarkdown(readFileSync(input, 'utf8')), option, readManifest(source)));
   } else if (action === 'push-github' || action === 'push-gitee') {
     const options = args.slice(1);
     const platform = action.slice('push-'.length);
