@@ -258,11 +258,11 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 ### <span id="jobs-toc-heading-14" data-jobs-toc="v2">[ReadmeLinks.mjs](./.Scripts/ReadmeLinks.mjs/ReadmeLinks.mjs)</span><!-- jobs-toc:heading-end -->
 
-> **目的**　保留同一份折叠目录，让项目表指向当前站点的实际仓库和 README。
+> **目的**　用一个本地 `main` 发布两站的项目目录和 OC 子模块指针。
 
 - 用 [双站预览命令](./.Scripts/ReadmeLinks.mjs/README.md)读取工作区正文，核对目录及各仓链接。预览不访问远端。
-- 发布入口读取本地 `main` 的已提交版本，校验目录和项目映射。源站直接推送该提交，另一站通过临时索引生成只改 README 的发布版本。
-- 仅演练时使用 `--dry-run`，仍需联网检查。目标分支有独立变更时停止。
+- 开发仓直接推送已提交的版本。发布到使用 OC 快照的仓库时，脚本通过临时索引转换根 README 和折叠目录，核对 OC 老工程文件树后换用该仓库的 `main` 快照。其余子模块沿用开发提交中的指针。
+- 用 `--dry-run` 联网演练。正式发布只沿目标仓库当前 `main` 快进，文件树不符或发现独立改动时停止。请用[专用发布命令](./.Scripts/ReadmeLinks.mjs/README.md#publish)，避免普通推送覆盖快照指针。
 
 ## 四、<span id="iphone-duo">iPhone Duo 与动态窗口适配</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

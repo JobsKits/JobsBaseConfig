@@ -12,6 +12,9 @@ const legacyManifestPath = '.jobs-readme-links/remotes.json';
 const sourceVariable = 'JOBS_README_LINKS_SOURCE';
 const legacyMessage = 'Publish Gitee README links';
 const publicationMessage = 'Publish Gitee README';
+const releaseMessage = 'Publish Gitee main';
+const repairMessage = '修复码云 OC 老工程子模块指针，使用同一文件树的可克隆快照';
+const ocPath = 'JobsBaseConfig@JobsOCBaseConfigDemo';
 const tableStart = '<!-- jobs-readme-links:start -->';
 const tableEnd = '<!-- jobs-readme-links:end -->';
 const githubStart = '<!-- jobs-readme-links:github-only:start -->';
@@ -140,22 +143,107 @@ function readmeMode(commit) {
   return mode;
 }
 
-function previousPublicationSource(previous) {
-  const [commit, source] = git(['rev-list', '--parents', '-n', '1', previous]).trim().split(' ');
-  if (commit !== previous || !source) return null;
-  const message = git(['show', '-s', '--format=%s', previous]).trim();
-  if (message !== publicationMessage && message !== legacyMessage) return null;
+function remoteMain(url) {
+  return git(['ls-remote', '--refs', '--exit-code', '--', url, mainRef]).split('\t')[0];
+}
 
-  const paths = git(['diff-tree', '--no-commit-id', '--name-only', '-r', source, previous]).trim();
-  if (paths !== 'README.md' || readmeMode(source) !== readmeMode(previous)) return null;
-  try {
-    const expected = message === legacyMessage
-      ? renderLegacyGitee(readme(source))
-      : render(readme(source), 'gitee', readManifest(source));
-    return readme(previous) === expected ? source : null;
-  } catch {
-    return null;
+function fetchMain(url, directory = []) {
+  const head = remoteMain(url);
+  if (git([...directory, 'rev-parse', '--verify', '--quiet', `${head}^{commit}`], { allowMissing: true }) === null) {
+    git([...directory, 'fetch', '--no-tags', '--no-write-fetch-head', '--no-recurse-submodules', '--', url, mainRef]);
+    git([...directory, 'rev-parse', '--verify', `${head}^{commit}`]);
   }
+  return head;
+}
+
+function giteeTargets(source, repos, useHttps) {
+  const configured = git(['config', '--get-all', 'remote.码云.pushurl'], { allowMissing: true })
+    ?? git(['config', '--get-all', 'remote.码云.url']);
+  const urls = configured.trimEnd().split('\n');
+  if (urls.length !== 1 || !urls[0]) throw new Error('码云须配置唯一的推送地址。');
+  const [url] = urls;
+  const parent = repos.JobsBaseConfig;
+  const child = repos.JobsOCBaseConfigDemo;
+  const address = /^(?:git@gitee\.com:|ssh:\/\/git@gitee\.com\/|https:\/\/gitee\.com\/)([\w.-]+\/JobsBaseConfig)(?:\.git)?$/.exec(url);
+  if (!address || `https://gitee.com/${address[1]}` !== parent) {
+    throw new Error('码云推送地址须与父仓映射一致。');
+  }
+  // 根据将要发布的 .gitmodules 解析兄弟仓，不能使用本机可能指向开发站的子模块 URL。
+  const key = `submodule.${ocPath}`;
+  const setting = field => git(['config', '--blob', `${source}:.gitmodules`, '--get', `${key}.${field}`]).trim();
+  const relative = setting('url');
+  if (setting('path') !== ocPath || setting('branch') !== 'main' || relative !== '../JobsOCBaseConfigDemo.git' ||
+      child !== parent.replace(/\/JobsBaseConfig$/, '/JobsOCBaseConfigDemo')) {
+    throw new Error('请核对 OC 老工程的 .gitmodules 路径、分支与双站仓库映射。');
+  }
+  const target = useHttps ? `${parent}.git` : url;
+  const ocUrl = target.slice(0, target.lastIndexOf('/') + 1) + relative.slice(3);
+  // pushInsteadOf 可能使读取与发布指向不同的仓库。
+  const rewrites = git(['config', '-z', '--get-regexp', '^url\\..*\\.pushinsteadof$'], { allowMissing: true });
+  if (rewrites?.split('\0').some(rule => rule && target.startsWith(rule.slice(rule.indexOf('\n') + 1)))) {
+    throw new Error('码云地址命中 pushInsteadOf，请先核对读取和推送的实际目标。');
+  }
+  return { target, ocUrl };
+}
+
+function ocPointer(commit) {
+  const entry = git(['ls-tree', '--format=%(objectmode) %(objecttype) %(objectname)', commit, '--', ocPath]).trim();
+  const match = /^160000 commit ([a-f0-9]{40})$/.exec(entry);
+  if (!match) throw new Error(`${commit} 缺少 OC 老工程子模块指针。`);
+  return match[1];
+}
+
+function checkOcTrees(development, snapshot) {
+  function tree(oid) {
+    const result = git(['-C', ocPath, 'rev-parse', '--quiet', '--verify', `${oid}^{commit}^{tree}`], { allowMissing: true });
+    if (!result) throw new Error(`OC 老工程缺少提交 ${oid}，请先补齐对应的子仓历史。`);
+    return result.trim();
+  }
+  if (tree(development) !== tree(snapshot)) {
+    throw new Error(`OC 文件树不一致：开发提交 ${development}，码云快照 ${snapshot}。请先同步对应的 OC 老工程快照。`);
+  }
+}
+
+function releaseBody(source, development, snapshot) {
+  return `${releaseMessage}\n\nSource-Commit: ${source}\nDevelopment-Commit: ${development}\nGitee-Snapshot: ${snapshot}`;
+}
+
+function verifyPrevious(previous, source) {
+  if (isAncestor(previous, source)) return;
+  const parents = git(['show', '-s', '--format=%P', previous]).trim().split(' ');
+  const body = git(['show', '-s', '--format=%B', previous]).trimEnd();
+  const [title] = body.split('\n');
+  const repair = title === repairMessage;
+  const release = title === releaseMessage;
+  const legacy = title === legacyMessage || title === publicationMessage;
+  const reject = () => { throw new Error(`码云 main 含独立提交或无法核验的发布记录 ${previous}，已停止。`); };
+  if (!legacy && !repair && !release) reject();
+  if (!legacy && parents.length !== 1) reject();
+  const base = release ? /^Source-Commit: ([a-f0-9]{40})$/m.exec(body)?.[1] : parents[0];
+  if (!base || !git(['rev-parse', '--quiet', '--verify', `${base}^{commit}`], { allowMissing: true }) ||
+      !isAncestor(base, source)) reject();
+
+  // 按上次的开发提交还原允许的差异。即使提交说明相同，也不能覆盖远端独立修改。
+  const changed = git(['diff-tree', '--no-commit-id', '--name-only', '--no-renames', '--ignore-submodules=none',
+    '-r', '-z', base, previous]).split('\0').filter(Boolean);
+  if (changed.some(path => path !== 'README.md' && path !== ocPath)) reject();
+  if (repair || release) {
+    const development = ocPointer(base);
+    const snapshot = ocPointer(previous);
+    const expected = repair
+      ? `${repairMessage}\n\nDevelopment-Commit: ${development}\nGitee-Snapshot: ${snapshot}`
+      : releaseBody(base, development, snapshot);
+    if (body !== expected) reject();
+    checkOcTrees(development, snapshot);
+    if (repair) {
+      if (changed.length !== 1 || changed[0] !== ocPath) reject();
+      return;
+    }
+  } else if (changed.length !== 1 || changed[0] !== 'README.md') reject();
+  const expected = title === legacyMessage
+    ? renderLegacyGitee(readme(base))
+    : render(readme(base), 'gitee', readManifest(base));
+  if (readmeMode(base) !== readmeMode(previous) || readme(previous) !== expected) reject();
 }
 
 function filteredBlob(source, markdown, platform, env = process.env) {
@@ -193,30 +281,17 @@ function publish(platform, dryRun, useHttps) {
     return;
   }
 
-  const urls = git(['remote', 'get-url', '--push', '--all', '码云']).trim().split('\n');
-  if (urls.length !== 1 || !urls[0]) throw new Error('码云须配置唯一的推送地址。');
-  let [url] = urls;
-  if (useHttps) {
-    const giteeAddress = /^(?:git@gitee\.com:|ssh:\/\/git@gitee\.com\/|https:\/\/gitee\.com\/)([\w.-]+\/[\w.-]+)$/;
-    const address = giteeAddress.exec(url);
-    if (!address) throw new Error('HTTPS 模式需要码云远端指向 gitee.com 上的仓库。');
-    url = `https://gitee.com/${address[1]}`;
+  const { target, ocUrl } = giteeTargets(source, repos, useHttps);
+  const development = ocPointer(source);
+  if (git(['-C', ocPath, 'rev-parse', '--show-prefix']).trim()) {
+    throw new Error(`请先在 ${ocPath} 初始化 OC 老工程子模块。`);
   }
-  const previous = git(['ls-remote', '--refs', '--exit-code', '--', url, mainRef]).split('\t')[0];
-  git(['fetch', '--no-tags', '--no-write-fetch-head', '--no-recurse-submodules', '--', url, mainRef]);
-
-  const parents = ['-p', source];
-  if (!isAncestor(previous, source)) {
-    const previousSource = previousPublicationSource(previous);
-    if (!previousSource || !isAncestor(previousSource, source)) {
-      throw new Error('码云 main 含独立提交。请先处理远端改动再发布。');
-    }
-    if (previousSource === source && readme(previous) === output) {
-      console.log(`码云 main 已发布此版本 ${previous}`);
-      return;
-    }
-    parents.push('-p', previous);
-  }
+  console.log(`${dryRun ? '演练' : '发布'} 码云父仓 main：${target}\n核对 OC 老工程 main：${ocUrl}`);
+  const previous = fetchMain(target);
+  const snapshot = fetchMain(ocUrl, ['-C', ocPath]);
+  checkOcTrees(development, snapshot);
+  verifyPrevious(previous, source);
+  console.log(`本地 main ${source}\n码云父提交 ${previous}\nOC 文件树相同：${development} → ${snapshot}`);
 
   const temporary = mkdtempSync(join(tmpdir(), 'jobs-readme-links-'));
   try {
@@ -227,10 +302,22 @@ function publish(platform, dryRun, useHttps) {
     if (blob !== expected) throw new Error('README Git 过滤结果与 Gitee 预览不一致。');
 
     git(['update-index', '--cacheinfo', `${mode},${blob},README.md`], { env });
+    git(['update-index', '--cacheinfo', `160000,${snapshot},${ocPath}`], { env });
     const tree = git(['write-tree'], { env }).trim();
-    const commit = git(['commit-tree', tree, ...parents, '-m', publicationMessage]).trim();
-    console.log(`本地 main ${source}\nGitee 发布提交 ${commit}`);
-    push(url, commit, dryRun);
+    if (git(['rev-parse', mainRef]).trim() !== source || remoteMain(ocUrl) !== snapshot || remoteMain(target) !== previous) {
+      throw new Error('核对期间分支已移动，请重新演练。');
+    }
+    if (tree === git(['rev-parse', `${previous}^{tree}`]).trim()) {
+      console.log(`码云 main 已发布此版本 ${previous}`);
+      return;
+    }
+    // 只沿码云历史快进，开发提交号保存在说明中，不引入第二条父链。
+    const commit = git(['commit-tree', tree, '-p', previous, '-m', releaseBody(source, development, snapshot)]).trim();
+    console.log(`码云发布提交 ${commit}`);
+    push(target, commit, dryRun);
+    if (!dryRun && remoteMain(target) !== commit) {
+      throw new Error('推送后码云 main 与发布提交不一致，请核对远端状态。');
+    }
   } finally {
     rmSync(temporary, { recursive: true, force: true });
   }
