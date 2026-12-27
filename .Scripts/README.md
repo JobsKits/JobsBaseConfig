@@ -6,7 +6,7 @@
 
 ## 🔥 前言
 
-> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 一、Git 子模块维护
 
@@ -17,6 +17,8 @@
 - [更新 gitmodules](<./【MacOS】🧾更新gitmodules.command>)识别直属子 Git，补齐配置、gitlink 和本地登记。可传 `--dry-run` 预览关联计划。
 
 ## 二、<span id="publish">双站预览和发布</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在父仓根目录运行 `node .Scripts/VerifyWebsiteLabs.mjs` 复验[子仓官网交互](./VerifyWebsiteLabs.mjs)。[各站入口与验收范围](../.项目相关报告/工程官网交互体验验收.md)列出逐站差异。先按 [Swift 官网说明](../JobsBaseConfig@JobsSwiftBaseConfigDemo/官网/README.md#local)安装依赖并构建，其他站点使用各自仓内的静态资源。脚本从子模块清单读取工程，也检查同级已检出的 OC byPods 分支。Chrome 临时配置关闭 WebGL 和联网，验证 1360、320 像素下轮播点选、键盘旋转、两台手机导航独立、搜索和返回。引擎、设备能力及实际部署另行验收。
 
 在父仓根目录运行 `node .Scripts/VerifyWebsitePreferences.mjs`，需要已检出的子仓、Node.js 24 或以上、Chrome 和 Node 可解析的 `playwright-core`。依赖在其他目录时，给当前进程的 `NODE_PATH` 指定所在的 `node_modules`。[官网偏好检查](./VerifyWebsitePreferences.mjs)用临时浏览器目录离线打开各页，在 1360 和 320 像素检查入口、三态主题、十种语言、跟随系统、标题或导航变化、页面宽度和刷新恢复。诊断键和所有偏好一起消失时单列并换页复测一次。该检查不评判全文翻译质量。
 

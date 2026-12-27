@@ -11,22 +11,32 @@ let words
 
 function labelSite(link) {
   const title = link.closest('.item').querySelector('h3').textContent
-  link.setAttribute('aria-label', title + ' · ' + link.textContent.trim())
+  const branch = link.parentElement.querySelector('.branch')?.textContent
+  const source = link.classList.contains('fallback') && 'GitHub'
+  link.setAttribute('aria-label', [title, branch, link.textContent.trim(), source].filter(Boolean).join(' · '))
 }
 
-// 部分子仓最初只发布了组件库，其旧首页会用 meta refresh 跳走。
+// 工程首页和组件目录各自检查。旧首页可能只是一张跳转到组件库的页面。
 async function checkSite(link) {
+  const catalog = link.classList.contains('catalog')
   try {
-    const response = await fetch(link.href, {credentials:'omit', mode:'same-origin'})
+    const response = await fetch(link.href, {
+      method: catalog ? 'HEAD' : 'GET',
+      credentials: 'omit',
+      cache: 'no-cache',
+      signal: AbortSignal.timeout(6000)
+    })
     const missing = response.status === 404 || response.status === 410
-    const redirect = response.ok && /<meta\b[^>]*http-equiv=["']refresh["'][^>]*JobsBy(?:Pods|Pubs)\//i.test(await response.text())
+    const redirect = !catalog && response.ok && /<meta\b[^>]*http-equiv=["']refresh["'][^>]*Jobs(?:By\w+|Modules)\//i.test(await response.text())
     if (!missing && !redirect) return
-    link.removeAttribute('href')
-    link.setAttribute('role', 'link')
-    link.setAttribute('aria-disabled', 'true')
+    const item = link.closest('.item')
+    const repo = item.querySelector('.repo').href
+    const branch = link.parentElement.querySelector('.branch')?.textContent || 'main'
+    link.href = repo + (catalog ? '/tree/' + branch + '/' + item.dataset.package : '/blob/' + branch + '/官网/README.md')
+    link.classList.add('fallback')
     const label = link.querySelector('[data-word]')
-    label.dataset.word = '15'
-    label.textContent = words[15]
+    label.dataset.word = catalog ? '17' : '15'
+    label.textContent = words[label.dataset.word]
     labelSite(link)
   } catch {
     // 暂时断网不能证明项目未发布，保留原地址。
@@ -35,15 +45,25 @@ async function checkSite(link) {
 
 function connectSites() {
   const local = location.protocol === 'file:' && decodeURI(location.pathname).endsWith('/.官网/index.html')
-  for (const link of document.querySelectorAll('.site')) {
-    if (local) {
-      const [, repo, branch] = link.pathname.split('/')
+  if (local) {
+    for (const row of document.querySelectorAll('.sites')) {
+      const site = row.querySelector('.site')
+      const [, repo, branch] = site.pathname.split('/')
       const folder = branch === 'byPods' ? '../../' + repo + '@ByPods' : '../JobsBaseConfig@' + repo
-      link.href = folder + '/官网/index.html'
-    } else if (location.protocol === 'https:' && link.origin === location.origin) {
-      checkSite(link)
+      site.href = folder + '/官网/index.html'
+      row.querySelector('.catalog').href = folder + '/' + row.closest('.item').dataset.package + '/官网/index.html'
     }
+    return
   }
+  // 只检查即将进入视口的卡片，筛选隐藏的项目不抢占首屏请求。
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      observer.unobserve(target)
+      for (const link of target.querySelectorAll('.sites a')) checkSite(link)
+    }
+  }, {rootMargin: '480px 0px'})
+  for (const item of items) observer.observe(item)
 }
 function restore(menu) {
   try { menu.value = localStorage.getItem(key(menu.id)) || 'auto' } catch {}
@@ -85,13 +105,23 @@ function measureBars() {
 function filter() {
   const active = buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')-1
   const query = input.value.trim().toLowerCase()
-  let count=0
+  const byBranch = query === 'main' || query === 'bypods'
+  let count = 0, projects = 0
   for (const el of items) {
     const hit = active<0 || Number(el.dataset.group)===active
-    el.hidden = !hit || !(el.textContent+' '+el.dataset.search).toLowerCase().includes(query)
-    if(!el.hidden)count++
+    const names = [el.querySelector('h3').textContent, el.querySelector('p').textContent, el.dataset.search, el.dataset.package]
+    const match = names.join(' ').toLowerCase().includes(query)
+    let matches = 0
+    for (const row of el.querySelectorAll('.sites')) {
+      const branch = row.querySelector('.branch')?.textContent.toLowerCase()
+      row.hidden = !hit || !(byBranch ? branch === query : match)
+      if (!row.hidden) matches++
+    }
+    el.hidden = !matches
+    if (matches) count++
+    projects += matches
   }
-  $('output').textContent = String(count).padStart(2,'0')+' / '+items.length
+  $('output').textContent = words[18].replace('{repos}', count).replace('{sites}', projects)
   $('#empty').hidden = !!count
   document.dispatchEvent(new CustomEvent('select-group',{detail:active}))
   jump()
@@ -100,6 +130,11 @@ buttons.forEach(btn=>btn.onclick=()=>{
   for(const other of buttons) other.setAttribute('aria-pressed',String(btn===other))
   filter()
 })
+$('#empty button').onclick = () => {
+  input.value = ''
+  buttons[0].click()
+  input.focus()
+}
 // 顶栏沿用正文顺序和当前译文，搜索结果计数不属于标题。
 function syncNavigation() {
   const nav = $('header nav')
@@ -140,7 +175,7 @@ function localize() {
   input.placeholder=words[3]
   language.options[0].textContent='🌐 '+words[11]
   buttons.slice(1).forEach((b,i)=>b.textContent=groups.split('|')[i])
-  for (const link of document.querySelectorAll('.site')) labelSite(link)
+  for (const link of document.querySelectorAll('.sites a')) labelSite(link)
   for(const el of document.querySelectorAll('[data-copy]')) el.textContent=guide[el.dataset.copy]
   syncNavigation()
   measureBars()

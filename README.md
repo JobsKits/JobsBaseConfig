@@ -40,7 +40,7 @@
 
 [**JobsBaseConfig 官网**](https://jobskits.github.io/JobsBaseConfig/) · [官网说明](./.官网/README.md) · [部署记录](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/website-pages.yml)
 
-JobsBaseConfig 汇集同一组功能在不同技术栈中的实现。要比较一个示例，先选工程，再从该工程首页的「功能实验室」进入。要复现父仓的一次构建，请以当次提交锁定的子模块版本为准。
+JobsBaseConfig 汇集同一组功能在不同技术栈中的实现。[项目官网目录](./.官网/index.html#tools)按 12 个子仓列出 13 个工程的官网和组件目录，Objective-C 分为 `main` 和 `byPods`。要比较一个示例，先选工程，再从该工程首页的「功能实验室」进入。要复现父仓的一次构建，请以当次提交锁定的子模块版本为准。
 
 ## 一、<span id="checkout-guide">获取工程与阅读文档</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

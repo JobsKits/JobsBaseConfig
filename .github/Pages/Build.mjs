@@ -44,6 +44,21 @@ const projects = modules.map(row => {
 })
 const sites = new Set()
 const listed = []
+// 对照各子仓导出路径。uni-app 的线上目录省去包名，Swift UIKit 已迁至 JobsModules。
+const catalogs = {
+  JobsOCBaseConfigDemo: 'JobsByPods',
+  JobsSwiftBaseConfigDemo: 'JobsModules',
+  JobsSwiftUIBaseConfigDemo: 'JobsByPods',
+  JobsFlutterBaseConfigDemo: 'JobsByPubs',
+  JobsAndroidJavaBaseConfigDemo: 'JobsByGradle',
+  JobsAndroidKotlinBaseConfigDemo: 'JobsByGradle',
+  JobsHarmonyOSArkTSBaseConfigDemo: 'JobsByHarmonyPackages',
+  JobsHarmonyOSCangjieBaseConfigDemo: 'JobsByHarmonyPackages',
+  JobsJavaScriptBaseConfigDemo: 'JobsByWebPackages',
+  JobsRNBaseConfigDemo: 'JobsByRNPackages',
+  JobsUniAppBaseConfigDemo: 'JobsByUniPackages',
+  JobsVue3BaseConfigDemo: 'JobsByVuePackages'
+}
 for (const [card] of html.matchAll(/<article class="item"[^>]*>[\s\S]*?<\/article>/g)) {
   const name = card.match(/<p>(\w+)<\/p>/)?.[1]
   assert(projects.includes(name), 'Unknown project: '+name)
@@ -52,13 +67,20 @@ for (const [card] of html.matchAll(/<article class="item"[^>]*>[\s\S]*?<\/articl
   assert.deepEqual(sources.map(match => match[1]), ['https://github.com/JobsKits/'+name], name+' source')
   const base = 'https://jobskits.github.io/'+name+'/'
   const branches = name === 'JobsOCBaseConfigDemo' ? ['main','byPods'] : ['']
-  const links = [...card.matchAll(/<a class="site" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
-  assert.equal(links.length, branches.length, name+' websites')
+  const folder = catalogs[name]
+  assert(folder && card.includes('data-package="'+folder+'"'), name+' local catalog')
+  const path = folder === 'JobsByUniPackages' ? '官网/' : folder + (folder.endsWith('Packages') ? '/官网/' : '/')
+  const rows = [...card.matchAll(/<div class="sites">([\s\S]*?)<\/div>/g)]
+  assert.equal(rows.length, branches.length, name+' website rows')
+  assert.equal([...card.matchAll(/<a\b/g)].length, 1 + branches.length * 2, name+' links')
   for (const [i, branch] of branches.entries()) {
-    const [, url, label] = links[i]
-    assert.equal(url, base+(branch ? branch+'/' : ''), name+' websites')
-    if (branch) assert(label.includes(' · '+branch+'<'), 'Wrong branch label: '+url)
-    sites.add(url)
+    const row = rows[i][1]
+    const home = base + (branch ? branch+'/' : '')
+    assert.equal(row.match(/<span class="branch">([^<]+)<\/span>/)?.[1] || '', branch, home+' branch')
+    const links = [...row.matchAll(/<a class="([^"]+)" href="([^"]+)"/g)]
+    assert.deepEqual(links.map(match => match.slice(1)), [['site',home],['catalog',home+path]], home+' links')
+    sites.add(home)
+    sites.add(home+path)
   }
 }
 assert.deepEqual(listed.sort(), projects.sort(), 'Each submodule needs exactly one card')
