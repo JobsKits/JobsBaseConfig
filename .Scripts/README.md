@@ -6,7 +6,7 @@
 
 ## 🔥 前言
 
-> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 一、Git 子模块维护
 
@@ -24,6 +24,8 @@
 
 [README 链接过滤器](./ReadmeLinks.mjs/README.md)使用 [**Git**](https://git-scm.com/) 和 [**Node.js**](https://nodejs.org) 20 及以上版本，先生成与[整文件暂存](../.jobs-markdown-toc/README.md)一致的折叠目录，再离线预览父仓根 `README.md` 在两个站点上的项目链接。
 
-[发布命令](./ReadmeLinks.mjs/README.md#publish)只读取本地 `main` 已提交的内容。`push-github` 推送开发提交，`push-gitee` 核对 OC 老工程文件树、换用码云快照指针并续接码云父仓历史。先加 `--dry-run` 联网演练。发布器不推送子仓和标签。[隔离回归测试](./ReadmeLinks.mjs/ReadmeLinks.test.mjs)只使用临时仓库。
+父仓通过[自动快照](./ReadmeLinks.mjs/README.md#publish)支持 [**Sourcetree**](https://www.sourcetreeapp.com/) 工具栏「推送」。日常在 `main` 开发，推 GitHub 选 `main → main`，推码云只选 `Gitee@snapshot → main` 并取消「推送所有标签」。[本地安装与检查](./ReadmeLinks.mjs/GiteeSnapshot.mjs)在首次克隆时执行一次。钩子只准备快照，由用户决定何时推送。
+
+[发布命令](./ReadmeLinks.mjs/README.md#cli)只读取本地 `main` 已提交的内容。`push-github` 推送开发提交，`push-gitee` 核对 OC 老工程文件树、换用码云快照指针并续接码云父仓历史。先加 `--dry-run` 联网演练。发布器不推送子仓和标签。[隔离回归测试](./ReadmeLinks.mjs/ReadmeLinks.test.mjs)只使用临时仓库。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

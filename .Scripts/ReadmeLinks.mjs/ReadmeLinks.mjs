@@ -1,12 +1,15 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkMarkdown, cleanMarkdown } from '../../.jobs-markdown-toc/MarkdownToc.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
+const standalone = process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 const mainRef = 'refs/heads/main';
+const snapshotRef = 'refs/heads/Gitee@snapshot';
+const trackingRef = 'refs/remotes/码云/main';
 const manifestPath = '.Scripts/ReadmeLinks.mjs/remotes.json';
 const legacyManifestPath = '.jobs-readme-links/remotes.json';
 const sourceVariable = 'JOBS_README_LINKS_SOURCE';
@@ -114,7 +117,8 @@ function render(markdown, platform, repos) {
 
 function git(args, { input, env = process.env, allowMissing = false, inherit = false } = {}) {
   const result = spawnSync('git', args, {
-    cwd: root,
+    // 安装到 Git 元数据目录的钩子通过调用者选定当前工作树。
+    cwd: standalone ? root : process.cwd(),
     env,
     input,
     stdio: inherit ? 'inherit' : undefined,
@@ -220,8 +224,12 @@ function verifyPrevious(previous, source) {
   if (!legacy && !repair && !release) reject();
   if (!legacy && parents.length !== 1) reject();
   const base = release ? /^Source-Commit: ([a-f0-9]{40})$/m.exec(body)?.[1] : parents[0];
-  if (!base || !git(['rev-parse', '--quiet', '--verify', `${base}^{commit}`], { allowMissing: true }) ||
-      !isAncestor(base, source)) reject();
+  if (!base || !git(['rev-parse', '--quiet', '--verify', `${base}^{commit}`], { allowMissing: true })) reject();
+  if (!isAncestor(base, source)) {
+    // 仅改提交说明的 amend 会沿用快照。仍须在 main 历史中找到完整相同的开发树。
+    const tree = git(['rev-parse', `${base}^{tree}`]).trim();
+    if (!release || !git(['log', '--format=%T', source]).split('\n').includes(tree)) reject();
+  }
 
   // 按上次的开发提交还原允许的差异。即使提交说明相同，也不能覆盖远端独立修改。
   const changed = git(['diff-tree', '--no-commit-id', '--name-only', '--no-renames', '--ignore-submodules=none',
@@ -246,11 +254,15 @@ function verifyPrevious(previous, source) {
   if (readmeMode(base) !== readmeMode(previous) || readme(previous) !== expected) reject();
 }
 
-function filteredBlob(source, markdown, platform, env = process.env) {
+function checkSource(source, markdown, env = process.env) {
   const attribute = git([`--attr-source=${source}`, 'check-attr', 'filter', '--', 'README.md'], { env }).trim();
   if (attribute !== 'README.md: filter: jobs-markdown-toc' || !checkMarkdown(markdown)) {
     throw new Error('请核对根 README.md 的目录过滤器，整文件暂存生成折叠目录后再提交。');
   }
+}
+
+function filteredBlob(source, markdown, platform, env = process.env) {
+  checkSource(source, markdown, env);
   // 只在这一条 hash-object 命令中叠加站点映射，不改变日常暂存和检出驱动。
   return git([
     `--attr-source=${source}`,
@@ -258,6 +270,24 @@ function filteredBlob(source, markdown, platform, env = process.env) {
     '-c', 'filter.jobs-markdown-toc.required=true',
     'hash-object', '-w', '--path=README.md', '--stdin',
   ], { env: { ...env, [sourceVariable]: source }, input: markdown }).trim();
+}
+
+// 从提交对象构建发布树。钩子直接使用安装时保存的渲染器，不执行工作区里的过滤器。
+function writeGiteeTree(source, snapshot, output, verifyFilter = false) {
+  const temporary = mkdtempSync(join(tmpdir(), 'jobs-readme-links-'));
+  try {
+    const env = { ...process.env, GIT_INDEX_FILE: join(temporary, 'index') };
+    git(['read-tree', source], { env });
+    const blob = git(['hash-object', '-w', '--stdin'], { input: output }).trim();
+    if (verifyFilter && filteredBlob(source, readme(source), 'gitee', env) !== blob) {
+      throw new Error('README Git 过滤结果与 Gitee 预览不一致。');
+    }
+    git(['update-index', '--cacheinfo', `${readmeMode(source)},${blob},README.md`], { env });
+    git(['update-index', '--cacheinfo', `160000,${snapshot},${ocPath}`], { env });
+    return git(['write-tree'], { env }).trim();
+  } finally {
+    rmSync(temporary, { recursive: true, force: true });
+  }
 }
 
 function push(target, commit, dryRun) {
@@ -269,7 +299,6 @@ function push(target, commit, dryRun) {
 function publish(platform, dryRun, useHttps) {
   const source = git(['rev-parse', '--verify', mainRef]).trim();
   const markdown = readme(source);
-  const mode = readmeMode(source);
   const repos = readManifest(source);
   const output = render(markdown, platform, repos);
   if (platform === 'github') {
@@ -293,38 +322,40 @@ function publish(platform, dryRun, useHttps) {
   verifyPrevious(previous, source);
   console.log(`本地 main ${source}\n码云父提交 ${previous}\nOC 文件树相同：${development} → ${snapshot}`);
 
-  const temporary = mkdtempSync(join(tmpdir(), 'jobs-readme-links-'));
-  try {
-    const env = { ...process.env, GIT_INDEX_FILE: join(temporary, 'index') };
-    git(['read-tree', source], { env });
-    const blob = filteredBlob(source, markdown, platform, env);
-    const expected = git(['hash-object', '--stdin'], { input: output }).trim();
-    if (blob !== expected) throw new Error('README Git 过滤结果与 Gitee 预览不一致。');
-
-    git(['update-index', '--cacheinfo', `${mode},${blob},README.md`], { env });
-    git(['update-index', '--cacheinfo', `160000,${snapshot},${ocPath}`], { env });
-    const tree = git(['write-tree'], { env }).trim();
-    if (git(['rev-parse', mainRef]).trim() !== source || remoteMain(ocUrl) !== snapshot || remoteMain(target) !== previous) {
-      throw new Error('核对期间分支已移动，请重新演练。');
+  const tree = writeGiteeTree(source, snapshot, output, true);
+  if (git(['rev-parse', mainRef]).trim() !== source || remoteMain(ocUrl) !== snapshot || remoteMain(target) !== previous) {
+    throw new Error('核对期间分支已移动，请重新演练。');
+  }
+  // 已安装时复用自动生成的分支，避免命令行和 Sourcetree 各生成一条发布链。
+  const installed = git(['config', '--bool', '--get', 'jobs.giteeSnapshot.enabled'], { allowMissing: true })?.trim() === 'true';
+  let commit;
+  if (installed) {
+    commit = git(['rev-parse', '--verify', snapshotRef]).trim();
+    if (!isAncestor(previous, commit) || git(['rev-parse', `${commit}^{tree}`]).trim() !== tree) {
+      throw new Error('本地快照尚未同步。请检查码云跟踪引用和 OC 指针，再执行 GiteeSnapshot.mjs --sync。');
     }
-    if (tree === git(['rev-parse', `${previous}^{tree}`]).trim()) {
-      console.log(`码云 main 已发布此版本 ${previous}`);
-      return;
-    }
-    // 只沿码云历史快进，开发提交号保存在说明中，不引入第二条父链。
-    const commit = git(['commit-tree', tree, '-p', previous, '-m', releaseBody(source, development, snapshot)]).trim();
-    console.log(`码云发布提交 ${commit}`);
-    push(target, commit, dryRun);
-    if (!dryRun && remoteMain(target) !== commit) {
-      throw new Error('推送后码云 main 与发布提交不一致，请核对远端状态。');
-    }
-  } finally {
-    rmSync(temporary, { recursive: true, force: true });
+  }
+  if (installed ? commit === previous : tree === git(['rev-parse', `${previous}^{tree}`]).trim()) {
+    console.log(`码云 main 已发布此版本 ${previous}`);
+    return;
+  }
+  commit ??= git(['commit-tree', tree, '-p', previous, '-m', releaseBody(source, development, snapshot)]).trim();
+  console.log(`码云发布提交 ${commit}`);
+  push(installed && !useHttps ? '码云' : target, installed ? snapshotRef : commit, dryRun);
+  if (!dryRun && remoteMain(target) !== commit) {
+    throw new Error('推送后码云 main 与发布提交不一致，请核对远端状态。');
+  }
+  if (installed && useHttps && !dryRun) {
+    git(['update-ref', trackingRef, commit, previous]);
   }
 }
 
-try {
-  const args = process.argv.slice(2);
+export {
+  git, mainRef, snapshotRef, trackingRef, ocPath, readme, readmeMode, readManifest, render, checkSource,
+  remoteMain, giteeTargets, ocPointer, checkOcTrees, releaseBody, verifyPrevious, writeGiteeTree, isAncestor,
+};
+
+function main(args) {
   const [action, option] = args;
   const usage = '用法：ReadmeLinks.mjs preview <github|gitee>、push-github [--dry-run] 或 push-gitee [--dry-run] [--https]';
   if (args.length === 2 && (action === 'preview' || action === 'clean') && ['github', 'gitee'].includes(option)) {
@@ -342,7 +373,13 @@ try {
   } else {
     throw new Error(usage);
   }
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
+}
+
+if (standalone) {
+  try {
+    main(process.argv.slice(2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }
