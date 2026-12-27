@@ -6,6 +6,45 @@ const buttons = Array.from(document.querySelectorAll('.chip'))
 const theme = $('#theme'), language = $('#language')
 const media = matchMedia('(prefers-color-scheme: dark)')
 const key = id => document.body.dataset.model + '.' + id
+const lexicon = JSON.parse($('#lexicon').textContent)
+let words
+
+function labelSite(link) {
+  const title = link.closest('.item').querySelector('h3').textContent
+  link.setAttribute('aria-label', title + ' · ' + link.textContent.trim())
+}
+
+// 部分子仓最初只发布了组件库，其旧首页会用 meta refresh 跳走。
+async function checkSite(link) {
+  try {
+    const response = await fetch(link.href, {credentials:'omit', mode:'same-origin'})
+    const missing = response.status === 404 || response.status === 410
+    const redirect = response.ok && /<meta\b[^>]*http-equiv=["']refresh["'][^>]*JobsBy(?:Pods|Pubs)\//i.test(await response.text())
+    if (!missing && !redirect) return
+    link.removeAttribute('href')
+    link.setAttribute('role', 'link')
+    link.setAttribute('aria-disabled', 'true')
+    const label = link.querySelector('[data-word]')
+    label.dataset.word = '15'
+    label.textContent = words[15]
+    labelSite(link)
+  } catch {
+    // 暂时断网不能证明项目未发布，保留原地址。
+  }
+}
+
+function connectSites() {
+  const local = location.protocol === 'file:' && decodeURI(location.pathname).endsWith('/.官网/index.html')
+  for (const link of document.querySelectorAll('.site')) {
+    if (local) {
+      const [, repo, branch] = link.pathname.split('/')
+      const folder = branch === 'byPods' ? '../../' + repo + '@ByPods' : '../JobsBaseConfig@' + repo
+      link.href = folder + '/官网/index.html'
+    } else if (location.protocol === 'https:' && link.origin === location.origin) {
+      checkSite(link)
+    }
+  }
+}
 function restore(menu) {
   try { menu.value = localStorage.getItem(key(menu.id)) || 'auto' } catch {}
   if (!menu.value) {
@@ -49,7 +88,7 @@ function filter() {
   let count=0
   for (const el of items) {
     const hit = active<0 || Number(el.dataset.group)===active
-    el.hidden = !hit || !(el.innerText+' '+el.dataset.search).toLowerCase().includes(query)
+    el.hidden = !hit || !(el.textContent+' '+el.dataset.search).toLowerCase().includes(query)
     if(!el.hidden)count++
   }
   $('output').textContent = String(count).padStart(2,'0')+' / '+items.length
@@ -75,12 +114,14 @@ function syncNavigation() {
   nav.replaceChildren(...links, ...nav.querySelectorAll('a:not([href^="#"])'))
 }
 function localize() {
-  const langs=language.value==='auto' ? navigator.languages : [language.value]
-  const data=JSON.parse($('#lexicon').textContent)
-  const lang=langs.map(s=>/^zh-(tw|hk|mo|hant)/i.test(s)?'tw':s.split('-')[0]).find(k=>Object.hasOwn(data,k))||'en'
-  const [headline,intro,labels,groups]=data[lang]
-  const words=labels.split('|')
+  const langs=language.value==='auto' ? [...(navigator.languages || []),navigator.language] : [language.value]
+  const lang=langs.map(s=>/^zh-(tw|hk|mo|hant)/i.test(s)?'tw':s.split('-')[0]).find(k=>Object.hasOwn(lexicon,k))||'en'
+  const [headline,intro,labels,groups,guide]=lexicon[lang]
+  words=labels.split('|')
   root.lang=lang==='tw'?'zh-Hant':lang==='zh'?'zh-Hans':lang
+  document.title = 'JobsBaseConfig · ' + headline.replace('\n','')
+  $('meta[name=description]').content = intro
+  $('.locale').textContent = language.querySelector('[value="' + lang + '"]').textContent.split(' ').slice(1).join(' ')
   $('.lead').replaceChildren()
   const parts=headline.split('\n')
   $('.lead').append(parts[0])
@@ -99,8 +140,8 @@ function localize() {
   input.placeholder=words[3]
   language.options[0].textContent='🌐 '+words[11]
   buttons.slice(1).forEach((b,i)=>b.textContent=groups.split('|')[i])
-  for(const el of items)el.querySelector('p').textContent=el.dataset[lang==='zh'||lang==='tw'?'zh':'alt']
-  for(const el of document.querySelectorAll('[data-copy]')) el.textContent=el.dataset[lang==='zh'||lang==='tw'?'zh':'en']
+  for (const link of document.querySelectorAll('.site')) labelSite(link)
+  for(const el of document.querySelectorAll('[data-copy]')) el.textContent=guide[el.dataset.copy]
   syncNavigation()
   measureBars()
   filter()
@@ -114,7 +155,7 @@ for(const menu of [theme,language]){
   }
 }
 media.addEventListener('change',applyTheme)
-window.addEventListener('languagechange',localize)
+window.addEventListener('languagechange',()=>{ if (language.value==='auto') localize() })
 // 恢复语言后首屏高度会变。直达或刷新分组时，避免浏览器沿用翻译前的滚动位置。
 window.addEventListener('pageshow', event => {
   if (event.persisted || !location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return
@@ -140,3 +181,4 @@ window.addEventListener('scroll',jump,{passive:true})
 window.addEventListener('resize',jump)
 applyTheme()
 localize()
+connectSites()

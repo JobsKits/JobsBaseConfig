@@ -6,7 +6,7 @@
 
 ## 🔥 前言
 
-> 当前总行数：10（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 一、Git 子模块维护
 
@@ -17,6 +17,8 @@
 - [更新 gitmodules](<./【MacOS】🧾更新gitmodules.command>)识别直属子 Git，补齐配置、gitlink 和本地登记。可传 `--dry-run` 预览关联计划。
 
 ## 二、<span id="publish">双站预览和发布</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在父仓根目录运行 `node .Scripts/VerifyWebsitePreferences.mjs`，需要已检出的子仓、Node.js 24 或以上、Chrome 和 Node 可解析的 `playwright-core`。依赖在其他目录时，给当前进程的 `NODE_PATH` 指定所在的 `node_modules`。[官网偏好检查](./VerifyWebsitePreferences.mjs)用临时浏览器目录离线打开各页，在 1360 和 320 像素检查入口、三态主题、十种语言、跟随系统、标题或导航变化、页面宽度和刷新恢复。诊断键和所有偏好一起消失时单列并换页复测一次。该检查不评判全文翻译质量。
 
 [README 链接过滤器](./ReadmeLinks.mjs/README.md)使用 [**Git**](https://git-scm.com/) 和 [**Node.js**](https://nodejs.org) 20 及以上版本，先生成与[整文件暂存](../.jobs-markdown-toc/README.md)一致的折叠目录，再离线预览父仓根 `README.md` 在两个站点上的项目链接。
 

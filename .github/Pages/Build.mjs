@@ -34,17 +34,37 @@ assert(html.includes('src="./Scene.runtime.js"') && !html.includes('type="import
 for (const [tag] of html.matchAll(/<a\b[^>]*\shref="(?:https?:)?\/\/[^"]+"[^>]*>/gi)) {
   assert(tag.includes('target="_blank"') && /\srel="[^"]*\bnoopener\b/.test(tag), 'External link must open separately: '+tag)
 }
-const cards = [...html.matchAll(/<a class="item" href="([^"]+)"/g)]
-assert(cards.length>0, 'Expected project cards')
-for (const [,href] of cards) {
-  const url = new URL(href)
-  assert.equal(url.origin, 'https://github.com')
-  assert(/^\/JobsKits\/[^/]+(?:\/tree\/main\/.+|\/releases)?$/.test(url.pathname) &&
-    !url.hash && !url.search && !/\/README\.md$/i.test(url.pathname), href)
+// 用同一个索引的子模块清单核对官网，无需检出子仓或读取工作区。
+const modules = git(['config','--blob',':.gitmodules','--get-regexp','^submodule\\..*\\.path$'])
+  .toString().trim().split('\n')
+const projects = modules.map(row => {
+  const match = row.match(/ JobsBaseConfig@(\w+)$/)
+  assert(match, 'Unexpected project path: '+row)
+  return match[1]
+})
+const sites = new Set()
+const listed = []
+for (const [card] of html.matchAll(/<article class="item"[^>]*>[\s\S]*?<\/article>/g)) {
+  const name = card.match(/<p>(\w+)<\/p>/)?.[1]
+  assert(projects.includes(name), 'Unknown project: '+name)
+  listed.push(name)
+  const sources = [...card.matchAll(/<a class="repo" href="([^"]+)"/g)]
+  assert.deepEqual(sources.map(match => match[1]), ['https://github.com/JobsKits/'+name], name+' source')
+  const base = 'https://jobskits.github.io/'+name+'/'
+  const branches = name === 'JobsOCBaseConfigDemo' ? ['main','byPods'] : ['']
+  const links = [...card.matchAll(/<a class="site" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+  assert.equal(links.length, branches.length, name+' websites')
+  for (const [i, branch] of branches.entries()) {
+    const [, url, label] = links[i]
+    assert.equal(url, base+(branch ? branch+'/' : ''), name+' websites')
+    if (branch) assert(label.includes(' · '+branch+'<'), 'Wrong branch label: '+url)
+    sites.add(url)
+  }
 }
+assert.deepEqual(listed.sort(), projects.sort(), 'Each submodule needs exactly one card')
 for(const ref of html.matchAll(/(?:src|href)="([^"]+)"/g)){
   const url=ref[1]
-  if(url.startsWith('#')||url.startsWith('https://github.com/JobsKits/')) continue
+  if(url.startsWith('#')||url.startsWith('https://github.com/JobsKits/')||sites.has(url)) continue
   assert(url.startsWith('./') && blobs.has(url.slice(2)),url)
 }
 assert(process.argv[2], 'Pass a new output directory')

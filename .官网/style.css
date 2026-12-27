@@ -19,7 +19,7 @@ nav>a:hover,footer a:hover{color:var(--tone)}
 .control:focus-within,.control:hover{border-color:var(--tone);outline:2px solid var(--tone);outline-offset:1px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .intro{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:30px;min-height:min(46vw,605px);padding:clamp(46px,5vw,80px) 0}
-.eyebrow,.track,.tag,.index,output,footer{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.eyebrow,.track,.index,output,footer{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .eyebrow{display:flex;align-items:center;gap:11px;letter-spacing:1.2px;color:var(--tone)}
 .eyebrow:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 4px var(--glow)}
 h1{margin:22px 0;font-size:clamp(40px,4.8vw,72px);letter-spacing:-.056em;line-height:1.15;font-weight:750;text-wrap:balance;overflow-wrap:anywhere}
@@ -44,7 +44,7 @@ h1 span{color:var(--tone)}
 section#tools{padding:32px 0 56px;border-top:1px solid var(--line)}
 .bar,.finder,footer{justify-content:space-between;gap:18px}.bar{flex-wrap:wrap}
 section>.bar{position:sticky;top:var(--header-height,84px);z-index:1;background:var(--bg);padding:10px 0;margin:-10px 0}
-section :is(.item,.chip){scroll-margin-top:calc(var(--bar-height) + 8px)}
+section :is(.item a,.chip){scroll-margin-top:calc(var(--bar-height) + 8px)}
 h2{font-size:clamp(23px,2.3vw,34px);letter-spacing:-.04em;line-height:1.3;margin:0}
 output{color:var(--tone);margin-left:10px;vertical-align:top}
 .finder{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 14px;gap:12px;color:var(--muted);max-width:100%}
@@ -56,15 +56,21 @@ input::placeholder{color:var(--muted)}input:focus-visible{outline:none}
 .chip[aria-pressed=true]{color:var(--bg);background:var(--tone);border-color:transparent}
 .chip:hover{border-color:var(--tone)}
 .entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.item{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:22px;justify-content:flex-start;transition:border-color .16s,transform .16s}
+.item{display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:22px;transition:border-color .16s}
 .item[hidden],[hidden]{display:none!important}
-.item:hover{border-color:var(--tone);transform:translateY(-2px)}
-.item:hover .tip{color:var(--tone)}
+.item:hover,.item:focus-within{border-color:var(--tone)}
 .index{letter-spacing:1px;color:var(--muted)}
-.tag{background:var(--glow);border-radius:5px;padding:4px 7px;color:var(--tone)}
-.item h3{font-size:21px;letter-spacing:-.025em;overflow-wrap:anywhere;margin:0}
+.repo{flex:1;border-radius:4px}
+.source{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:13px;font-weight:550}
+.item svg{width:16px;height:16px;stroke-width:2}
+.repo:hover .source,.repo:hover h3{color:var(--tone)}
+.item h3{font-size:21px;letter-spacing:-.025em;overflow-wrap:anywhere;margin:10px 0 2px}
 .item p{color:var(--muted);margin:0;font-size:15px;overflow-wrap:anywhere}
-.tip{display:flex;justify-content:space-between;gap:7px;align-items:center}
+.sites{display:flex;gap:8px;flex-wrap:wrap}
+.site{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1 0 auto;min-height:44px;padding:8px 13px;border-radius:9px;background:var(--glow);color:var(--tone);font-size:14px;font-weight:600}
+.site[href]:hover,.site:focus-visible{background:var(--tone);color:var(--bg)}
+.site[aria-disabled]{background:var(--bg);color:var(--muted)}
+.site[aria-disabled] svg{display:none}
 footer{padding:26px 0 38px;color:var(--muted);border-top:1px solid var(--line);flex-wrap:wrap}
 .jump{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(25px,env(safe-area-inset-bottom));display:grid;gap:5px;z-index:2}.jump a{width:34px;height:34px;box-shadow:0 3px 16px #17364313}
 @media(max-width:1040px){.entries{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{gap:10px}header{gap:15px}nav{gap:0 15px}.key{padding:11px 15px}}
@@ -89,3 +95,23 @@ footer{padding:26px 0 38px;color:var(--muted);border-top:1px solid var(--line);f
 @media(max-width:780px){#guide ol{grid-template-columns:1fr;gap:20px}}
 @media(max-width:435px){[data-model=shell] .brand{font-size:clamp(13px,3.9vw,17px);gap:7px}[data-model=shell] .mark{width:26px;height:26px}}
 @media(max-width:360px){[data-model=shell] .mark{display:none}}
+
+.marks .locale{display:none}
+@media(min-width:781px){.marks .language{display:flex;gap:7px;white-space:nowrap;width:auto;border-radius:20px;padding:0 14px}.marks .locale{display:inline;font-size:14px}}
+@supports (appearance:base-select) and selector(::picker(select)){
+ .marks .control select,.marks .control select::picker(select){appearance:base-select}
+ .marks .control select{opacity:1;color:transparent!important;background:none;border:none;outline:none;padding:0;font-size:0}
+ .marks .control select::picker-icon{display:none}
+ .marks .control select::picker(select){
+  inset:auto;top:anchor(bottom);right:anchor(right);margin:0;position-try-fallbacks:none;
+  min-width:158px;max-height:min(70dvh,500px);overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:6px;
+  clip-path:inset(0 0 100%);transition:clip-path .14s ease-in,display .14s allow-discrete,overlay .14s allow-discrete
+ }
+ .marks .control select::picker(select):popover-open{clip-path:inset(0);transition-timing-function:ease-out}
+ @starting-style{.marks .control select::picker(select):popover-open{clip-path:inset(0 0 100%)}}
+ .marks .control option{font-size:15px;min-height:40px;padding:8px 10px;border-radius:7px}
+ .marks .control option:checked{color:var(--tone);background:var(--bg)}
+ .marks .control option:hover,.marks .control option:focus-visible{background:var(--bg)}
+ @media(prefers-reduced-motion:reduce){.marks .control select::picker(select){transition:none}}
+}
