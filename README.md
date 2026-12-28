@@ -2,7 +2,7 @@
 
 [![collection · Demo Projects](https://img.shields.io/badge/collection-Demo%20Projects-0369a1?logo=git&logoColor=white)](#submodule-quick-look) [![Android · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/android-native-demo-build.yml?branch=main&label=Android&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/android-native-demo-build.yml?query=branch%3Amain) [![HarmonyOS · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/harmony-native-demo-build.yml?branch=main&label=HarmonyOS&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/harmony-native-demo-build.yml?query=branch%3Amain) [![RN · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/rn-demo-build.yml?branch=main&label=RN&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/rn-demo-build.yml?query=branch%3Amain) [![uni-app · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/uni-app-demo-build.yml?branch=main&label=uni-app&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/uni-app-demo-build.yml?query=branch%3Amain) [![Web · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsBaseConfig/web-demo-build.yml?branch=main&label=Web&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/web-demo-build.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsBaseConfig?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsBaseConfig) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsBaseConfig?style=flat&color=2563a9)](https://github.com/JobsKits/JobsBaseConfig/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsBaseConfig?color=c05621)](https://github.com/JobsKits/JobsBaseConfig/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsBaseConfig?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsBaseConfig/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsBaseConfig?color=b43671)](https://github.com/JobsKits/JobsBaseConfig/commits/main/) [![GitHub 统计的语言数](https://img.shields.io/github/languages/count/JobsKits/JobsBaseConfig?color=0f766e)](https://github.com/JobsKits/JobsBaseConfig) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsBaseConfig?color=0369a1)](https://github.com/JobsKits/JobsBaseConfig/tree/main) [![许可证](https://img.shields.io/github/license/JobsKits/JobsBaseConfig?color=31783f)](./LICENSE)
 
-![Jobs出品，必属精品](https://picsum.photos/1500/400)
+![Jobs出品，必属精品](./.github/assets/JobsBaseConfig.gif)
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
@@ -36,13 +36,15 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：190（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：191（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [**JobsBaseConfig 官网**](https://jobskits.github.io/JobsBaseConfig/) · [官网说明](./.官网/README.md) · [部署记录](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/website-pages.yml)
 
 JobsBaseConfig 汇集同一组功能在不同技术栈中的实现。[项目官网目录](./.官网/index.html#tools)按 12 个子仓列出 13 个工程的官网和组件目录，Objective-C 分为 `main` 和 `byPods`。要比较一个示例，先选工程，再从该工程首页的「功能实验室」进入。要复现父仓的一次构建，请以当次提交锁定的子模块版本为准。
 
 ## 一、<span id="checkout-guide">获取工程与阅读文档</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**运行 [Fastlane 本地任务](./.Scripts/fastlane/README.md)**　双击 [macOS 总入口](./.Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fastlane.command)或 [Windows 总入口](./.Scripts/fastlane/【WindowsOS】🚀Fastlane.ps1/【WindowsOS】🚀Fastlane.cmd)，选工程后再选环境检查、版本读取、测试或构建。Windows 覆盖 9 个非 iOS 工程。macOS 另可选择 `OC` 主工程源码版、`OCByPods` 独立本地 Pod 版、`Swift` 和 `SwiftUI`。单独检出时，使用对应工程 `Scripts/fastlane/` 内的同名入口。
 
 先看 [12 个直属项目仓库](#submodule-quick-look)。父仓的[官网源码](./.官网/)、[项目报告](./.项目相关报告/)、[管理脚本](./.Scripts/)和[子仓配置笔记](./.子Git配置.md)均以点开头。在 Finder 中按 `⌘⇧.` 可切换显示。子仓下载、关联修复与清单补缺见[Git 子模块脚本](#submodule-scripts)。
 

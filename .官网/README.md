@@ -29,9 +29,9 @@
 1. 在仓库 Settings → Pages 选择 GitHub Actions。只有推送到该仓库的 `main` 分支才自动发布。
 2. 在 `.官网/` 更新正文和目录链接。页面使用相对资源路径。添加静态文件时同时登记[属性](../.gitattributes)中的 `jobs-pages` 和[导出清单](../.github/Pages/Build.mjs)。Markdown 自述沿用仓库的 `jobs-markdown-toc` 过滤器，整文件暂存时处理目录，正文与清单不进入站点。
 3. 推送 `main` 后，[工作流](../.github/workflows/website-pages.yml)从该次提交读取已登记的普通文件。先验收再发布，文件缺失、为空、仍是 LFS 指针或变为链接时构建失败。仅部署步骤有 Pages 写入权限。也可以在 Actions 选 `main` 手动运行。
-4. 新增或改名子仓时，同步更新[首页](./index.html)内的项目卡片和[导出脚本](../.github/Pages/Build.mjs)的组件目录表。按子仓实际导出路径填写地址。Swift UIKit 使用 `JobsModules/`，uni-app 的本地目录为 `JobsByUniPackages/官网/`，线上为 `官网/`。导出时对照同一 Git 索引中的[子模块清单](../.gitmodules)，逐项检查工程名、源码、工程首页、组件目录及 OC 分支，拦截遗漏、重复和错链。发布前在桌面和窄屏切换语言，逐项点击并刷新确认分组标题可见。
+4. 新增或改名子仓时，同步更新[首页](./index.html)内的项目卡片和[导出脚本](../.github/Pages/Build.mjs)的组件目录表。按子仓实际导出路径填写地址。Swift UIKit 使用 `JobsModules/`，uni-app 的本地目录为 `JobsByUniPackages/.官网/`，线上为 `.官网/`。导出时对照同一 Git 索引中的[子模块清单](../.gitmodules)，逐项检查工程名、源码、工程首页、组件目录及 OC 分支，拦截遗漏、重复和错链。发布前在桌面和窄屏切换语言，逐项点击并刷新确认分组标题可见。
 
-在线访问、HTTP 预览或打开独立导出页时，卡片接近可视区域才分别检查官网和组件目录。官网返回 404、410 或旧首页只跳转到组件库时，点「官网说明」可在 GitHub 阅读对应分支的 `官网/README.md`。组件目录返回 404、410 时，点「组件源码」可查看对应包目录。超时或网络异常时保留原链接。检查结果不写入本地存储，子站发布后刷新父页即可重新检查。
+在线访问、HTTP 预览或打开独立导出页时，卡片接近可视区域才分别检查官网和组件目录。官网返回 404、410 或旧首页只跳转到组件库时，点「官网说明」可在 GitHub 阅读对应分支的 `.官网/README.md`。组件目录返回 404、410 时，点「组件源码」可查看对应包目录。超时或网络异常时保留原链接。检查结果不写入本地存储，子站发布后刷新父页即可重新检查。
 
 ## 二、<span id="preview">在本机预览</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -45,7 +45,7 @@
 
 对照电脑上的开发界面、Web 预览和两部手机，查看同一条图文消息。选择 Apple、Android 与鸿蒙、跨端与 Web 时，模型会突出对应的设备。本地和在线访问都可拖动模型，或用左右键旋转、Home 复位。设备无法使用 WebGL 2 时显示静态预览。
 
-双击父仓源码中的 [index.html](./index.html) 可离线操作。工程首页读取各子仓的 `官网/index.html`，组件目录读取包目录下的 `官网/index.html`。须在本机备好对应子仓及站点资源。OC 的 `byPods` 使用与父仓同级的 `JobsOCBaseConfigDemo@ByPods`。独立导出和 HTTP 预览使用各项目的公开 Pages 地址。在仓库根执行以下命令后打开[本机预览](http://127.0.0.1:8765/)，按 `Ctrl+C` 停止。
+双击父仓源码中的 [index.html](./index.html) 可离线操作。工程首页读取各子仓的 `.官网/index.html`，组件目录读取包目录下的 `.官网/index.html`。须在本机备好对应子仓及站点资源。OC 的 `byPods` 使用与父仓同级的 `JobsOCBaseConfigDemo@ByPods`。独立导出和 HTTP 预览使用各项目的公开 Pages 地址。在仓库根执行以下命令后打开[本机预览](http://127.0.0.1:8765/)，按 `Ctrl+C` 停止。
 
 ```shell
 python3 -m http.server 8765 --bind 127.0.0.1 --directory ".官网"

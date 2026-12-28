@@ -1,6 +1,9 @@
 {
   "version": 1,
   "files": [
+    ".Scripts/fastlane/【WindowsOS】🚀Fastlane.ps1/README.md",
+    ".Scripts/fastlane/README.md",
+    ".Scripts/fastlane/【MacOS】🚀Fastlane.command/README.md",
     ".官网/README.md",
     ".jobs-markdown-toc/README.md",
     "README.md",

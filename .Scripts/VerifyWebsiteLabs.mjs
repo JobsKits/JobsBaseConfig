@@ -5,15 +5,73 @@ import {existsSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {resolve, join} from 'node:path'
 import {pathToFileURL} from 'node:url'
+import {checkPhoneSearch} from './VerifyPhoneSearch.mjs'
 
 const root = resolve(import.meta.dirname, '..')
-const swift = join(root,'JobsBaseConfig@JobsSwiftBaseConfigDemo/官网')
+const swift = join(root,'JobsBaseConfig@JobsSwiftBaseConfigDemo/.官网')
 const {chromium} = createRequire(join(swift,'package.json'))('playwright-core')
 const entries = execFileSync('git',['config','--file','.gitmodules','--get-regexp','^submodule\\..*\\.path$'],{cwd:root,encoding:'utf8'})
-  .trim().split('\n').map(line=>join(root,line.slice(line.indexOf(' ')+1),'官网/index.html'))
-const byPods = resolve(root,'../JobsOCBaseConfigDemo@ByPods/官网/index.html')
+  .trim().split('\n').map(line=>join(root,line.slice(line.indexOf(' ')+1),'.官网/index.html'))
+const byPods = resolve(root,'../JobsOCBaseConfigDemo@ByPods/.官网/index.html')
 if (existsSync(byPods)) entries.push(byPods)
 else console.warn('未找到独立的 OC byPods 工作树，本轮只检查父仓目录下的工程。')
+
+async function checkPanels(page) {
+  // 临时加长说明，验证两侧各自滚动且不影响设备高度和页面位置。
+  const state = await page.evaluate(() => {
+    const device = document.querySelector('#device')
+    const menu = document.querySelector('#lab .route-menu, #lab .route-picker')
+    const list = document.querySelector('#route-results')
+    const detail = document.querySelector('#lab .demo-detail, #experience')
+    const initial = device.getBoundingClientRect()
+    const start = scrollY
+    const extra = document.createElement('div')
+    extra.style.minHeight = initial.height * 2 + 'px'
+    detail.append(extra)
+    try {
+      const aligned = [menu,device,detail].every(panel => {
+        const box = panel.getBoundingClientRect()
+        return Math.abs(box.top-initial.top) < 1 && Math.abs(box.bottom-initial.bottom) < 1
+      })
+      list.scrollTop = 100
+      detail.scrollTop = 80
+      return {aligned, list:list.scrollTop, detail:detail.scrollTop, moved:scrollY-start}
+    } finally {
+      extra.remove()
+      list.scrollTop = detail.scrollTop = 0
+    }
+  })
+  assert.deepEqual(state,{aligned:true,list:100,detail:80,moved:0})
+}
+
+async function checkOCCorners(page, selector, click) {
+  const phone = page.locator(selector)
+  const edge = phone.locator('.jp-edge')
+  const timer = phone.locator('.jp-spin')
+  assert.equal(await edge.textContent(),'按')
+  assert.match(await timer.textContent(),/^\d+$/)
+  for (const [button,side,color] of [[edge,'left','--jp-purple'],[timer,'right','--jp-orange']]) {
+    const style = await button.evaluate((el,{side,color})=>{
+      const css = getComputedStyle(el)
+      const probe = document.createElement('span')
+      probe.style.color = 'var('+color+')'
+      el.append(probe)
+      const matched = getComputedStyle(probe).color === css.backgroundColor
+      probe.remove()
+      return [el.offsetWidth,el.offsetHeight,css[side],css.bottom,matched]
+    },{side,color})
+    assert.deepEqual(style,[50,50,'15px','20px',true])
+  }
+  await click(selector+' .jp-edge')
+  const body = phone.locator('.jp-body')
+  assert(await body.evaluate(el=>el.scrollTop>0 && el.scrollTop+el.clientHeight>=el.scrollHeight-1))
+  await click(selector+' .jp-edge')
+  assert.equal(await body.evaluate(el=>el.scrollTop),0)
+  await click(selector+' .jp-spin')
+  assert(await timer.evaluate(el=>el.classList.contains('jp-paused')))
+  await click(selector+' .jp-spin')
+  assert(!await timer.evaluate(el=>el.classList.contains('jp-paused')))
+}
 
 async function check(browser, path, width) {
   const desktop = width > 760
@@ -31,8 +89,9 @@ async function check(browser, path, width) {
   })
   page.setDefaultTimeout(6500)
   const swiftSite = path.startsWith(swift)
+  const ocSite = path.includes('JobsOCBaseConfigDemo')
   const url = pathToFileURL(path).href
-  const click = selector=>desktop ? page.locator(selector).first().click() : page.locator(selector).first().tap()
+  const click = (selector,scope=page)=>desktop ? scope.locator(selector).first().click() : scope.locator(selector).first().tap()
   const waitForRoute = (selector,id) => page.waitForFunction(({selector,id})=>{
     return (document.querySelector(selector)?.dataset.demo || '')===id
   },{selector,id})
@@ -40,14 +99,20 @@ async function check(browser, path, width) {
   try {
     await page.goto(url)
     await page.waitForSelector('#device .phone-app, #device .screen')
-    const ready = await page.evaluate(async () => {
-      const images = [...document.querySelectorAll('.reel-track img')]
-      await Promise.all(images.map(image=>image.decode()))
-      return images.length
-    })
-    assert.equal(ready,6)
-    const ids = await page.evaluate(()=>Array.from(document.querySelectorAll('.reel-track button'),button=>button.dataset.demo))
-    assert.equal(new Set(ids).size,6)
+    await checkPhoneSearch(page, path, desktop)
+    // 部分内嵌应用从示例返回搜索页，重新进入官网后再测原有的独立导航。
+    await page.reload()
+    await page.waitForSelector('#device .phone-app, #device .screen')
+    const brand = page.locator('header .brand').first()
+    const title = (await page.locator('h1').first().textContent()).trim()
+    assert.match(title,/^Jobs.+BaseConfigDemo$/)
+    assert.equal((await brand.textContent()).trim(),title)
+    assert.equal(await brand.locator('svg, img').count(),0)
+    assert.equal(await page.locator('.reel, .reel-bar, .reel-track, .phone-tools, [data-tool], #rotate, .lab-bar button').count(),0)
+    if (ocSite) await checkOCCorners(page,'#stage',click)
+    const examples = swiftSite ? ['LunarDemoVC','ClockDemoVC'] :
+      await page.locator('#demo-nearby button').evaluateAll(items=>items.map(item=>item.dataset.route))
+    assert.equal(new Set(examples).size,swiftSite ? 2 : 5)
     const stage = page.locator('#stage .projection, #stage[tabindex]').first()
     const pose = () => page.locator('#stage .handset,#stage .iphone').first().evaluate(el=>el.style.transform)
     const start = await pose()
@@ -55,25 +120,37 @@ async function check(browser, path, width) {
     await stage.press('ArrowRight')
     assert.notEqual(await pose(), start)
     await stage.press('Home')
-    const before = await page.evaluate(()=>[location.href,scrollY])
-    await click('.reel-track button')
-    await waitForRoute('#stage',ids[0])
-    await waitForRoute('#lab', home)
-    assert.deepEqual(await page.evaluate(()=>[location.href,scrollY]),before)
-    await click(swiftSite?'#stage .ios-back':'#stage [data-tool=back]')
-    await waitForRoute('#stage',home)
-    await click('.reel-track button')
-    await waitForRoute('#stage',ids[0])
+    // 直接从各工程的机内首页进入，覆盖折叠目录和内嵌 Web 应用。
+    const embedded = await page.locator('#stage iframe.demo-host').count()
+    const scope = embedded ? page.frameLocator('#stage iframe.demo-host') : page.locator('#stage')
+    const entry = embedded ? '.route-link, .demo-link, .demo-row, [data-testid^="demo-"]' :
+      swiftSite ? '[href="#lab/JobsCoreDataDemoVC"]' : ocSite ? '[data-id="CoreDataVC"]' : '.jp-link, button.jp-entry'
+    if (swiftSite) await click('[data-group="1"]',scope)
+    if (ocSite) await click('.jp-group[data-act="fold:数据库"]',scope)
+    await click(entry,scope)
+    await page.waitForFunction(home=>{
+      const id = document.getElementById('stage').dataset.demo
+      return id && id!==home
+    },home)
+    await waitForRoute('#lab',home)
+    assert.equal(page.url(),url)
+    const first = await page.locator('#stage').getAttribute('data-demo')
+    const [second,deepLink] = examples.filter(id=>id!==first)
     await click('.actions [href="#lab"]')
     const search = page.locator('#route-search')
+    await search.waitFor()
+    if (ocSite) await checkOCCorners(page,'#device',click)
+    if (desktop) await checkPanels(page)
+    const padding = await page.locator('#route-group').evaluate(el=>parseFloat(getComputedStyle(el).paddingInlineEnd))
+    assert(padding >= 28, '下拉箭头需要独立留白')
     await search.fill('jobs-missing-000000')
     assert.equal(await page.locator('#route-results :is(a,button)').count(),0)
-    await search.fill(ids[1])
+    await search.fill(second)
     await click(swiftSite?'#route-results a':'#route-results button')
-    await waitForRoute('#lab', ids[1])
-    await waitForRoute('#stage', ids[0])
+    await waitForRoute('#lab', second)
+    await waitForRoute('#stage', first)
     if (!swiftSite) {
-      const group = await page.evaluate(id => window.JobsPhone.routes.find(item=>item.id===id).group, ids[1])
+      const group = await page.evaluate(id => window.JobsPhone.routes.find(item=>item.id===id).group, second)
       await page.selectOption('#route-group',group)
       await page.selectOption('#theme','night')
       for (const lang of ['en','de','bo','ja','zh-TW','es','ru','ko','fr','zh-CN']) {
@@ -87,15 +164,24 @@ async function check(browser, path, width) {
         assert(result.overflow<=1 && result.title<=1 && result.info && result.theme==='night',lang+' '+JSON.stringify(result))
       }
       assert.equal(await page.locator('#route-group').inputValue(),group)
-      await waitForRoute('#lab',ids[1])
-      await waitForRoute('#stage',ids[0])
-      await click('#device [data-tool=home]')
+      await waitForRoute('#lab',second)
+      await waitForRoute('#stage',first)
+    }
+    if (embedded) {
+      await click('.back-link, .chrome-back, [data-testid=jobs-rn-demo-back]',scope)
+    } else {
+      await click('#stage :is(.ios-back, .jp-bar-btn[data-act=back], .jp-bar .jp-back)')
+    }
+    await waitForRoute('#stage',home)
+    await waitForRoute('#lab',second)
+    if (!swiftSite) {
+      await click('#device .phone-handle')
       await waitForRoute('#lab','')
-      assert.equal(await search.inputValue(),ids[1])
-      await page.goto(url+'#lab/'+encodeURIComponent(ids[2]))
-      await waitForRoute('#lab',ids[2])
+      assert.equal(await search.inputValue(),second)
+      await page.goto(url+'#lab/'+encodeURIComponent(deepLink))
+      await waitForRoute('#lab',deepLink)
       await page.reload()
-      await waitForRoute('#lab',ids[2])
+      await waitForRoute('#lab',deepLink)
       assert.equal(await page.locator('#theme').inputValue(),'night')
       assert.equal(await page.locator('#route-results button').count(),await page.evaluate(()=>window.JobsPhone.routes.length))
       if (await page.locator('#results button').count()) {

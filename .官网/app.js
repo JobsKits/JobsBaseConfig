@@ -32,7 +32,7 @@ async function checkSite(link) {
     const item = link.closest('.item')
     const repo = item.querySelector('.repo').href
     const branch = link.parentElement.querySelector('.branch')?.textContent || 'main'
-    link.href = repo + (catalog ? '/tree/' + branch + '/' + item.dataset.package : '/blob/' + branch + '/官网/README.md')
+    link.href = repo + (catalog ? '/tree/' + branch + '/' + item.dataset.package : '/blob/' + branch + '/.官网/README.md')
     link.classList.add('fallback')
     const label = link.querySelector('[data-word]')
     label.dataset.word = catalog ? '17' : '15'
@@ -50,8 +50,8 @@ function connectSites() {
       const site = row.querySelector('.site')
       const [, repo, branch] = site.pathname.split('/')
       const folder = branch === 'byPods' ? '../../' + repo + '@ByPods' : '../JobsBaseConfig@' + repo
-      site.href = folder + '/官网/index.html'
-      row.querySelector('.catalog').href = folder + '/' + row.closest('.item').dataset.package + '/官网/index.html'
+      site.href = folder + '/.官网/index.html'
+      row.querySelector('.catalog').href = folder + '/' + row.closest('.item').dataset.package + '/.官网/index.html'
     }
     return
   }

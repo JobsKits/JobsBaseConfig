@@ -114,3 +114,7 @@ tmp/
 *.swp
 *.lock
 *~
+
+# Graphify 生成的图谱、报告和缓存只保留在本机。
+.graphify-out/
+graphify-out/

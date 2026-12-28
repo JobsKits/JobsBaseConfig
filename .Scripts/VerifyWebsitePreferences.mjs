@@ -1,7 +1,7 @@
 // 遍历父仓、工程主站、组件目录与独立站点。使用独立的浏览器上下文，避免写入个人偏好。
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -11,13 +11,32 @@ const root = resolve(import.meta.dirname, '..')
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' })
 const modules = git(root, 'config', '--file', '.gitmodules', '--get-regexp', '^submodule\\..*\\.path$')
 const sites = ['.官网/index.html']
+// 父仓的组件清单来自 gitlink。并排检出的 byPods 另补第 13 个工程首页。
+const byPods = '../JobsOCBaseConfigDemo@ByPods/.官网/index.html'
+if (existsSync(join(root, byPods))) sites.push(byPods)
+else console.warn('未找到独立的 OC byPods 官网，仅检查直属子仓。')
+let embedded = 0
 for (const line of modules.trim().split('\n')) {
   const dir = line.slice(line.indexOf(' ') + 1)
   const files = git(join(root, dir), 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.html')
-    .split('\0').filter(file => /(^|\/)官网\//.test(file) && existsSync(join(root, dir, file)))
-  assert(files.includes('官网/index.html') && files.some(file => file.endsWith('/官网/index.html')), dir)
-  sites.push(...files.map(file => join(dir, file)))
+    .split('\0').filter(file => /(^|\/)\.官网\//.test(file) && existsSync(join(root, dir, file)))
+  assert(files.includes('.官网/index.html') && files.some(file => file.endsWith('/.官网/index.html')), dir)
+  for (const file of files) {
+    const path = join(dir, file)
+    // 机内练习和引擎由宿主页加载，交互由 VerifyWebsiteLabs 验证。
+    if (file.startsWith('.官网/Phone/')) {
+      const html = readFileSync(join(root, path), 'utf8')
+      assert.match(html, /<!doctype html>/i, path)
+      assert.match(html, /<html\b/i, path)
+      assert.match(html, /<title>[^<]+<\/title>/i, path)
+      assert.match(html, /<script\b/i, path)
+      embedded++
+    } else {
+      sites.push(path)
+    }
+  }
 }
+console.log('已检查 ' + embedded + ' 个机内 HTML 资源的文档结构')
 
 class EmptyStorage extends Error {}
 
