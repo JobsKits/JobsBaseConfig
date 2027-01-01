@@ -84,12 +84,15 @@ for (const item of document.querySelectorAll('.desktop')) {
   item.querySelector('button').onclick = () => {
     const name = item.querySelector('p').textContent
     lab.querySelector('.eyebrow').textContent = 'MacOS 13+ / ' + item.querySelector('h3').textContent
+    lab.dataset.package = item.dataset.package
+    lab.querySelector('[data-word="25"]').textContent = words[25].replace('{modules}', item.dataset.package)
     $('#desktop-name').textContent = name
     $('#desktop-scheme').textContent = item.dataset.scheme + ' → My Mac → ⌘R'
     if (local) {
       const docs = lab.querySelector('.desktop-docs')
       const [project, modules] = docs.querySelectorAll('a')
       project.href = '../JobsBaseConfig@' + name + '/README.md'
+      modules.textContent = item.dataset.package + ' ↗'
       modules.href = '../JobsBaseConfig@' + name + '/' + item.dataset.package + '/README.md'
       docs.hidden = false
     }
@@ -313,7 +316,7 @@ function localize() {
     $('.lead').append(document.createElement('br'),span)
   }
   $('#summary').textContent=intro
-  for(const el of document.querySelectorAll('[data-word]'))el.textContent=words[el.dataset.word]
+  for(const el of document.querySelectorAll('[data-word]'))el.textContent=words[el.dataset.word].replace('{modules}', lab.dataset.package || 'JobsSwiftModules / JobsOCModules')
   for(const el of document.querySelectorAll('[data-label]')) {
     const text=words[el.dataset.label]
     el.setAttribute('aria-label',text)

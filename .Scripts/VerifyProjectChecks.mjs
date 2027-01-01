@@ -12,8 +12,9 @@ const site = process.argv[2] || pathToFileURL(join(root,'.官网/index.html')).h
 const unitExamples = {
   OC:'JobsOCBaseConfigDemoTests/JobsOCBaseConfigDemoTests.m',
   Swift:'JobsSwiftBaseConfigDemoTests/WorldClockCatalogTests.swift',
-  SwiftUI:'JobsModules/JobsSwiftUIAvatarHistory@Pods/Tests/JobsSwiftUIAvatarHistoryStabilityTests.swift',
-  MacOS:'JobsModules/JobsMacWindow/Tests/JobsMacWindowTests/JobsMacWindowTests.swift',
+  SwiftUI:'JobsSwiftModules/JobsSwiftUIAvatarHistory@Pods/Tests/JobsSwiftUIAvatarHistoryStabilityTests.swift',
+  MacOSOC:'JobsOCModules/JobsMacWindow/Tests/JobsMacWindowTests/JobsMacWindowTests.swift',
+  MacOS:'JobsSwiftModules/JobsMacWindow/Tests/JobsMacWindowTests/JobsMacWindowTests.swift',
   Flutter:'test/storage_service_test.dart',
   AndroidJava:'JobsByGradle/JobsJavaTimer/src/test/java/com/jobs/timer/JobsTimerTest.java',
   AndroidKotlin:'JobsByGradle/JobsKotlinTimer/src/test/java/com/jobs/timer/JobsTimerTest.kt',
@@ -74,7 +75,7 @@ try {
       const packageLink = !!pbx && /isa = XCSwiftPackageProductDependency;/.test(readFileSync(join(dir,pbx),'utf8'))
       check('spm',ios && (has('Package.swift') || packageLink))
       check('iosSpm',flutter && packageLink)
-      const key = name.startsWith('JobsMacOS') ? 'MacOS' : name.slice(4,-'BaseConfigDemo'.length)
+      const key = name.startsWith('JobsMacOSSwift') ? 'MacOS' : name.slice(4,-'BaseConfigDemo'.length)
       check('tests',has(unitExamples[key]))
       check('flutter',native)
       check('unity',native || flutter)

@@ -40,7 +40,7 @@
 | --- | --- | --- | --- |
 | `OC`、`OCByPods`、`Swift` | 宿主模拟器单元测试 | Debug 模拟器 App | `ui_test`、`archive`、`export_ipa` |
 | `SwiftUI` | 最近使用、时钟和 Core Data 的独立回归 | Debug 模拟器 App | `ui_test` 巡检、`archive`、`export_ipa` |
-| `MacOSSwift`、`MacOSSwiftUI`、`MacOSOC` | 各工程自己的 JobsModules 包测试 | 同名工作区的 Debug 桌面 App | `release`、`archive` |
+| `MacOSSwift`、`MacOSSwiftUI`、`MacOSOC` | 各工程的 `JobsSwiftModules` 或 `JobsOCModules` 包测试 | 同名工作区的 Debug 桌面 App | `release`、`archive` |
 | `AndroidJava`、`AndroidKotlin` | Gradle Debug JVM 单测 | Debug APK | `lint`、`verify` |
 | `Flutter` | 项目回归脚本 | Android Debug APK | `deps`、`analyze`、`web`、`ios_simulator`、`android_test` |
 | `RN` | 组件、目录和平台检查 | iOS 和 Android 的 Metro 资源 | `typecheck`、`bundle_ios`、`bundle_android` |

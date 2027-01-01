@@ -48,14 +48,14 @@ const projects = modules.map(row => {
 })
 const sites = new Set()
 const listed = []
-// 对照各子仓导出路径。uni-app 的线上目录省去包名，OC 两个分支、Swift UIKit 与 SwiftUI 使用 JobsModules。
+// 对照各子仓导出路径。uni-app 的线上目录省去包名，Apple 组件目录按工程主语言区分。
 const catalogs = {
-  JobsOCBaseConfigDemo: 'JobsModules',
-  JobsSwiftBaseConfigDemo: 'JobsModules',
-  JobsSwiftUIBaseConfigDemo: 'JobsModules',
-  JobsMacOSSwiftBaseConfigDemo: 'JobsModules',
-  JobsMacOSSwiftUIBaseConfigDemo: 'JobsModules',
-  JobsMacOSOCBaseConfigDemo: 'JobsModules',
+  JobsOCBaseConfigDemo: 'JobsOCModules',
+  JobsSwiftBaseConfigDemo: 'JobsSwiftModules',
+  JobsSwiftUIBaseConfigDemo: 'JobsSwiftModules',
+  JobsMacOSSwiftBaseConfigDemo: 'JobsSwiftModules',
+  JobsMacOSSwiftUIBaseConfigDemo: 'JobsSwiftModules',
+  JobsMacOSOCBaseConfigDemo: 'JobsOCModules',
   JobsFlutterBaseConfigDemo: 'JobsByPubs',
   JobsAndroidJavaBaseConfigDemo: 'JobsByGradle',
   JobsAndroidKotlinBaseConfigDemo: 'JobsByGradle',

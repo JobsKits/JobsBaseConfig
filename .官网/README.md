@@ -24,7 +24,7 @@
 
 在[项目官网](./index.html#tools)按技术栈或设备查找 16 个工程。15 个直属子仓中包含 3 个独立的 [**MacOS**](https://www.apple.com/macos/) 工程。子仓卡片上点「官网」查看工程首页，点「组件目录」查找组件和用法，点项目名称或 GitHub 查看仓库源码。Objective-C 的 `main` 和 `byPods` 各占一行，分别提供官网和组件目录。各子站独立发布，父仓提供入口。
 
-每个分类先列「PC 端」，再列「手机端」。按独立工程计数，平板随手机端，OC 的两个分支各计一个。分类内无项目的一端显示 0，搜索时只显示有结果的分区。选择「Apple」可查看 3 个 MacOS 工程和 4 个 iOS 工程。搜 `MacOS` 或 `桌面` 可单独对照 [Swift/AppKit](../JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/README.md)、[SwiftUI](../JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/README.md) 和 [Objective-C/AppKit](../JobsBaseConfig@JobsMacOSOCBaseConfigDemo/README.md)。在卡片上点「官网」直达项目站，点「组件目录」直达该工程的 JobsModules 站。点系统版本旁的信息按钮可查看 [**Xcode**](https://developer.apple.com/xcode/) 运行方案、四个实验快捷键和各工程独有的五个本地包。按 Esc 关闭后继续筛选。直接双击源码里的 [index.html](./index.html)，弹窗还可打开该工程的 `README.md` 和 `JobsModules/README.md`。独立导出页和 HTTP 预览链接到子仓各自发布的 Pages，访问时无需本地源码。
+每个分类先列「PC 端」，再列「手机端」。按独立工程计数，平板随手机端，OC 的两个分支各计一个。分类内无项目的一端显示 0，搜索时只显示有结果的分区。选择「Apple」可查看 3 个 MacOS 工程和 4 个 iOS 工程。搜 `MacOS` 或 `桌面` 可单独对照 [Swift/AppKit](../JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/README.md)、[SwiftUI](../JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/README.md) 和 [Objective-C/AppKit](../JobsBaseConfig@JobsMacOSOCBaseConfigDemo/README.md)。在卡片上点「官网」直达项目站，点「组件目录」直达对应语言的组件站。点系统版本旁的信息按钮可查看 [**Xcode**](https://developer.apple.com/xcode/) 运行方案、四个实验快捷键和各工程独有的五个本地包。按 Esc 关闭后继续筛选。直接双击源码里的 [index.html](./index.html)，弹窗还可打开该工程的 `README.md` 和 组件目录下的 `README.md`。独立导出页和 HTTP 预览链接到子仓各自发布的 Pages，访问时无需本地源码。
 
 [首页](./index.html)的「平板工程」按目录统计数量。点击 iPad、Android 或鸿蒙，分别显示 9、2、2 个工程。切换语言时保留所选设备，点「全部」清除快捷筛选。搜 `Safari` 只显示 JavaScript、Vue 3 和 uni-app。搜 `平板` 或 `tablet` 显示 13 个工程。OC 的 `main` 和 `byPods` 均支持 iPad，搜 `iPad byPods` 可单独查看后者。各卡片注明应用或浏览器入口，鸿蒙平板尚待设备验证。[按设备运行](../README.md#tablet-support) · [官网验收记录](../.项目相关报告/工程官网交互体验验收.md#tablet-portal)
 
@@ -39,7 +39,7 @@
 1. 在仓库 Settings → Pages 选择 GitHub Actions。只有推送到该仓库的 `main` 分支才自动发布。
 2. 在 `.官网/` 更新正文和目录链接。页面使用相对资源路径。添加静态文件时同时登记[属性](../.gitattributes)中的 `jobs-pages` 和[导出清单](../.github/Pages/Build.mjs)。Markdown 自述沿用仓库的 `jobs-markdown-toc` 过滤器，整文件暂存时处理目录，正文与清单不进入站点。
 3. 推送 `main` 后，[工作流](../.github/workflows/website-pages.yml)从该次提交读取已登记的普通文件。先验收再发布，文件缺失、为空、仍是 LFS 指针或变为链接时构建失败。仅部署步骤有 Pages 写入权限。也可以在 Actions 选 `main` 手动运行。
-4. 新增或改名子仓时，同步更新[首页](./index.html)内的项目卡片和[导出脚本](../.github/Pages/Build.mjs)的组件目录表。按子仓实际导出路径填写地址。iOS 的 OC 两分支、Swift UIKit 和 SwiftUI 均使用 `JobsModules/`，三个 MacOS 工程各自维护 `JobsModules/`，uni-app 的本地目录为 `JobsByUniPackages/.官网/`，线上为 `.官网/`。导出时对照同一 Git 索引中的[子模块清单](../.gitmodules)，逐项检查工程名、源码、工程首页、组件目录及 OC 分支，拦截遗漏、重复和错链。发布前在桌面和窄屏切换语言，逐项点击并刷新确认分组标题可见。
+4. 新增或改名子仓时，同步更新[首页](./index.html)内的项目卡片和[导出脚本](../.github/Pages/Build.mjs)的组件目录表。按子仓实际导出路径填写地址。iOS 与 MacOS 的 OC 项目使用 `JobsOCModules/`，Swift UIKit、AppKit 和 SwiftUI 使用 `JobsSwiftModules/`，uni-app 的本地目录为 `JobsByUniPackages/.官网/`，线上为 `.官网/`。导出时对照同一 Git 索引中的[子模块清单](../.gitmodules)，逐项检查工程名、源码、工程首页、组件目录及 OC 分支，拦截遗漏、重复和错链。发布前在桌面和窄屏切换语言，逐项点击并刷新确认分组标题可见。
 
 在线访问、HTTP 预览或打开独立导出页时，子仓卡片接近可视区域才分别检查官网和组件目录。官网返回 404、410 或旧首页只跳转到组件库时，点「官网说明」可在 GitHub 阅读对应分支的 `.官网/README.md`。组件目录返回 404、410 时，点「组件源码」可查看对应包目录。超时或网络异常时保留原链接。检查结果不写入本地存储，子站发布后刷新父页即可重新检查。
 

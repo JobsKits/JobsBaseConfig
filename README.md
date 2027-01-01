@@ -38,7 +38,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：218（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：219（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [**JobsBaseConfig 官网**](https://jobskits.github.io/JobsBaseConfig/) · [官网说明](./.官网/README.md) · [部署记录](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/website-pages.yml)
 
@@ -48,7 +48,7 @@ JobsBaseConfig 汇集同一组功能在不同技术栈中的实现。[项目官�
 
 **[MacOS](https://www.apple.com/macos/) 原生桌面靶场**　[Swift + AppKit](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/README.md) · [SwiftUI](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/README.md) · [Objective-C + AppKit](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/README.md)
 
-三个文件夹可分别复制、编译和运行。目录沿用 iOS Swift 工程的布局，Xcode 工程、同名源码目录、`JobsModules/` 和 `Scripts/` 并列。每个工程只引用自己的 `JobsModules/`，可对照窗口布局、文件面板、剪贴板和菜单栏的实现。每个工程都有独立的项目官网和组件官网，支持 SwiftPM、解耦的 CocoaPods 依赖清单和 Fastlane。
+三个文件夹可分别复制、编译和运行。目录沿用 iOS Swift 工程的布局，Xcode 工程、同名源码目录、组件目录和 `Scripts/` 并列。OC 工程只引用自己的 `JobsOCModules/`，Swift 和 SwiftUI 各自使用 `JobsSwiftModules/`，可对照窗口布局、文件面板、剪贴板和菜单栏的实现。每个工程都有独立的项目官网和组件官网，支持 SwiftPM、解耦的 CocoaPods 依赖清单和 Fastlane。
 
 ## 一、<span id="checkout-guide">获取工程与阅读文档</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -173,9 +173,9 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 | 桌面工程与 README | 子模块目录 | 本地站点 |
 | --- | --- | --- |
-| [JobsMacOSSwiftBaseConfigDemo](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo`](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/) | [Swift + AppKit](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/.官网/index.html) · [JobsModules](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/JobsModules/.官网/index.html) |
-| [JobsMacOSSwiftUIBaseConfigDemo](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo`](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/) | [SwiftUI](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/.官网/index.html) · [JobsModules](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/JobsModules/.官网/index.html) |
-| [JobsMacOSOCBaseConfigDemo](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSOCBaseConfigDemo`](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/) | [Objective-C + AppKit](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/.官网/index.html) · [JobsModules](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/JobsModules/.官网/index.html) |
+| [JobsMacOSSwiftBaseConfigDemo](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo`](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/) | [Swift + AppKit](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/.官网/index.html) · [JobsSwiftModules](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/JobsSwiftModules/.官网/index.html) |
+| [JobsMacOSSwiftUIBaseConfigDemo](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo`](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/) | [SwiftUI](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/.官网/index.html) · [JobsSwiftModules](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/JobsSwiftModules/.官网/index.html) |
+| [JobsMacOSOCBaseConfigDemo](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSOCBaseConfigDemo`](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/) | [Objective-C + AppKit](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/.官网/index.html) · [JobsOCModules](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/JobsOCModules/.官网/index.html) |
 
 ### 1.6、<span id="submodule-clone-addresses">子模块克隆地址</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -298,7 +298,9 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 | Android 平板 | Java、Kotlin 各自使用手机与平板共用的 APK | Pixel Tablet 模拟器已验横竖屏、分屏宽度变化和两个应用并排运行 |
 | 鸿蒙平板 | ArkTS、仓颉配置了全屏、分屏和浮窗 | ArkTS 未签名 HAP 已构建。仓颉缺配套 SDK 和构建插件。两个工程均待平板运行验证 |
 
-四套原生 iOS 工程均使用 `JobsModules` 作为组件入口。OC [主工程](./JobsBaseConfig@JobsOCBaseConfigDemo/JobsModules/README.md)在主目标和 `Libs/` 集成源码，[byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods/JobsModules) 使用本地 Pod。[Swift UIKit](./JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/README.md) 与 [SwiftUI](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/JobsModules/README.md) 分别维护组件目录。[SwiftUI 构建说明](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/README.md#bazel)列出工作区、Bazel 单库与完整应用的运行入口。
+原生 iOS 工程按主语言区分自建组件，OC 使用 `JobsOCModules`，Swift 和 SwiftUI 使用 `JobsSwiftModules`。OC [主工程](./JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCModules/README.md)在主目标和 `Libs/` 集成源码，[byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods/JobsOCModules) 使用本地 Pod。[Swift UIKit](./JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftModules/README.md) 与 [SwiftUI](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/JobsSwiftModules/README.md) 分别维护组件目录。[SwiftUI 构建说明](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/README.md#bazel)列出工作区、Bazel 单库与完整应用的运行入口。
+
+[Swift UIKit](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/README.md#telegram-workspace)、[OC 主工程](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/README.md#telegram-workspace)和 [OC byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/README.md#telegram-workspace) 各有双应用工作区。原应用与 Telegram 演示使用独立 Podfile，项目根目录运行 `pod install` 或 `pod update` 时用 fzf 选范围。组件研究可从 [TelegramSwiftKit](https://jobskits.github.io/JobsSwiftBaseConfigDemo/TelegramSwiftKit/site/)、[TelegramOCKit · main](https://jobskits.github.io/JobsOCBaseConfigDemo/main/TelegramOCKit/site/) 或 [TelegramOCKit · byPods](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/TelegramOCKit/site/) 进入。父仓记录的子模块版本与各子仓最新分支可能不同，旧检出仍按该版本的 README 操作。
 
 各端源码、测试结果和未验项见[移动端平板支持](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#tablet-support>)。本次未验实体平板。
 
@@ -383,9 +385,9 @@ OC、Swift UIKit、SwiftUI 和 Flutter 有随仓维护的 Podfile。常规 `pod 
 
 | 桌面仓库 | 发布入口 |
 | --- | --- |
-| [Swift + AppKit](https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/JobsModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo/actions/workflows/website-pages.yml) |
-| [SwiftUI](https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSSwiftUIBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSSwiftUIBaseConfigDemo/JobsModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo/actions/workflows/website-pages.yml) |
-| [Objective-C + AppKit](https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSOCBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSOCBaseConfigDemo/JobsModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo/actions/workflows/website-pages.yml) |
+| [Swift + AppKit](https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/JobsSwiftModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo/actions/workflows/website-pages.yml) |
+| [SwiftUI](https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSSwiftUIBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSSwiftUIBaseConfigDemo/JobsSwiftModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo/actions/workflows/website-pages.yml) |
+| [Objective-C + AppKit](https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSOCBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSOCBaseConfigDemo/JobsOCModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo/actions/workflows/website-pages.yml) |
 
 <!-- jobs-readme-links:github-only:end -->
 

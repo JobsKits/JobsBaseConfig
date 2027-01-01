@@ -21,6 +21,7 @@ else console.warn('未找到独立的 OC byPods 工作树，本轮只检查父�
 
 async function checkMacLab(page, click) {
   const project = decodeURIComponent(new URL(page.url()).pathname).split('/').at(-3).split('@').at(-1)
+  const folder = project === 'JobsMacOSOCBaseConfigDemo' ? 'JobsOCModules' : 'JobsSwiftModules'
   const app = project.replace(/BaseConfigDemo$/, '')
   const commands = await page.locator('#start .commands code').allTextContents()
   assert.deepEqual(commands, [
@@ -58,8 +59,8 @@ async function checkMacLab(page, click) {
     await select(module)
     assert.equal(await page.locator('#title').innerText(), module)
     assert((await page.locator('#sample').innerText()).trim())
-    assert.equal(await page.locator('#spm').innerText(), 'JobsModules/' + module)
-    assert.equal(await page.locator('#bazel').innerText(), './bazelw build //JobsModules:' + module)
+    assert.equal(await page.locator('#spm').innerText(), folder + '/' + module)
+    assert.equal(await page.locator('#bazel').innerText(), './bazelw build //' + folder + ':' + module)
     assert((await page.locator('#pod').innerText()).includes("pod '" + module + "'"))
   }
   await click('header nav a[href*="index.html"]')

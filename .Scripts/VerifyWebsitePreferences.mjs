@@ -107,7 +107,8 @@ async function verify(page, path) {
             const name = row.closest('.item').querySelector('p').textContent
             const base = new URL('../JobsBaseConfig@' + name + '/', location.href)
             check(row.querySelector('a.site')?.href === new URL('.官网/index.html', base).href, name + ' 官网路径')
-            check(row.querySelector('a.catalog')?.href === new URL('JobsModules/.官网/index.html', base).href, name + ' 组件目录路径')
+            const folder = name === 'JobsMacOSOCBaseConfigDemo' ? 'JobsOCModules' : 'JobsSwiftModules'
+            check(row.querySelector('a.catalog')?.href === new URL(folder + '/.官网/index.html', base).href, name + ' 组件目录路径')
           }
           for (const [key, count] of [['ipad', 9], ['android', 2], ['harmony', 2]]) {
             const link = find('[data-tablet="' + key + '"]')
