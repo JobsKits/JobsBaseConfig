@@ -1,4 +1,4 @@
-// 从工程主站的正常入口验证两台手机。使用临时浏览器数据、禁用外网，不读写个人 Chrome 偏好。
+// 从工程主站验证手机与原生桌面示例。只使用离线临时浏览器上下文。
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {existsSync} from 'node:fs'
@@ -10,11 +10,61 @@ import {checkPhoneSearch} from './VerifyPhoneSearch.mjs'
 const root = resolve(import.meta.dirname, '..')
 const swift = join(root,'JobsBaseConfig@JobsSwiftBaseConfigDemo/.官网')
 const {chromium} = createRequire(join(swift,'package.json'))('playwright-core')
-const entries = execFileSync('git',['config','--file','.gitmodules','--get-regexp','^submodule\\..*\\.path$'],{cwd:root,encoding:'utf8'})
+const gitExe = process.platform === 'win32'
+  ? (await import('./GitHealth.mjs')).ensureWindowsGit({ localOnly: true })
+  : 'git'
+const entries = execFileSync(gitExe,['config','--file','.gitmodules','--get-regexp','^submodule\\..*\\.path$'],{cwd:root,encoding:'utf8'})
   .trim().split('\n').map(line=>join(root,line.slice(line.indexOf(' ')+1),'.官网/index.html'))
 const byPods = resolve(root,'../JobsOCBaseConfigDemo@ByPods/.官网/index.html')
 if (existsSync(byPods)) entries.push(byPods)
 else console.warn('未找到独立的 OC byPods 工作树，本轮只检查父仓目录下的工程。')
+
+async function checkMacLab(page, click) {
+  const project = decodeURIComponent(new URL(page.url()).pathname).split('/').at(-3).split('@').at(-1)
+  const app = project.replace(/BaseConfigDemo$/, '')
+  const commands = await page.locator('#start .commands code').allTextContents()
+  assert.deepEqual(commands, [
+    'pod install --no-repo-update\nopen ' + project + '.xcworkspace',
+    './build-macos.command --xcode --yes\nopen ' + app + 'Bazel.xcodeproj',
+    'pod install --no-repo-update\ncd Scripts/fastlane\nfastlane mac build'
+  ])
+  const action = name => click('#lab button[data-action="' + name + '"]')
+  const select = id => click('.pick[href="#' + id + '"]')
+  await select('window')
+  await action('left')
+  assert.equal(await page.locator('#lab button[data-action="left"]').getAttribute('aria-pressed'), 'true')
+  await action('restore')
+  await select('files')
+  assert(await page.locator('#lab #text').isVisible())
+  await select('board')
+  await page.locator('#text').fill('Jobs 桌面测试')
+  for (const name of ['write', 'clear', 'read']) await action(name)
+  assert.equal(await page.locator('#text').inputValue(), 'Jobs 桌面测试')
+  await select('bridge')
+  const bridge = page.frameLocator('#lab .stage iframe')
+  for (const [index, name] of ['web','unity','flutter'].entries()) {
+    await click('[data-tab="' + name + '"]', bridge)
+    await click('#send', bridge)
+    await bridge.locator('#count').filter({hasText:'· ' + (index + 1)}).waitFor()
+    assert.match(await bridge.locator('ol li').first().innerText(), /← host/)
+  }
+  await select('menu')
+  assert.equal(await page.locator('#lab .stage iframe').count(),0)
+  for (const name of ['add', 'minimize', 'show', 'remove']) await action(name)
+  await click('.instructions .detail')
+  await page.waitForSelector('#sample')
+  assert.equal(await page.locator('#title').innerText(), 'JobsMacStatusItem')
+  for (const module of ['JobsMacWindow','JobsMacFiles','JobsMacPasteboard','JobsMacStatusItem','JobsMacPreferences']) {
+    await select(module)
+    assert.equal(await page.locator('#title').innerText(), module)
+    assert((await page.locator('#sample').innerText()).trim())
+    assert.equal(await page.locator('#spm').innerText(), 'JobsModules/' + module)
+    assert.equal(await page.locator('#bazel').innerText(), './bazelw build //JobsModules:' + module)
+    assert((await page.locator('#pod').innerText()).includes("pod '" + module + "'"))
+  }
+  await click('header nav a[href*="index.html"]')
+  await page.waitForSelector('#lab')
+}
 
 async function checkPanels(page) {
   // 临时加长说明，验证两侧各自滚动且不影响设备高度和页面位置。
@@ -98,6 +148,11 @@ async function check(browser, path, width) {
   const home = swiftSite ? 'RootListVC' : ''
   try {
     await page.goto(url)
+    if (path.includes('JobsBaseConfig@JobsMacOS')) {
+      await checkMacLab(page, click)
+      assert.deepEqual(errors, [])
+      return
+    }
     await page.waitForSelector('#device .phone-app, #device .screen')
     await checkPhoneSearch(page, path, desktop)
     // 部分内嵌应用从示例返回搜索页，重新进入官网后再测原有的独立导航。
@@ -199,7 +254,9 @@ async function check(browser, path, width) {
 const browser = await chromium.launch({channel:'chrome',headless:true,args:['--disable-webgl']})
 try {
   const failures = []
-  for (const path of entries) {
+  const targets = process.argv.includes('--macos') ? entries.filter(path => path.includes('JobsBaseConfig@JobsMacOS')) : entries
+  assert(targets.length, '没有匹配的工程')
+  for (const path of targets) {
     const name = path.split('/').at(-3)
     for(const width of [1360,320]) {
       try {

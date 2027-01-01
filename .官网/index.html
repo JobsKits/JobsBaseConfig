@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="12 个子仓，13 个工程。按技术栈查看项目依赖、组件用法和 GitHub 源码。">
+<meta name="description" content="15 个子仓，16 个工程，涵盖 3 套原生 MacOS 桌面实现。按技术栈或设备查看官网、组件和源码。">
 <meta name="color-scheme" content="light dark">
-<title>JobsBaseConfig · 同一项功能，跨端对照实现</title>
+<title>JobsBaseConfig/同一项功能，跨端对照实现</title>
 <link rel="icon" href="./Preview.png">
 <link rel="stylesheet" href="./style.css">
 <script src="./app.js" defer></script>
@@ -16,8 +16,7 @@
 <a class="brand" href="#top"><span class="mark" aria-hidden="true">&lt;/&gt;</span>JobsBaseConfig</a>
 <nav>
   <a href="#tools">项目官网</a>
-  <a href="#guide">对照两个端的实现</a>
-  <a href="https://github.com/JobsKits/JobsBaseConfig" target="_blank" rel="noopener">GitHub ↗</a>
+  <a class="github-mark" href="https://github.com/JobsKits/JobsBaseConfig" target="_blank" rel="noopener">GitHub ↗</a>
 </nav>
 <div class="marks">
   <label class="control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><select id="theme" aria-label="主题" data-label="5"><option value="auto" data-word="11">跟随系统</option><option value="light" data-word="12">白天</option><option value="dark" data-word="13">黑夜</option></select></label>
@@ -29,13 +28,18 @@
   <div>
     <div class="eyebrow">CROSS-PLATFORM  /  LAB</div>
     <h1 class="lead">同一项功能，<br><span>跨端对照实现</span></h1>
-    <p id="summary">12 个子仓，13 个工程。按技术栈查看项目依赖、组件用法和 GitHub 源码。</p>
+    <p id="summary">15 个子仓，16 个工程，涵盖 3 套原生 MacOS 桌面实现。按技术栈或设备查看官网、组件和源码。</p>
     <div class="actions">
       <a class="key" href="#tools"><span data-word="0">项目官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-      <a class="key secondary" href="#guide"><span data-word="1">查看工程指南</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+    </div>
+    <div class="tablets" role="group" aria-labelledby="tablet-title">
+      <span id="tablet-title">平板工程</span>
+      <a href="#tools" data-tablet="ipad">iPad <b>9</b></a>
+      <a href="#tools" data-tablet="android">Android <b>2</b></a>
+      <a href="#tools" data-tablet="harmony"><span>鸿蒙</span> <b>2</b></a>
     </div>
   </div>
-  <div class="viewer">
+  <div class="viewer" role="group" aria-label="PC/WindowsOS、PC/MacOS，iOS、Android、鸿蒙，平板/iPad、平板/Android、平板/鸿蒙">
     <div class="orbit"></div>
     <img src="./Preview.png" alt="">
     <canvas tabindex="0" data-label="10" aria-label="拖动或使用左右键旋转"></canvas>
@@ -44,64 +48,128 @@
     </div>
   </div>
 </section>
-<section id="tools">
+<section id="tools" tabindex="-1">
   <div class="bar">
-    <h2><span data-word="0">项目官网</span><output aria-live="polite">12 个子仓 · 13 个工程</output></h2>
-    <label class="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 5.6 5.6"/></svg><input type="search" data-label="3" aria-label="按技术栈或组件目录搜索" placeholder="按技术栈或组件目录搜索"><kbd>/</kbd></label>
+    <h2><span data-word="0">项目官网</span><output aria-live="polite">15 个子仓/16 个工程</output></h2>
+    <label class="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 5.6 5.6"/></svg><input type="search" data-label="3" aria-label="技术栈、设备或组件" placeholder="技术栈、设备或组件"><kbd>/</kbd></label>
   </div>
-  <div class="group"><button class="chip" type="button" aria-pressed="true" data-word="2">全部</button><button type="button" class="chip" aria-pressed="false">Apple</button><button type="button" class="chip" aria-pressed="false">Android 与鸿蒙</button><button type="button" class="chip" aria-pressed="false">跨端与 Web</button></div>
-  <div class="entries">
-  <article class="item" data-package="JobsByPods" data-group="0" data-search="OC iOS main byPods">
+  <div class="group">
+    <button class="chip" type="button" aria-pressed="true" data-word="2">全部</button>
+    <button type="button" class="chip" aria-pressed="false" data-group="0">Apple</button>
+    <button type="button" class="chip" aria-pressed="false" data-group="1">Android 与鸿蒙</button>
+    <button type="button" class="chip" aria-pressed="false" data-group="2">跨端与 Web</button>
+  </div>
+  <div class="platform" data-platform="pc" role="group" aria-labelledby="pc-title">
+    <h3 class="platform-title" id="pc-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>
+      <span>PC 端</span><small>3 个工程</small>
+    </h3>
+    <div class="entries">
+  <article class="item desktop" data-package="JobsModules" data-group="0" data-search="Swift AppKit" data-scheme="JobsMacOSSwift">
+    <a class="repo" href="https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo" target="_blank" rel="noopener noreferrer">
+      <div class="bar"><h3>Swift/AppKit</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <p>JobsMacOSSwiftBaseConfigDemo</p>
+    </a>
+    <button type="button" class="device" aria-haspopup="dialog" aria-controls="desktop-lab">MacOS 13+/JobsModules <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v2"/></svg></button>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests"></div>
+    <div class="sites">
+      <a class="site" href="https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      <a class="catalog" href="https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/JobsModules/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </article>
+  <article class="item desktop" data-package="JobsModules" data-group="0" data-search="SwiftUI" data-scheme="JobsMacOSSwiftUI">
+    <a class="repo" href="https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo" target="_blank" rel="noopener noreferrer">
+      <div class="bar"><h3>SwiftUI</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <p>JobsMacOSSwiftUIBaseConfigDemo</p>
+    </a>
+    <button type="button" class="device" aria-haspopup="dialog" aria-controls="desktop-lab">MacOS 13+/JobsModules <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v2"/></svg></button>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests"></div>
+    <div class="sites">
+      <a class="site" href="https://jobskits.github.io/JobsMacOSSwiftUIBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      <a class="catalog" href="https://jobskits.github.io/JobsMacOSSwiftUIBaseConfigDemo/JobsModules/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </article>
+  <article class="item desktop" data-package="JobsModules" data-group="0" data-search="OC Objective-C AppKit" data-scheme="JobsMacOSOC">
+    <a class="repo" href="https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo" target="_blank" rel="noopener noreferrer">
+      <div class="bar"><h3>Objective-C/AppKit</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <p>JobsMacOSOCBaseConfigDemo</p>
+    </a>
+    <button type="button" class="device" aria-haspopup="dialog" aria-controls="desktop-lab">MacOS 13+/JobsModules <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v2"/></svg></button>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests"></div>
+    <div class="sites">
+      <a class="site" href="https://jobskits.github.io/JobsMacOSOCBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      <a class="catalog" href="https://jobskits.github.io/JobsMacOSOCBaseConfigDemo/JobsModules/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </article>
+    </div>
+  </div>
+  <div class="platform" data-platform="mobile" role="group" aria-labelledby="mobile-title">
+    <h3 class="platform-title" id="mobile-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+      <span>手机端</span><small>13 个工程</small>
+    </h3>
+    <div class="entries">
+  <article class="item" data-package="JobsModules" data-group="0" data-search="OC iOS">
     <a class="repo" href="https://github.com/JobsKits/JobsOCBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>Objective-C</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>Objective-C</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsOCBaseConfigDemo</p>
     </a>
+    <span class="device">iPhone/iPad</span>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests pods spm graph"></div>
     <div class="sites">
       <span class="branch">main</span>
       <a class="site" href="https://jobskits.github.io/JobsOCBaseConfigDemo/main/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
-      <a class="catalog" href="https://jobskits.github.io/JobsOCBaseConfigDemo/main/JobsByPods/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      <a class="catalog" href="https://jobskits.github.io/JobsOCBaseConfigDemo/main/JobsModules/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
     </div>
     <div class="sites">
       <span class="branch">byPods</span>
       <a class="site" href="https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
-      <a class="catalog" href="https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      <a class="catalog" href="https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsModules/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
     </div>
   </article>
   <article class="item" data-package="JobsModules" data-group="0" data-search="iOS UIKit">
     <a class="repo" href="https://github.com/JobsKits/JobsSwiftBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>Swift · UIKit</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>Swift/UIKit</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsSwiftBaseConfigDemo</p>
     </a>
+    <span class="device">iPhone/iPad</span>
+    <div class="checks" role="group" data-checks="bazel flutter unity fastlane agents tests pods spm graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsSwiftBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
     </div>
   </article>
+  <article class="item" data-package="JobsModules" data-group="0" data-search="iOS SwiftUI">
+    <a class="repo" href="https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo" target="_blank" rel="noopener noreferrer">
+      <div class="bar"><h3>SwiftUI</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <p>JobsSwiftUIBaseConfigDemo</p>
+    </a>
+    <span class="device">iPhone/iPad</span>
+    <div class="checks" role="group" data-checks="bazel flutter unity fastlane agents tests pods graph"></div>
+    <div class="sites">
+      <a class="site" href="https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      <a class="catalog" href="https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsModules/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </article>
   <article class="item" data-package="JobsByPubs" data-group="2" data-search="">
     <a class="repo" href="https://github.com/JobsKits/JobsFlutterBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>Flutter</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>Flutter</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsFlutterBaseConfigDemo</p>
     </a>
+    <span class="device">iPhone/iPad</span>
+    <div class="checks" role="group" data-checks="ocr unity fastlane agents tests iosPods iosSpm graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsFlutterBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
     </div>
   </article>
-  <article class="item" data-package="JobsByPods" data-group="0" data-search="iOS SwiftUI">
-    <a class="repo" href="https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>SwiftUI</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
-      <p>JobsSwiftUIBaseConfigDemo</p>
-    </a>
-    <div class="sites">
-      <a class="site" href="https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
-      <a class="catalog" href="https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
-    </div>
-  </article>
   <article class="item" data-package="JobsByGradle" data-group="1" data-search="安卓">
     <a class="repo" href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>Android · Java</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>Android/Java</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsAndroidJavaBaseConfigDemo</p>
     </a>
+    <span class="device" data-word="20">Android 平板</span>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
@@ -109,9 +177,11 @@
   </article>
   <article class="item" data-package="JobsByGradle" data-group="1" data-search="安卓">
     <a class="repo" href="https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>Android · Kotlin</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>Android/Kotlin</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsAndroidKotlinBaseConfigDemo</p>
     </a>
+    <span class="device" data-word="20">Android 平板</span>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsAndroidKotlinBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsAndroidKotlinBaseConfigDemo/JobsByGradle/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
@@ -119,9 +189,11 @@
   </article>
   <article class="item" data-package="JobsByHarmonyPackages" data-group="1" data-search="鸿蒙 鴻蒙">
     <a class="repo" href="https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>HarmonyOS · ArkTS</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>HarmonyOS/ArkTS</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsHarmonyOSArkTSBaseConfigDemo</p>
     </a>
+    <span class="device" data-word="21">鸿蒙平板（待实测）</span>
+    <div class="checks" role="group" data-checks="flutterWeb unityWeb fastlane agents tests graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsHarmonyOSArkTSBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsHarmonyOSArkTSBaseConfigDemo/JobsByHarmonyPackages/官网/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
@@ -129,9 +201,11 @@
   </article>
   <article class="item" data-package="JobsByHarmonyPackages" data-group="1" data-search="鸿蒙 鴻蒙 仓颉 倉頡">
     <a class="repo" href="https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>HarmonyOS · Cangjie</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>HarmonyOS/Cangjie</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsHarmonyOSCangjieBaseConfigDemo</p>
     </a>
+    <span class="device" data-word="21">鸿蒙平板（待实测）</span>
+    <div class="checks" role="group" data-checks="flutterWeb unityWeb fastlane agents tests graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsHarmonyOSCangjieBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsHarmonyOSCangjieBaseConfigDemo/JobsByHarmonyPackages/官网/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
@@ -139,9 +213,11 @@
   </article>
   <article class="item" data-package="JobsByWebPackages" data-group="2" data-search="JS Web">
     <a class="repo" href="https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>JavaScript</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>JavaScript</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsJavaScriptBaseConfigDemo</p>
     </a>
+    <span class="device">iPad/Safari/WKWebView</span>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsJavaScriptBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsJavaScriptBaseConfigDemo/JobsByWebPackages/官网/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
@@ -149,9 +225,11 @@
   </article>
   <article class="item" data-package="JobsByRNPackages" data-group="2" data-search="RN">
     <a class="repo" href="https://github.com/JobsKits/JobsRNBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>React Native</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>React Native</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsRNBaseConfigDemo</p>
     </a>
+    <span class="device">iPhone/iPad</span>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests iosPods graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsRNBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsRNBaseConfigDemo/JobsByRNPackages/官网/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
@@ -159,9 +237,11 @@
   </article>
   <article class="item" data-package="JobsByUniPackages" data-group="2" data-search="">
     <a class="repo" href="https://github.com/JobsKits/JobsUniAppBaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>uni-app</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>uni-app</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsUniAppBaseConfigDemo</p>
     </a>
+    <span class="device" data-word="22">iPad/Safari/App 资源</span>
+    <div class="checks" role="group" data-checks="flutterWeb unityWeb fastlane agents tests graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsUniAppBaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsUniAppBaseConfigDemo/官网/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
@@ -169,176 +249,127 @@
   </article>
   <article class="item" data-package="JobsByVuePackages" data-group="2" data-search="Vue3 Web">
     <a class="repo" href="https://github.com/JobsKits/JobsVue3BaseConfigDemo" target="_blank" rel="noopener noreferrer">
-      <div class="bar"><h3>Vue 3</h3><span class="source">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
+      <div class="bar"><h3>Vue 3</h3><span class="source github-mark">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></span></div>
       <p>JobsVue3BaseConfigDemo</p>
     </a>
+    <span class="device">iPad/Safari</span>
+    <div class="checks" role="group" data-checks="bazel flutterWeb unityWeb fastlane agents tests graph"></div>
     <div class="sites">
       <a class="site" href="https://jobskits.github.io/JobsVue3BaseConfigDemo/" target="_blank" rel="noopener noreferrer"><span data-word="14">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
       <a class="catalog" href="https://jobskits.github.io/JobsVue3BaseConfigDemo/JobsByVuePackages/官网/" target="_blank" rel="noopener noreferrer"><span data-word="16">组件目录</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
     </div>
   </article>
+    </div>
   </div>
   <div id="empty" hidden><p data-word="4">没有匹配的入口，请切换分类或清空搜索。</p><button type="button" class="key" data-word="19">显示全部</button></div>
 </section>
-<section id="guide"><div class="bar"><h2 data-copy="0">对照两个端的实现</h2><a href="https://github.com/JobsKits/JobsBaseConfig/blob/main/README.md" target="_blank" rel="noopener">README ↗</a></div>
-<ol>
-<li><span class="index">01</span><h3 data-copy="1">确定版本</h3><p data-copy="2">复现既有构建时，以父仓记录的子模块提交为准。</p></li>
-<li><span class="index">02</span><h3 data-copy="3">打开功能实验室</h3><p data-copy="4">按子工程说明启动，在首页查找同名实验，例如 JobsMobileDB。</p></li>
-<li><span class="index">03</span><h3 data-copy="5">比较相同操作</h3><p data-copy="6">用同样的示例数据离线发送消息，再打开页面，核对两端待发状态与回执。</p></li>
-</ol></section>
 </main>
-<footer id="end"><span>JobsKits / JobsBaseConfig</span><a href="https://github.com/JobsKits/JobsBaseConfig" target="_blank" rel="noopener">GitHub ↗</a><a href="./Vendor/LICENSE">Three.js · MIT</a></footer>
+<dialog id="desktop-lab" aria-labelledby="desktop-name">
+  <div class="bar">
+    <span class="eyebrow"></span>
+    <form method="dialog"><button type="submit" class="control" data-label="24" aria-label="关闭" autofocus>×</button></form>
+  </div>
+  <h2 id="desktop-name"></h2>
+  <p data-word="25">用 Xcode 打开同名工程，选择下方方案运行。每个工程独用自己的 JobsModules。</p>
+  <code id="desktop-scheme"></code>
+  <ul>
+    <li><kbd>⌘1</kbd><span data-word="26">窗口布局</span><code>JobsMacWindow</code></li>
+    <li><kbd>⌘2</kbd><span data-word="27">文件面板</span><code>JobsMacFiles</code></li>
+    <li><kbd>⌘3</kbd><span data-word="28">剪贴板</span><code>JobsMacPasteboard</code></li>
+    <li><kbd>⌘4</kbd><span data-word="29">菜单栏</span><code>JobsMacStatusItem</code></li>
+    <li><span data-word="30">主题与语言</span><code>JobsMacPreferences</code></li>
+  </ul>
+  <div class="desktop-docs" hidden>
+    <a target="_blank" rel="noopener noreferrer">README ↗</a>
+    <a target="_blank" rel="noopener noreferrer">JobsModules ↗</a>
+  </div>
+</dialog>
+<footer id="end"><span>JobsKits / JobsBaseConfig</span><a class="github-mark" href="https://github.com/JobsKits/JobsBaseConfig" target="_blank" rel="noopener">GitHub ↗</a><a href="./Vendor/LICENSE">Three.js/MIT</a></footer>
 <div class="jump" hidden><a class="control" href="#top" data-label="7" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a><a class="control" href="#end" data-label="8" aria-label="到底部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+<script id="platform-labels" type="application/json">{
+  "zh": ["PC 端","手机端","{n} 个工程"],
+  "tw": ["PC 端","手機端","{n} 個專案"],
+  "bo": ["གློག་ཀླད།","ཁ་པར།","ལས་གཞི་ {n}"],
+  "en": ["Desktop","Mobile","Projects {n}"],
+  "ja": ["PC 版","モバイル版","プロジェクト {n} 件"],
+  "fr": ["Ordinateur","Mobile","Projets {n}"],
+  "es": ["Escritorio","Móvil","Proyectos {n}"],
+  "de": ["Desktop","Mobil","Projekte {n}"],
+  "ru": ["Компьютер","Телефон","Проекты {n}"],
+  "ko": ["PC","모바일","프로젝트 {n}개"]
+}</script>
+<script id="tablet-labels" type="application/json">{
+  "zh": ["平板工程","鸿蒙"],
+  "tw": ["平板專案","鴻蒙"],
+  "bo": ["ལེབ་གློག་གི་ལས་གཞི།","HarmonyOS"],
+  "en": ["Tablet projects","HarmonyOS"],
+  "ja": ["タブレット向け","HarmonyOS"],
+  "fr": ["Projets sur tablette","HarmonyOS"],
+  "es": ["Proyectos para tabletas","HarmonyOS"],
+  "de": ["Tablet-Projekte","HarmonyOS"],
+  "ru": ["Проекты для планшетов","HarmonyOS"],
+  "ko": ["태블릿 프로젝트","HarmonyOS"]
+}</script>
 <script id="lexicon" type="application/json">{
   "zh": [
     "同一项功能，\n跨端对照实现",
-    "12 个子仓，13 个工程。按技术栈查看项目依赖、组件用法和 GitHub 源码。",
-    "项目官网|查看工程指南|全部|按技术栈或组件目录搜索|没有匹配的入口，请切换分类或清空搜索。|主题|语言|回到顶部|到底部|复位|拖动或使用左右键旋转|跟随系统|白天|黑夜|官网|官网说明|组件目录|组件源码|{repos} 个子仓 · {sites} 个工程|显示全部",
-    "Apple|Android 与鸿蒙|跨端与 Web",
-    [
-      "对照两个端的实现",
-      "确定版本",
-      "复现既有构建时，以父仓记录的子模块提交为准。",
-      "打开功能实验室",
-      "按子工程说明启动，在首页查找同名实验，例如 JobsMobileDB。",
-      "比较相同操作",
-      "用同样的示例数据离线发送消息，再打开页面，核对两端待发状态与回执。"
-    ]
+    "15 个子仓，16 个工程，涵盖 3 套原生 MacOS 桌面实现。按技术栈或设备查看官网、组件和源码。",
+    "项目官网||全部|技术栈、设备或组件|没有匹配的入口，请切换分类或清空搜索。|主题|语言|回到顶部|到底部|复位|拖动或使用左右键旋转|跟随系统|白天|黑夜|官网|官网说明|组件目录|组件源码|{repos} 个子仓/{sites} 个工程|显示全部|Android 平板|鸿蒙平板（待实测）|iPad/Safari/App 资源|查看工程与组件|关闭|用 Xcode 打开同名工程，选择下方方案运行。每个工程独用自己的 JobsModules。|窗口布局|文件面板|剪贴板|菜单栏|主题与语言",
+    "Apple|Android 与鸿蒙|跨端与 Web"
   ],
   "tw": [
     "跨平台範例對照",
-    "從 12 個子倉庫的 13 個專案入口，查看相依關係、元件用法和 GitHub 原始碼。",
-    "專案官網|使用指南|全部|搜尋技術或元件目錄|找不到相符的項目，請切換分類或清空搜尋。|主題|語言|回到頂部|到底部|重設|拖動或使用方向鍵旋轉|跟隨系統|日間|夜間|官網|官網說明|元件目錄|元件原始碼|{repos} 個子倉庫 · {sites} 個專案|顯示全部",
-    "Apple|Android / HarmonyOS|跨平台與 Web",
-    [
-      "對照兩個平臺的實作",
-      "確認版本",
-      "重現既有建置時，請使用父倉庫記錄的子模組提交。",
-      "開啟功能實驗室",
-      "依各子專案說明啟動，在首頁查找同名實驗，例如 JobsMobileDB。",
-      "比較相同操作",
-      "使用相同的範例資料離線傳送訊息，再開啟頁面，核對兩端待傳送狀態與回執。"
-    ]
+    "15 個子倉庫，16 個專案，包含 3 套原生 MacOS 桌面實作。依技術或裝置查看官網、元件與原始碼。",
+    "專案官網||全部|技術、裝置或元件|找不到相符的項目，請切換分類或清空搜尋。|主題|語言|回到頂部|到底部|重設|拖動或使用方向鍵旋轉|跟隨系統|日間|夜間|官網|官網說明|元件目錄|元件原始碼|{repos} 個子倉庫/{sites} 個專案|顯示全部|Android 平板|鴻蒙平板（待實測）|iPad/Safari/App 資源|查看專案與元件|關閉|用 Xcode 開啟同名專案，選擇下方方案執行。每個專案各有自己的 JobsModules。|視窗佈局|檔案面板|剪貼簿|選單列|主題與語言",
+    "Apple|Android / HarmonyOS|跨平台與 Web"
   ],
   "bo": [
     "དཔེ་མཚོན་བསྡུར་བ།",
-    "མཛོད་ཡན་ལག་ 12 ཀྱི་ལས་གཞི་ 13 ནས་རྟེན་འབྲེལ་དང་ལྷུ་ལག་གི་སྤྱོད་སྟངས། GitHub གྱི་ཁུངས་ཚབ་ཨང་ལ་ལྟ་ཐུབ།",
-    "ལས་གཞིའི་དྲ་ཚིགས།|ལམ་སྟོན|ཚང་མ།|ལས་གཞིའམ་ལྷུ་ལག་འཚོལ།|མ་རྙེད། རིགས་གཞན་ཞིག་འདེམས།|བརྗོད་གཞི།|སྐད་ཡིག|གོང་།|འོག|བསྐྱར་སྒྲིག|འདྲུད་ནས་སྐོར།|མ་ལག|དཀར་པོ།|ནག་པོ།|དྲ་ཚིགས།|དྲ་ཚིགས་ཀྱི་གསལ་བཤད།|ལྷུ་ལག་དཀར་ཆག|ལྷུ་ལག་གི་ཁུངས་ཚབ་ཨང་།|མཛོད་ {repos} · ལས་གཞི་ {sites}|ཚང་མ་སྟོན།",
-    "Apple|Android / HarmonyOS|སྟེགས་བུ་མང་པོ།",
-    [
-      "སྟེགས་བུ་གཉིས་བསྡུར་བ།",
-      "པར་གཞི་གཏན་འཁེལ།",
-      "སྔོན་གྱི་བཟོ་སྐྲུན་བསྐྱར་བཟོར་མཛོད་ཨ་མར་བཀོད་པའི་ཡན་ལག་མཛོད་ཀྱི་པར་གཞི་སྤྱོད།",
-      "ཚོད་ལྟ་ཁང་ཁ་ཕྱེ།",
-      "ལས་གཞི་སོ་སོའི་ལམ་སྟོན་ལྟར་འགོ་བཙུགས་ཏེ་མདུན་ཤོག་ཏུ་ JobsMobileDB ལྟ་བུའི་ཚོད་ལྟ་གཅིག་པ་འཚོལ།",
-      "བྱ་སྤྱོད་གཅིག་པ་བསྡུར།",
-      "དྲ་བྲལ་དུ་དཔེ་གཞི་གཅིག་པའི་འཕྲིན་བཏང་རྗེས་ཤོག་ངོས་ཡང་བསྐྱར་ཁ་ཕྱེ་སྟེ་གཏོང་རྒྱུ་དང་འབྱོར་ལན་བསྡུར།"
-    ]
+    "མཛོད་ཡན་ལག་ 15 ནང་ལས་གཞི་ 16 ཡོད། དེའི་ནང་ MacOS ལས་གཞི་ 3 ཚུད་ཡོད། ལག་རྩལ་ལམ་སྒྲིག་ཆས་ལྟར་དྲ་ཚིགས་དང་ལྷུ་ལག ཁུངས་ཨང་བཅས་གཟིགས།",
+    "ལས་གཞིའི་དྲ་ཚིགས།||ཚང་མ།|ལག་རྩལ། སྒྲིག་ཆས། ལྷུ་ལག|མ་རྙེད། རིགས་གཞན་ཞིག་འདེམས།|བརྗོད་གཞི།|སྐད་ཡིག|གོང་།|འོག|བསྐྱར་སྒྲིག|འདྲུད་ནས་སྐོར།|མ་ལག|དཀར་པོ།|ནག་པོ།|དྲ་ཚིགས།|དྲ་ཚིགས་ཀྱི་གསལ་བཤད།|ལྷུ་ལག་དཀར་ཆག|ལྷུ་ལག་གི་ཁུངས་ཚབ་ཨང་།|མཛོད་ {repos}/ལས་གཞི་ {sites}|ཚང་མ་སྟོན།|Android ལེབ་གློག|HarmonyOS ལེབ་གློག (ཚོད་ལྟ་བྱེད་རྒྱུ།)|iPad/Safari/App ཐོན་ཁུངས།|ལས་གཞི་དང་ལྷུ་ལག་ལ་ལྟ།|སྒོ་རྒྱག|Xcode ནང་མིང་གཅིག་པའི་ལས་གཞི་ཁ་ཕྱེ་ནས་གཤམ་གྱི་ལས་འཆར་འདེམས། ལས་གཞི་རེ་རེར་རང་གི་ JobsModules ཡོད།|སྒེའུ་ཁུང་སྒྲིག་སྟངས།|ཡིག་ཆ།|འདྲ་བཤུས་པང་།|དཀར་ཆག་ཕྲེང་།|བརྗོད་གཞི་དང་སྐད་ཡིག",
+    "Apple|Android / HarmonyOS|སྟེགས་བུ་མང་པོ།"
   ],
   "en": [
     "One feature, many stacks",
-    "Explore 13 projects across 12 repositories. Trace dependencies, browse components and open the source on GitHub.",
-    "Project sites|Guide|All|Stack or folder|No match. Try another group or clear the search.|Theme|Language|Top|Bottom|Reset|Drag or use arrow keys to rotate|System|Light|Dark|Website|Site guide|Components|Component source|Repos {repos} · Projects {sites}|Show all",
-    "Apple|Android / HarmonyOS|Cross-platform",
-    [
-      "Compare two implementations",
-      "Pin the revision",
-      "Use the submodule commits recorded by the parent repository.",
-      "Open the lab",
-      "Start each project following its guide. Look up the same demo, such as JobsMobileDB.",
-      "Repeat the same steps",
-      "Send the same offline sample and reopen the page to compare pending and acknowledged states."
-    ]
+    "16 projects across 15 repositories, including 3 native MacOS apps. Find project sites, components and source code by stack or device.",
+    "Project sites||All|Stack, device or package|No match. Try another group or clear the search.|Theme|Language|Top|Bottom|Reset|Drag or use arrow keys to rotate|System|Light|Dark|Website|Site guide|Components|Component source|Repos {repos}/Projects {sites}|Show all|Android tablet|HarmonyOS tablet (Untested)|iPad/Safari/App assets|Project and components|Close|Open the matching Xcode project and run the scheme below. Each project has its own JobsModules directory.|Window layout|File panels|Clipboard|Menu bar|Theme and language",
+    "Apple|Android / HarmonyOS|Cross-platform"
   ],
   "ja": [
     "実装を比較する",
-    "12 のリポジトリから 13 のプロジェクトを探し、依存関係やコンポーネントの使い方、GitHub のソースを確認できます。",
-    "プロジェクトサイト|使い方|すべて|技術名やフォルダを検索|検索条件を変更してください。|テーマ|言語|先頭|末尾|リセット|ドラッグまたは矢印キーで回転|システム|ライト|ダーク|公式サイト|サイトの説明|部品一覧|部品のソース|リポジトリ {repos} 件 · プロジェクト {sites} 件|すべて表示",
-    "Apple|Android / HarmonyOS|クロスプラットフォーム",
-    [
-      "2 つの実装を比較する",
-      "バージョンを揃える",
-      "以前のビルドを再現するには、親リポジトリに記録されたサブモジュールのコミットを使います。",
-      "機能ラボを開く",
-      "各プロジェクトの説明に従って起動し、ホームで JobsMobileDB など同じデモを選びます。",
-      "同じ操作を試す",
-      "同じサンプルをオフラインで送信し、ページを開き直して送信待ちの状態と受領確認を比較します。"
-    ]
+    "15 のリポジトリに 16 件のプロジェクト。MacOS ネイティブアプリ 3 件を含む各プロジェクトのサイト、部品、ソースを技術や端末から探せます。",
+    "プロジェクトサイト||すべて|技術・端末・部品|検索条件を変更してください。|テーマ|言語|先頭|末尾|リセット|ドラッグまたは矢印キーで回転|システム|ライト|ダーク|公式サイト|サイトの説明|部品一覧|部品のソース|リポジトリ {repos} 件/プロジェクト {sites} 件|すべて表示|Android タブレット|HarmonyOS タブレット（未検証）|iPad/Safari/アプリ用素材|プロジェクトと部品|閉じる|Xcode で同名のプロジェクトを開き、下のスキームで実行します。各プロジェクトに専用の JobsModules があります。|ウィンドウ配置|ファイル操作|クリップボード|メニューバー|テーマと言語",
+    "Apple|Android / HarmonyOS|クロスプラットフォーム"
   ],
   "fr": [
     "Comparer les projets",
-    "Explorez 13 projets dans 12 dépôts. Consultez les dépendances, les composants et le code source sur GitHub.",
-    "Sites des projets|Guide|Tout|Technologie ou dossier|Aucun résultat. Changez de catégorie.|Thème|Langue|Haut|Bas|Réinitialiser|Glisser ou utiliser les flèches pour pivoter|Système|Clair|Sombre|Site officiel|Guide du site|Composants|Code des composants|Dépôts {repos} · Projets {sites}|Tout afficher",
-    "Apple|Android / HarmonyOS|Multiplateforme",
-    [
-      "Comparer deux implémentations",
-      "Fixer la version",
-      "Pour reproduire une compilation, utilisez les commits des sous-modules enregistrés dans le dépôt parent.",
-      "Ouvrir le laboratoire",
-      "Suivez le guide de chaque projet et cherchez la même démo sur l’accueil, par exemple JobsMobileDB.",
-      "Répéter les mêmes étapes",
-      "Envoyez le même message hors ligne. Rouvrez la page et comparez les messages en attente et les accusés de réception."
-    ]
+    "16 projets dans 15 dépôts, dont 3 applications MacOS natives. Retrouvez les sites, composants et sources par technologie ou appareil.",
+    "Sites des projets||Tout|Technologie, appareil ou module|Aucun résultat. Changez de catégorie.|Thème|Langue|Haut|Bas|Réinitialiser|Glisser ou utiliser les flèches pour pivoter|Système|Clair|Sombre|Site officiel|Guide du site|Composants|Code des composants|Dépôts {repos}/Projets {sites}|Tout afficher|Tablette Android|Tablette HarmonyOS (À tester)|iPad/Safari/Ressources de l’appli|Projet et composants|Fermer|Ouvrez le projet du même nom dans Xcode et lancez le schéma ci-dessous. Chaque projet possède son propre dossier JobsModules.|Fenêtres|Fichiers|Presse-papiers|Barre des menus|Thème et langue",
+    "Apple|Android / HarmonyOS|Multiplateforme"
   ],
   "es": [
     "Compara proyectos",
-    "Explora 13 proyectos en 12 repositorios. Consulta las dependencias, los componentes y el código en GitHub.",
-    "Sitios de proyectos|Guía|Todo|Tecnología o carpeta|Sin resultados. Cambia de categoría.|Tema|Idioma|Inicio|Final|Restablecer|Arrastra o usa las flechas para girar|Sistema|Claro|Oscuro|Sitio web|Guía del sitio|Componentes|Código de componentes|Repositorios {repos} · Proyectos {sites}|Mostrar todo",
-    "Apple|Android / HarmonyOS|Multiplataforma",
-    [
-      "Comparar dos implementaciones",
-      "Fijar la versión",
-      "Para reproducir la compilación, usa los commits de los submódulos registrados en el repositorio principal.",
-      "Abrir el laboratorio",
-      "Sigue la guía de cada proyecto y busca la misma demo en el inicio, por ejemplo, JobsMobileDB.",
-      "Repetir los pasos",
-      "Envía el mismo mensaje sin conexión. Vuelve a abrir la página y compara los envíos pendientes y las confirmaciones."
-    ]
+    "16 proyectos en 15 repositorios, con 3 aplicaciones nativas de MacOS. Busca sitios, componentes y código por tecnología o dispositivo.",
+    "Sitios de proyectos||Todo|Tecnología, dispositivo o módulo|Sin resultados. Cambia de categoría.|Tema|Idioma|Inicio|Final|Restablecer|Arrastra o usa las flechas para girar|Sistema|Claro|Oscuro|Sitio web|Guía del sitio|Componentes|Código de componentes|Repositorios {repos}/Proyectos {sites}|Mostrar todo|Tableta Android|Tableta HarmonyOS (Sin probar)|iPad/Safari/Recursos de la app|Proyecto y componentes|Cerrar|Abre el proyecto del mismo nombre en Xcode y ejecuta el esquema indicado. Cada proyecto tiene su propia carpeta JobsModules.|Ventanas|Archivos|Portapapeles|Barra de menús|Tema e idioma",
+    "Apple|Android / HarmonyOS|Multiplataforma"
   ],
   "de": [
     "Projekte vergleichen",
-    "Entdecke 13 Projekte in 12 Repositories. Prüfe Abhängigkeiten, sieh dir Komponenten an und öffne den Quellcode auf GitHub.",
-    "Projektseiten|Anleitung|Alle|Technologie oder Ordner|Keine Treffer. Andere Kategorie wählen.|Design|Sprache|Nach oben|Nach unten|Zurücksetzen|Ziehen oder mit Pfeiltasten drehen|System|Hell|Dunkel|Website|Website-Infos|Komponenten|Komponentencode|Repositories {repos} · Projekte {sites}|Alle anzeigen",
-    "Apple|Android / HarmonyOS|Plattformübergreifend",
-    [
-      "Zwei Implementierungen vergleichen",
-      "Version festlegen",
-      "Verwende für denselben Build die im Hauptrepository erfassten Submodul-Commits.",
-      "Labor öffnen",
-      "Starte beide Projekte nach Anleitung und suche auf der Startseite dieselbe Demo, etwa JobsMobileDB.",
-      "Schritte wiederholen",
-      "Sende dieselben Testdaten offline. Öffne die Seite erneut und vergleiche ausstehende Nachrichten und Empfangsbestätigungen."
-    ]
+    "16 Projekte in 15 Repositorys, darunter 3 native MacOS-Apps. Finde Projektseiten, Komponenten und Quellcode nach Technologie oder Gerät.",
+    "Projektseiten||Alle|Technik, Gerät oder Paket|Keine Treffer. Andere Kategorie wählen.|Design|Sprache|Nach oben|Nach unten|Zurücksetzen|Ziehen oder mit Pfeiltasten drehen|System|Hell|Dunkel|Website|Website-Infos|Komponenten|Komponentencode|Repositories {repos}/Projekte {sites}|Alle anzeigen|Android-Tablet|HarmonyOS-Tablet (Ungetestet)|iPad/Safari/App-Ressourcen|Projekt und Komponenten|Schließen|Öffne das gleichnamige Xcode-Projekt und führe das folgende Schema aus. Jedes Projekt hat ein eigenes JobsModules-Verzeichnis.|Fenster|Dateien|Zwischenablage|Menüleiste|Design und Sprache",
+    "Apple|Android / HarmonyOS|Plattformübergreifend"
   ],
   "ru": [
     "Сравнение проектов",
-    "В 12 репозиториях собрано 13 проектов. Изучите зависимости, примеры использования компонентов и исходный код на GitHub.",
-    "Сайты проектов|Инструкция|Все|Технология или папка|Ничего не найдено. Смените категорию.|Тема|Язык|Наверх|Вниз|Сбросить|Вращайте мышью или стрелками|Системная|Светлая|Тёмная|Сайт|О сайте|Компоненты|Код компонентов|Репозитории {repos} · Проекты {sites}|Показать все",
-    "Apple|Android / HarmonyOS|Кроссплатформенные",
-    [
-      "Сравнить две реализации",
-      "Сверьте версии",
-      "Чтобы повторить сборку, используйте коммиты подмодулей, указанные в основном репозитории.",
-      "Откройте лабораторию",
-      "Запустите каждый проект по инструкции. Найдите на главной странице один и тот же пример, например JobsMobileDB.",
-      "Повторите действия",
-      "Отправьте одинаковые сообщения без сети. Откройте страницу снова и сравните очередь отправки и подтверждения."
-    ]
+    "16 проектов в 15 репозиториях, включая 3 нативных приложения MacOS. Ищите сайты, компоненты и код по технологиям или устройствам.",
+    "Сайты проектов||Все|Технология, устройство или пакет|Ничего не найдено. Смените категорию.|Тема|Язык|Наверх|Вниз|Сбросить|Вращайте мышью или стрелками|Системная|Светлая|Тёмная|Сайт|О сайте|Компоненты|Код компонентов|Репозитории {repos}/Проекты {sites}|Показать все|Планшет Android|Планшет HarmonyOS (Не проверено)|iPad/Safari/Ресурсы приложения|Проект и компоненты|Закрыть|Откройте одноимённый проект в Xcode и запустите указанную ниже схему. У каждого проекта своя папка JobsModules.|Окна|Файлы|Буфер обмена|Строка меню|Тема и язык",
+    "Apple|Android / HarmonyOS|Кроссплатформенные"
   ],
   "ko": [
     "프로젝트 비교",
-    "저장소 12개에 담긴 프로젝트 13개를 살펴보세요. 의존 관계와 컴포넌트 사용법을 확인하고 GitHub에서 소스 코드를 볼 수 있습니다.",
-    "프로젝트 사이트|사용 안내|전체|기술 또는 폴더 검색|검색 결과가 없습니다. 다른 분류를 선택하세요.|테마|언어|맨 위|맨 아래|초기화|드래그하거나 방향키로 회전|시스템|라이트|다크|공식 사이트|사이트 안내|컴포넌트|컴포넌트 소스|저장소 {repos}개 · 프로젝트 {sites}개|모두 보기",
-    "Apple|Android / HarmonyOS|크로스 플랫폼",
-    [
-      "두 구현 비교하기",
-      "버전 맞추기",
-      "같은 빌드를 재현하려면 상위 저장소에 기록된 하위 모듈 커밋을 사용하세요.",
-      "기능 실험실 열기",
-      "각 프로젝트의 설명에 따라 실행하고 홈에서 JobsMobileDB와 같은 동일한 예제를 찾으세요.",
-      "같은 동작 반복하기",
-      "같은 샘플 메시지를 오프라인에서 전송한 후 페이지를 다시 열고 전송 대기 상태와 수신 확인을 비교하세요."
-    ]
+    "저장소 15개에 MacOS 네이티브 앱 3개를 포함한 프로젝트 16개가 있습니다. 기술이나 기기로 사이트, 구성 요소, 소스 코드를 찾아보세요.",
+    "프로젝트 사이트||전체|기술, 기기 또는 패키지|검색 결과가 없습니다. 다른 분류를 선택하세요.|테마|언어|맨 위|맨 아래|초기화|드래그하거나 방향키로 회전|시스템|라이트|다크|공식 사이트|사이트 안내|컴포넌트|컴포넌트 소스|저장소 {repos}개/프로젝트 {sites}개|모두 보기|Android 태블릿|HarmonyOS 태블릿 (미검증)|iPad/Safari/앱 리소스|프로젝트 및 구성 요소|닫기|Xcode에서 같은 이름의 프로젝트를 열고 아래 스킴으로 실행하세요. 각 프로젝트는 자체 JobsModules 폴더를 사용합니다.|윈도우 배치|파일 패널|클립보드|메뉴 막대|테마 및 언어",
+    "Apple|Android / HarmonyOS|크로스 플랫폼"
   ]
 }</script>
 </body>

@@ -8,6 +8,8 @@
 <summary>📚 目录（点击展开 / 收起）</summary>
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [2026-12-31 · Unity、网页与 Flutter](#engine-bridge)
+- [2026-12-31 · 移动端平板支持](#tablet-support)
 - [2026-12-13 · 首页浮钟与世界时钟](#home-clock-20261213)
 - [2026-12-12 · 模板主题色与外观切换](#semantic-theme-20261212)
 - [一、OC 新工程与 Swift UIKit 双基准](#baseline)
@@ -29,9 +31,44 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：121（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：147（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 巡检日期为 2026-11-29。范围是父仓内的 12 套 Demo，以及同级目录的 OC 新工程。依据当前工作区的源码、目录注册、包清单、Git 索引和已有验收记录，另核对 GitHub 仓库及包目录的可见性。以下条目数按各自口径记录，跨端比较以同一功能的实际行为为准。本轮做了静态巡检、现有 npm 本地包校验和部分 Node 测试，构建和设备结果注明对应历史批次。
+
+## <span id="engine-bridge">2026-12-31 · Unity、网页与 Flutter</span>
+
+本轮核对 15 个子仓的 16 个工程，含 OC 的 `main`、`byPods`。Swift UIKit、SwiftUI 与 Flutter 沿用现有演示。其余 13 个工程利用 WebView 或 iframe 加载[交互页](../.Scripts/BridgeDemo/Bridge.html)。[配套构建和消息流程](../.Scripts/README.md#bridge-demo)包含可运行的 Flutter Web 工程及 Unity 场景脚本、插件和 Web 模板。
+
+| 工程 | 进入方式 | 本轮验证和边界 |
+| --- | --- | --- |
+| [Swift UIKit](../JobsBaseConfig@JobsSwiftBaseConfigDemo/README.md) | `Unity`、`BaseWebView`、`Swift ➤ Flutter` | 核对原生注册和官网，Unity 仅真机入口 |
+| [SwiftUI](../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/JobsSwiftUIBaseConfigDemo/DemoFeature.swift) | `Unity as a Library`、`SwiftUI ↔ JavaScript`、`Flutter 双向通信` | 核对原生入口与三条官网搜索，真实引擎依赖各自模块 |
+| [Flutter](../JobsBaseConfig@JobsFlutterBaseConfigDemo/lib/pages/demo_hub/platform_catalog.dart) | 「Unity引擎容器」和「[微应用白名单桥接](../JobsBaseConfig@JobsFlutterBaseConfigDemo/lib/pages/demo_hub/data_parity_catalog.dart)」 | 沿用 Android、iOS 平台通道和网页回执，不添加 Flutter 嵌套 |
+| [OC main](../JobsBaseConfig@JobsOCBaseConfigDemo/.项目相关报告/App骨架功能盘点.md#oc-bridge) 与 [OC byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods) | 数据、网络与文本 → Unity · Web · Flutter | 两套 arm64 模拟器 Debug 构建、随包页面比对通过。两站用真实 Flutter Web 验证回传 |
+| [AppKit Swift](../JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/.官网/index.html#bridge)、[SwiftUI](../JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/.官网/index.html#bridge)、[AppKit OC](../JobsBaseConfig@JobsMacOSOCBaseConfigDemo/.官网/index.html#bridge) | 侧栏「跨端交互」或 ⌘5 | Xcode 与 Bazel 构建、组件测试通过。三仓分别用独立 AppKit 宿主加载各自 WKWebView，验证真实 Flutter Web 计数、回传和释放 |
+| Android [Java](../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/.官网/index.html#lab/UnityDemoVC)、[Kotlin](../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/.官网/index.html#lab/FlutterDemoVC) | 设备适配 → Unity WebGL 或 Flutter Web | Debug APK 与测试 APK 编译通过。随包页比对通过，两站连接真实 Flutter Web |
+| 鸿蒙 [ArkTS](../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/.官网/index.html#lab/UnityDemoVC)、[仓颉](../JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/.官网/index.html#lab/FlutterDemoVC) | 3rd集成@区分设备条件编译 → Unity WebGL 或 Flutter Web。仓颉微应用另可直达 Web | ArkTS 未签名 HAP、19 项组件测试通过。仓颉已核对资源及包声明，缺 SDK、cjpm 和构建插件，未编译 HAP。两站连接真实 Flutter Web |
+| [JavaScript](../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/.官网/index.html#lab/FlutterDemoVC)、[Vue 3](../JobsBaseConfig@JobsVue3BaseConfigDemo/.官网/index.html#lab/UnityDemoVC)、[uni-app](../JobsBaseConfig@JobsUniAppBaseConfigDemo/.官网/index.html#lab/FlutterDemoVC)、[React Native](../JobsBaseConfig@JobsRNBaseConfigDemo/.官网/index.html#lab/UnityDemoVC) | JavaScript 从「微应用与容器技术学习」进入，其他三端从「Unity · Flutter」进入 | 依次通过 22、22、34、93 项单测。Chrome 运行四端 Web 构建，均收到 Dart 的 2 和宿主回执。RN 原生端完成 Metro 导出。JS 离线壳和 uni-app 微信端仅本地演练 |
+
+**交互页共同约定**　从指定引擎入口打开时选中对应标签，综合入口默认 Web。初值为 0，默认不联网。Web 标签点按可验证宿主回执，未连接引擎时明确显示本地演练。主动连接后等待 `ready`，通过请求号关联返回值。仅显示最近 8 条记录。切换标签销毁引擎子页，退出释放页面会话。地址、日志与计数不写入偏好。Chrome 部分嵌入上下文限制自动聚焦，实际点击和回传可用。
+
+**验证边界**　[交互回归](../.Scripts/BridgeDemo/verify.mjs)以真实 Flutter Web 构建验证计数，并用替身核对 Unity 模板调用及插件回传。C# 计数和旋转用 .NET 测试替身核对，WebGL 条件编译分支通过语法编译。本机无 Unity 编辑器，未生成 WebGL 实例。移动端原生真机与外部引擎的联合运行待验。子站和[父站卡片验收](./工程官网交互体验验收.md#project-checks)分别记录。
+
+## <span id="tablet-support">2026-12-31 · 移动端平板支持</span>
+
+本次覆盖父仓内 12 套移动工程和同级 OC `byPods`，共 13 套。已有 iOS 宿主沿用 iPhone 与 iPad 通用安装包，网页通过 iPad Safari 访问。Android 和鸿蒙各自适配本平台平板。范围为应用入口、首页、常用浮层及下列示例。未遍历所有 Demo，未验实体平板和签名分发。三个 MacOS 工程归在官网 Apple 分类，保持桌面应用形态。
+
+四套原生 iOS 工程均从 `JobsModules` 提供组件入口，OC main 继续编译主目标与 `Libs/` 的源码。检查 OC byPods、Swift UIKit、SwiftUI 各自的 126、79、15 份本地自建 Podspec，均未指定仅限 iPhone。四套已安装的 Pods 工程中，设备族声明均包含 iPhone 和 iPad。此项检查只验证配置，实际测试范围如下。
+
+| 工程与资产盘点 | 窗口行为与验证结果 |
+| --- | --- |
+| [Objective-C main](<../JobsBaseConfig@JobsOCBaseConfigDemo/.项目相关报告/App骨架功能盘点.md#tablet-window>) | iPad Air 13 英寸模拟器通过 3 项界面测试。横竖屏检查导航、首组与浮钟，验证抽屉、拖动、显隐及恢复，实点个人资料中的性别和情感选项。 |
+| [Objective-C byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/.项目相关报告/App骨架功能盘点.md#tablet-window) | iPad Pro 11 英寸和 iPhone 17 Pro 模拟器各通过 3 项界面测试，覆盖浮钟、抽屉与资料菜单。iPad Air 13 英寸另验 10 个组件，共通过 35 项 XCTest，包含菜单离窗回退、宽窄视图方向切换。 |
+| [Swift UIKit](<../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>)、[SwiftUI](<../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>) | iPad Pro 11 英寸模拟器验证旋转、缩至 375 点宽、菜单与抽屉。UIKit 实测 PDF 分享锚点，SwiftUI 实测三种模态展示及窗口控件避让。两套工程在 iPad 上通过 22 项组件测试，覆盖窗口尺寸、操作表与矮窗媒体面板。SwiftUI 的 JobsModules 目录包含 15 个本地组件，另有 6 个共享依赖。Bazel 示例与完整宿主均已在 iPad 模拟器运行。 |
+| [Flutter](<../JobsBaseConfig@JobsFlutterBaseConfigDemo/.项目相关报告/Flutter-App骨架资产盘点.md>)、[React Native](<../JobsBaseConfig@JobsRNBaseConfigDemo/.项目相关报告/RN App 骨架资产盘点.md>) | 宽窗收拢目录，首组避让浮钟，短窗菜单可滚动。iPad Pro 模拟器已核对浅色与深色首页。分别通过 53、33 项测试，旋转及分屏按组件尺寸验证。Flutter 在隔离副本处理已迁至 SwiftPM 的依赖。 |
+| [JavaScript](<../JobsBaseConfig@JobsJavaScriptBaseConfigDemo/.项目相关报告/JavaScript App 骨架资产盘点.md>)、[Vue 3](<../JobsBaseConfig@JobsVue3BaseConfigDemo/.项目相关报告/Vue 3 App 骨架资产盘点.md>)、[uni-app](<../JobsBaseConfig@JobsUniAppBaseConfigDemo/.项目相关报告/uni-app App 骨架资产盘点.md>) | 三套首页均在 iPad Safari 模拟器打开，另以六种触控视口检查抽屉、菜单和世界时钟。JavaScript 另验 WKWebView 宿主。uni-app 已核对 App 资源中的通用设备与四向配置，未组装 IPA。 |
+| [Android Java](<../JobsBaseConfig@JobsAndroidJavaBaseConfigDemo/.项目相关报告/Android App 骨架资产盘点.md#tablet-window>)、[Android Kotlin](<../JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo/.项目相关报告/Android App 骨架资产盘点.md#tablet-window>) | Pixel Tablet API 37 模拟器验证横竖屏、400 dp 窄窗及 440 和 770 dp 双窗口。目录、抽屉和浮层随窗口变化，两端各通过 3 项仪器测试。 |
+| [ArkTS](<../JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo/.项目相关报告/HarmonyOS App 骨架资产盘点.md#tablet-window>)、[仓颉](<../JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo/.项目相关报告/HarmonyOS App 骨架资产盘点.md#tablet-window>) | 两端声明平板、旋转、分屏和浮窗，限制正文与抽屉宽度。ArkTS 通过 19 项组件测试及未签名 HAP 构建。仓颉通过 17 项脚本测试，缺配套 SDK 和构建插件，未编译 HAP。两端均待平板实测。 |
 
 ## <span id="home-clock-20261213">2026-12-13 · 首页浮钟与世界时钟</span>
 
@@ -64,8 +101,8 @@
 
 | 工程 | 巡检定位 | 当前证据 |
 | --- | --- | --- |
-| OC 新工程 | 双基准之一。父仓旁的 `JobsOCBaseConfigDemo@ByPods`，用 CocoaPods 相对 `:path` 接入 `JobsByPods`。示范组件拆分、资源归属、宿主集成及原生能力。 | [OC byPods 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods) · [本机启动入口](../../JobsOCBaseConfigDemo@ByPods/JobsOCBaseConfigDemo/启动入口/main.m) · [本机 Pod 依赖](../../JobsOCBaseConfigDemo@ByPods/Podfile.deps) |
-| Swift UIKit | 双基准之一。现代原生目录、子入口、App 骨架交互和现有跨端路由表的对照来源。依赖以 `JobsByPods` 为主，另有独立 SwiftPM 使用示例。 | [App 骨架功能盘点](../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md) · [Pod 依赖](../JobsBaseConfig@JobsSwiftBaseConfigDemo/Podfile.deps) |
+| OC 新工程 | 双基准之一。父仓旁的 `JobsOCBaseConfigDemo@ByPods`，用 CocoaPods 相对 `:path` 接入 `JobsModules`。示范组件拆分、资源归属、宿主集成及原生能力。 | [OC byPods 分支](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods) · [本机启动入口](../../JobsOCBaseConfigDemo@ByPods/JobsOCBaseConfigDemo/启动入口/main.m) · [本机 Pod 依赖](../../JobsOCBaseConfigDemo@ByPods/Podfile.deps) |
+| Swift UIKit | 双基准之一。现代原生目录、子入口、App 骨架交互和现有跨端路由表的对照来源。依赖以 `JobsModules` 为主，另有独立 SwiftPM 使用示例。 | [App 骨架功能盘点](../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md) · [Pod 依赖](../JobsBaseConfig@JobsSwiftBaseConfigDemo/Podfile.deps) |
 | OC 老工程 | 父仓内 `JobsBaseConfig@JobsOCBaseConfigDemo`，对应 `main` 形态。自有能力沿用主 target 集成。 | [App 骨架功能盘点](../JobsBaseConfig@JobsOCBaseConfigDemo/.项目相关报告/App骨架功能盘点.md) · [Pod 依赖](../JobsBaseConfig@JobsOCBaseConfigDemo/Podfile.deps) |
 | SwiftUI | 独立对齐工程。用本地 Pod 接入语音、联系人、头像与认证等能力，目录有独立的 SwiftUI 页面和系统入口。 | [App 骨架功能盘点](../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/.项目相关报告/App骨架功能盘点.md) · [Pod 依赖](../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/Podfile.deps) |
 
@@ -97,16 +134,18 @@ RN、uni-app、Vue 3 和 JavaScript 的 npm 宿主与 13 个子包均有 `privat
 
 | 入口与实现 | 默认行为、存储及生命周期 | 验证范围与差异 |
 | --- | --- | --- |
-| [官网首页](../.官网/index.html) · [样式](../.官网/style.css) | 桌面与手机共用一个页面、一条路由。顶栏常驻，项目官网与对照指南的组名在各自组内吸顶。按顶栏与标题实高为分组链接、键盘焦点留位。 | 本机无头 Chrome 在 1366、1024、820、390、320 像素宽度切换十种语言，核对吸顶、组末退出、分组直达和刷新。 |
-| [项目官网](../.官网/index.html#tools) · [导出校验](../.github/Pages/Build.mjs) | 12 张卡片保留 GitHub 源码链接，13 个工程各有官网和组件目录。OC 按 `main` 和 `byPods` 分行。双击源码访问本机子站，独立导出和 HTTP 访问使用各仓 Pages。外链单独打开，原页保留筛选和位置。 | 2026-12-27 在本机 Chrome 159 断网实点 13 个工程首页和 13 个组件目录，核对目标、标题、分支及新页无 opener。隔离索引导出 6 个文件，首页 SHA-256 前 12 位为 `09308b4ff55e`。12 组错误输入均被拦截，包括 OC 分支互换、Swift 旧目录、uni-app 和 RN 路径错误。未发布新版父页，手机真机待验。 |
+| [官网首页](../.官网/index.html) · [样式](../.官网/style.css) | 桌面与手机共用一个页面、一条路由。顶栏常驻，「项目官网」标题与搜索栏在目录内吸顶，目录下接页脚。按顶栏与标题实高为分组链接、键盘焦点留位。 | 本机无头 Chrome 在 1366、1024、820、390、320 像素宽度切换十种语言，核对吸顶、组末退出、分组直达和刷新。 |
+| [项目官网](../.官网/index.html#tools) · [导出校验](../.github/Pages/Build.mjs) | 15 张卡片保留 GitHub 源码链接，16 个工程各有官网和组件目录。顶栏、卡片、页脚在 GitHub 文字左侧各显示一个随站打包的图标。OC 按 `main` 和 `byPods` 分行，两个分支均从 `JobsModules/` 打开组件目录。双击源码访问本机子站，独立导出和 HTTP 访问使用各仓 Pages。外链单独打开，原页保留筛选和位置。 | 2026-12-31 用隔离索引导出 6 个文件，核对两个 OC 分支的组件链接。Chrome 159 在 1366 和 390 像素宽度下离线实点两处组件入口，核对目录、标题、筛选及新窗口隔离，线上发布和真机待验。2026-12-27 在本机 Chrome 159 断网实点 13 个工程首页和 13 个组件目录，核对目标、标题、分支及新页无 opener。隔离索引导出 6 个文件，首页 SHA-256 前 12 位为 `09308b4ff55e`。12 组错误输入均被拦截，包括 OC 分支互换、Swift 旧目录、uni-app 和 RN 路径错误。未发布新版父页，手机真机待验。 |
+| [八设备首图](../.官网/Scene.js) / [静态回退](../.官网/Preview.png) | 默认同屏展示两台电脑、三台平板、三部手机。切换分类突出对应设备，拖动或方向键可旋转，Home 或复位按钮恢复角度。离屏暂停，刷新重置，图中设备不参与工程计数。 | [浏览器验收](./工程官网交互体验验收.md#device-hero)覆盖四档宽度、十语、明暗、键盘与鼠标、回执、WebGL 失效和恢复。静态回退使用中文预览，真机待验。 |
+| [工程勾选项](../.官网/index.html#tools) / [卡片回归](../.Scripts/VerifyProjectChecks.mjs) | 分类内按 PC 端、手机端分区。勾选项分四类，类别内按列对齐，窄卡两列。只读，不写入用户偏好。 | [工程卡片验收](./工程官网交互体验验收.md#project-checks)核对源码和导出页面的 17 个 GitHub 图标、分区、列坐标及筛选结果。 |
 | [线上入口检查](../.官网/app.js) | 卡片接近视口时分别检查首页和组件目录。404、410 时改为对应分支的官网说明或组件源码。旧站只跳组件库时替换工程首页入口。网络异常保留原地址，刷新重查，不持久化。 | 2026-12-26 记录为 1 个首页、2 个组件库跳转和 10 个 404。2026-12-27 用本机导出页复查公网，OC 两分支、Swift UIKit、SwiftUI、Flutter 的 5 个首页和 5 个组件目录均返回 200。Android 两仓、鸿蒙两仓、JavaScript、RN、uni-app、Vue 3 的 Pages 均返回 404，16 个 GitHub 备用链接逐一访问均返回 200。另用模拟响应验证 410、旧跳转、断网、503 及刷新后恢复。 |
 | [分支和组件目录筛选](../.官网/index.html#tools) · [布局](../.官网/style.css) | 默认全部显示，计数区分子仓和工程。`main`、`byPods` 精确筛选 OC 分支，组件目录名按关键词匹配。无结果时可重置分类和搜索。筛选只留在当前页。 | 2026-12-27 按 `impeccable` 精修官网主按钮与组件入口，复查桌面和窄屏截图。源码与隔离导出各在 1366、1024、820、571、390、320 像素核对十种语言、明暗布局和链接读屏名称。另验跟随系统、刷新恢复、键盘、清空筛选及首尾跳转。 |
-| [官网主题和语言](../.官网/app.js) · [离线检查](../.Scripts/VerifyWebsitePreferences.mjs) | 顶栏右侧并排选择主题、语言。默认跟随系统，也可手动选择白天或黑夜及十种语言。父仓使用浏览器的 `stack.theme`、`stack.language`，刷新恢复选择。子站沿用各自偏好，不写 App 配置。指南、导航和搜索提示随语言更新。 | 2026-12-27 在本机 Chrome 离线核对 233 页，含父仓、12 个工程首页、12 个组件目录、201 个组件页及 7 个接入说明。1360、320 像素下逐页核对两个入口、主题、语言、导航或标题变化、页面宽度和刷新恢复。浏览器偶发清空本地文件存储，独立诊断键与站点偏好同时丢失时换新页重测。部分技术正文、演示和图表保留中文，未做逐句审校、真机或线上验收。范围不含父仓目录外的 OC byPods 工作树。 |
+| [官网主题和语言](../.官网/app.js) · [离线检查](../.Scripts/VerifyWebsitePreferences.mjs) | 顶栏右侧并排选择主题、语言。默认跟随系统，也可手动选择白天或黑夜及十种语言。父仓使用浏览器的 `stack.theme`、`stack.language`，刷新恢复选择。子站沿用各自偏好，不写 App 配置。设备标签、导航和搜索提示随语言更新。 | 2026-12-27 在本机 Chrome 离线核对 233 页，含父仓、12 个工程首页、12 个组件目录、201 个组件页及 7 个接入说明。1360、320 像素下逐页核对两个入口、主题、语言、导航或标题变化、页面宽度和刷新恢复。浏览器偶发清空本地文件存储，独立诊断键与站点偏好同时丢失时换新页重测。部分技术正文、演示和图表保留中文，未做逐句审校、真机或线上验收。范围不含父仓目录外的 OC byPods 工作树。 |
 | [筛选与首尾锚点](../.官网/app.js) | 默认显示全部工程。滚动、筛选和窗口变化后重算右下角箭头。点击立即跳转，到达一端隐藏该方向，页中双向可用，整页可见时都隐藏。状态随当前页面更新，浏览器保留锚点，不另存偏好。 | 已验分类、搜索、无匹配、清空、长短页变化与两个方向的即时跳转。源码及隔离导出通过本地回归，未发布新版，手机真机待验。 |
 
 ## 三、<span id="privacy">源码私有、换机恢复与发布准备</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- **私有是源码权限和包发布策略两层。** 2026-11-29 GitHub API 返回父仓、OC、Swift UIKit、SwiftUI、Flutter 五仓均为 `public`。OC `byPods`、Swift UIKit `main` 和 Flutter `main` 的包目录已可公开读取。本地 `:path`、`publish_to: none` 和 npm `private: true` 控制依赖来源或对应 registry 发布，公开 Git 中的源码仍可浏览。Gitee 的匿名只读 API 未返回对应项目的可见性。 [父仓](https://github.com/JobsKits/JobsBaseConfig) · [OC JobsByPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods/JobsByPods) · [Swift JobsByPods](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsByPods) · [Flutter JobsByPubs](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/tree/main/JobsByPubs)
+- **私有是源码权限和包发布策略两层。** 2026-11-29 GitHub API 返回父仓、OC、Swift UIKit、SwiftUI、Flutter 五仓均为 `public`。OC `byPods`、Swift UIKit `main` 和 Flutter `main` 的包目录已可公开读取。本地 `:path`、`publish_to: none` 和 npm `private: true` 控制依赖来源或对应 registry 发布，公开 Git 中的源码仍可浏览。Gitee 的匿名只读 API 未返回对应项目的可见性。 [父仓](https://github.com/JobsKits/JobsBaseConfig) · [OC JobsModules](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods/JobsModules) · [Swift JobsModules](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsModules) · [Flutter JobsByPubs](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/tree/main/JobsByPubs)
 - **本机有源码和干净检出是两个状态。** 父仓索引只登记 OC 老工程、Swift UIKit、SwiftUI、Flutter 四个 gitlink。RN、uni-app、Android Java、Android Kotlin、ArkTS 有独立 Git 元数据，当前各无首个提交。JavaScript、Vue 3、仓颉是父仓的未跟踪普通目录。父仓的五份新 workflow 也未进入当前 HEAD。SwiftUI 目录有可读工作树和固定提交，父仓的 `git submodule status` 当前显示未初始化，换机应按父仓实际登记验证。 [子模块配置](../.gitmodules) · [父仓导航](../README.md)
 - **包目录也要可恢复。** 当前 OC 新、Swift UIKit、SwiftUI 都声明并消费本地 `JobsContactIndex`，三份各 7 个文件，本机逐文件摘要一致，均未被各仓索引跟踪。OC 老工程另有编入主 target 的版本。两套 OC 的现有 `Podfile.lock` 受 `*.lock` 忽略，Swift UIKit、SwiftUI 已跟踪该锁文件。复做原有构建时应同时记录外围第三方依赖的实际解析版本。
 

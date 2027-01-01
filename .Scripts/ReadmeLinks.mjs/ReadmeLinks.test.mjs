@@ -65,6 +65,8 @@ function fixture(t, { legacyReadme = false, withHooks = false } = {}) {
     mkdirSync(dirname(join(repo, file)), { recursive: true });
     copyFileSync(join(root, file), join(repo, file));
   }
+  // Windows 夹具已使用本机 Git，不能在发布演练中下载或升级工具。
+  writeFileSync(join(repo, '.Scripts/GitHealth.mjs'), "export function ensureWindowsGit() { return 'git' }");
   const readme = cleanMarkdown(readFileSync(join(root, 'README.md'), 'utf8'));
   writeFileSync(join(repo, 'README.md'), readme);
   mkdirSync(dirname(join(repo, site)));

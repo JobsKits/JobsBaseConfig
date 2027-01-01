@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unity WebGL</title>
+<style>body{margin:0;background:#172b46;color:white}canvas{display:block;width:100vw;height:100vh}output{position:fixed;top:8px;left:12px}</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<output>Unity …</output>
+<script src="Build/{{{ LOADER_FILENAME }}}"></script>
+<script>
+let instance, hostOrigin, sceneReady = false
+const statusLine = document.querySelector('output')
+function reply(type, id, value) {
+  if (!instance || !sceneReady || hostOrigin === undefined) return
+  parent.postMessage({bridge:'jobs.v1',engine:'unity',type,id,value}, hostOrigin === 'null' ? '*' : hostOrigin)
+}
+window.jobsCounterReady = () => {
+  sceneReady = true
+  reply('ready', 0, 0)
+}
+window.jobsCounterResult = (id, value) => reply('result', id, value)
+addEventListener('message', event => {
+  const data = event.data
+  if (event.source !== parent || parent === window ||
+      data?.bridge !== 'jobs.v1' || data.engine !== 'unity') return
+  if (data.type === 'hello' && data.id === 0) {
+    hostOrigin = event.origin
+    reply('ready', 0, 0)
+  } else if (instance && sceneReady && event.origin === hostOrigin && data.type === 'increment' &&
+             Number.isSafeInteger(data.id) && data.id > 0 && data.id < 1e9) {
+    instance.SendMessage('JobsCounter', 'Increment', String(data.id))
+  }
+})
+createUnityInstance(document.querySelector('#game'), {
+  dataUrl: 'Build/{{{ DATA_FILENAME }}}',
+  frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}',
+  codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+  streamingAssetsUrl: 'StreamingAssets',
+  companyName: 'Jobs',
+  productName: 'JobsCounter',
+  productVersion: '1.0'
+}).then(player => {
+  instance = player
+  statusLine.hidden = true
+  reply('ready', 0, 0)
+}).catch(error => { statusLine.textContent = String(error) })
+addEventListener('pagehide', () => instance?.Quit())
+</script>
+</body>
+</html>

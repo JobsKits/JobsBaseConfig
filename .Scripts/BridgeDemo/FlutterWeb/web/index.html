@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flutter Web</title>
+<script>
+let hostOrigin
+let increment
+function reply(type, id, value) {
+  if (hostOrigin === undefined || !increment) return
+  parent.postMessage({bridge:'jobs.v1',engine:'flutter',type,id,value}, hostOrigin === 'null' ? '*' : hostOrigin)
+}
+window.bindCounter = callback => {
+  increment = callback
+  reply('ready', 0, 0)
+}
+addEventListener('message', event => {
+  const data = event.data
+  if (event.source !== parent || parent === window ||
+      data?.bridge !== 'jobs.v1' || data.engine !== 'flutter') return
+  if (data.type === 'hello' && data.id === 0) {
+    hostOrigin = event.origin
+    reply('ready', 0, 0)
+  } else if (increment && event.origin === hostOrigin && data.type === 'increment' &&
+             Number.isSafeInteger(data.id) && data.id > 0 && data.id < 1e9) {
+    reply('result', data.id, increment())
+  }
+})
+</script>
+</head>
+<body><script src="flutter_bootstrap.js" async></script></body>
+</html>

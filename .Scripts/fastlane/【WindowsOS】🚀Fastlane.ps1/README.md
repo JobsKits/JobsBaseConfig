@@ -21,7 +21,7 @@
 
 > 当前总行数：30（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[双击 【WindowsOS】🚀Fastlane.cmd](./【WindowsOS】🚀Fastlane.cmd)，直接按回车。先选工程，再选任务。Windows 菜单只列出 9 个非 iOS 子工程，未检出时显示「未就绪」。用 ↑ / ↓ 移动，回车执行一项，← 返回上一层，Esc 或 Ctrl+C 取消。建议先用 `version` 读工程版本，再用 `check` 查工具链。[工程任务与产物](../README.md) · [PowerShell 实现](./【WindowsOS】🚀Fastlane.ps1)
+[双击 【WindowsOS】🚀Fastlane.cmd](./【WindowsOS】🚀Fastlane.cmd)，直接按回车。先选工程，再选任务。Windows 菜单列出 9 个 Android、鸿蒙和跨端工程，未检出时显示「未就绪」。iOS 和原生 macOS 工程依赖 Xcode，请在 Mac 使用 [macOS 入口](../【MacOS】🚀Fastlane.command/README.md)。用 ↑ / ↓ 移动，回车执行一项，← 返回上一层，Esc 或 Ctrl+C 取消。建议先用 `version` 读工程版本，再用 `check` 查工具链。[工程任务与产物](../README.md) · [PowerShell 实现](./【WindowsOS】🚀Fastlane.ps1)
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、从 PowerShell 运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -49,7 +49,7 @@ $menu = ".\【WindowsOS】🚀Fastlane.cmd"
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、首次准备与锁定依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-入口使用 Windows PowerShell 5.1。也可用 `pwsh -NoProfile -File ".\【WindowsOS】🚀Fastlane.ps1" --help` 检查 PowerShell 7。双击菜单还要把 `fzf.exe` 放到 PATH。准备 [**RubyInstaller**](https://rubyinstaller.org/downloads/) 的 x64 UCRT + Devkit 环境，按 [**Fastlane** 安装说明](https://docs.fastlane.tools/getting-started/android/setup/) 配置 Ruby。默认调用 PATH 中的 `fastlane`，可在自己的 Ruby 环境运行 `gem install fastlane`。启动器不自动安装工具。
+入口使用 Windows PowerShell 5.1。也可用 `pwsh -NoProfile -File ".\【WindowsOS】🚀Fastlane.ps1" --help` 检查 PowerShell 7。双击菜单还要把 `fzf.exe` 放到 PATH。准备 [**RubyInstaller**](https://rubyinstaller.org/downloads/) 的 x64 UCRT + Devkit 环境，按 [**Fastlane** 安装说明](https://docs.fastlane.tools/getting-started/android/setup/) 配置 Ruby。默认调用 PATH 中的 `fastlane`，可在自己的 Ruby 环境运行 `gem install fastlane`。Ruby、Fastlane 和 fzf 需自行准备。运行 Flutter 构建、依赖、测试和分析任务时会自动安装或升级 Git for Windows。仅查看清单、版本或检查配置不会执行安装。
 
 如需复用锁文件，先在目标子仓的 `Scripts/fastlane/`用与 `Gemfile.lock` 末尾一致的 [**Bundler**](https://bundler.io/) 执行 `bundle install`。回到当前目录后运行以下命令。锁定模式会先做 `bundle check`，缺依赖时停止。
 

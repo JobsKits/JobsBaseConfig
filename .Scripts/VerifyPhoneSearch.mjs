@@ -74,7 +74,10 @@ export async function checkPhoneSearch(page, path, desktop) {
     await check('一般站内信消息', ['messageList'])
     await check('Media grid', ['mediaGrid'])
     await check('离线发送一条', ['jobsMobileDB'])
-    await check('文本', ['textImage','inputFields','webSocket'])
+    await check('文本', ['textImage','inputFields','flutterBridge','webSocket'])
+    await check('Flutter 双向通信', ['flutterBridge'])
+    await check('Unity as a Library', ['unityBridge'])
+    await check('SwiftUI ↔ JavaScript', ['webBridge'])
     await check('新增、查询', ['fmdb','realm','coreData'])
     term = 'LaBeL'
     id = 'textImage'

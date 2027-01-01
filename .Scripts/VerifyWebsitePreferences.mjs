@@ -8,23 +8,30 @@ import { pathToFileURL } from 'node:url'
 
 const { chromium } = createRequire(import.meta.url)('playwright-core')
 const root = resolve(import.meta.dirname, '..')
-const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' })
+const gitExe = process.platform === 'win32'
+  ? (await import('./GitHealth.mjs')).ensureWindowsGit({ localOnly: true })
+  : 'git'
+const git = (cwd, ...args) => execFileSync(gitExe, args, { cwd, encoding: 'utf8' })
 const modules = git(root, 'config', '--file', '.gitmodules', '--get-regexp', '^submodule\\..*\\.path$')
+const repositories = modules.trim().split('\n').map(line => line.slice(line.indexOf(' ') + 1))
 const sites = ['.官网/index.html']
-// 父仓的组件清单来自 gitlink。并排检出的 byPods 另补第 13 个工程首页。
-const byPods = '../JobsOCBaseConfigDemo@ByPods/.官网/index.html'
-if (existsSync(join(root, byPods))) sites.push(byPods)
-else console.warn('未找到独立的 OC byPods 官网，仅检查直属子仓。')
+// 桌面回归只加载父站和 MacOS 子仓，全量验证时追加并排检出的 byPods。
+const macOnly = process.argv.includes('--macos')
+const byPods = '../JobsOCBaseConfigDemo@ByPods'
+if (!macOnly) {
+  if (existsSync(join(root, byPods, '.官网/index.html'))) repositories.push(byPods)
+  else console.warn('未找到独立的 OC byPods 官网，仅检查直属子仓。')
+}
 let embedded = 0
-for (const line of modules.trim().split('\n')) {
-  const dir = line.slice(line.indexOf(' ') + 1)
+for (const dir of repositories) {
+  if (macOnly && !dir.startsWith('JobsBaseConfig@JobsMacOS')) continue
   const files = git(join(root, dir), 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.html')
     .split('\0').filter(file => /(^|\/)\.官网\//.test(file) && existsSync(join(root, dir, file)))
   assert(files.includes('.官网/index.html') && files.some(file => file.endsWith('/.官网/index.html')), dir)
   for (const file of files) {
     const path = join(dir, file)
     // 机内练习和引擎由宿主页加载，交互由 VerifyWebsiteLabs 验证。
-    if (file.startsWith('.官网/Phone/')) {
+    if (file.startsWith('.官网/Phone/') || file === '.官网/Bridge.html') {
       const html = readFileSync(join(root, path), 'utf8')
       assert.match(html, /<!doctype html>/i, path)
       assert.match(html, /<html\b/i, path)
@@ -46,7 +53,7 @@ async function verify(page, path) {
   await page.evaluate(() => localStorage.setItem('verify-storage', 'active'))
   for (const width of [1360, 320]) {
     await page.setViewportSize({ width, height: 820 })
-    await page.evaluate(async () => {
+    await page.evaluate(async isDirectory => {
       const find = selector => document.querySelector(selector)
       const root = document.documentElement
       const check = (ok, reason) => {
@@ -90,6 +97,28 @@ async function verify(page, path) {
         await Promise.resolve()
         const expected = normalize(value) === 'system' ? 'zh-CN' : normalize(value)
         check(normalize(root.lang) === expected, '语言未生效 ' + value)
+        if (isDirectory) {
+          const rows = () => [...document.querySelectorAll('.item:not([hidden]) .sites:not([hidden])')]
+          const branches = () => rows().map(row => row.querySelector('.branch')?.textContent).filter(Boolean).join()
+          check(document.querySelectorAll('.chip').length === 4, '分类数量异常')
+          find('.chip[data-group="0"]').click()
+          check(rows().length === 7 && rows().filter(row => row.closest('.desktop')).length === 3, 'Apple 工程不完整')
+          for (const row of rows().filter(row => row.closest('.desktop'))) {
+            const name = row.closest('.item').querySelector('p').textContent
+            const base = new URL('../JobsBaseConfig@' + name + '/', location.href)
+            check(row.querySelector('a.site')?.href === new URL('.官网/index.html', base).href, name + ' 官网路径')
+            check(row.querySelector('a.catalog')?.href === new URL('JobsModules/.官网/index.html', base).href, name + ' 组件目录路径')
+          }
+          for (const [key, count] of [['ipad', 9], ['android', 2], ['harmony', 2]]) {
+            const link = find('[data-tablet="' + key + '"]')
+            link.click()
+            check(Number(link.querySelector('b').textContent) === count && rows().length === count, key + ' 数量异常')
+            check(!rows().some(row => row.closest('.desktop')), key + ' 误收录桌面工程')
+            check(branches() === (key === 'ipad' ? 'main,byPods' : ''), key + ' 分支筛选异常')
+          }
+          find('.chip').click()
+          check(rows().length === 16, '全部工程未恢复')
+        }
         const [theme, language] = ['theme', 'language'].map(key => {
           const node = trigger(key)
           check(node.getAttribute('aria-label'), '缺少读屏名称 ' + key)
@@ -107,7 +136,7 @@ async function verify(page, path) {
       // 等待本轮真实绘制，避免把同一帧内几十次写入和刷新合并在一起。
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
       check(root.lang === 'en', '切换后状态被重置')
-    })
+    }, path === '.官网/index.html')
   }
   // 通过浏览器选择最后一组值，并等到存储偏好已能读回再刷新。
   const menu = page.locator('header select#language-choice,header select#language')
@@ -130,6 +159,7 @@ async function verify(page, path) {
 }
 
 const queue = [...new Set(sites)]
+if (macOnly) assert(queue.length >= 7, '需要父站与三个 MacOS 项目的工程站和组件站')
 const total = queue.length
 let failed = 0
 const recovered = new Set()

@@ -325,11 +325,15 @@ function uninstall(paths, record) {
   console.log('已撤回本地快照安装，未改动远端。');
 }
 
-function main([action = '--check', name, ...args]) {
+async function main([action = '--check', name, ...args]) {
   process.umask(0o077);
   const hook = action === '--hook';
   requireThat(hook ? hookNames.includes(name) : !name && ['--install', '--sync', '--check', '--uninstall'].includes(action),
     '用法：node .Scripts/ReadmeLinks.mjs/GiteeSnapshot.mjs [--install | --check | --sync | --uninstall]');
+  // 已安装的钩子使用宿主 Git；勿在 Git 运行时升级自身。
+  if (!hook && process.platform === 'win32') {
+    (await import('../GitHealth.mjs')).ensureWindowsGit({ localOnly: action === '--check' });
+  }
   const paths = locate(hook);
   if (hook && name === 'pre-push') return prePush(paths, ...args);
   if (hook && name === 'post-rewrite') read(0);
@@ -350,7 +354,7 @@ function main([action = '--check', name, ...args]) {
 }
 
 try {
-  main(process.argv.slice(2));
+  await main(process.argv.slice(2));
 } catch (error) {
   console.error('JobsBaseConfig 码云快照 · ' + error.message);
   if (process.argv[2] === '--hook' && process.argv[3] !== 'pre-push') {

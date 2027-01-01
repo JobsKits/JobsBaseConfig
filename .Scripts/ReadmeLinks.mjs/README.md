@@ -4,7 +4,7 @@
 
 ## 🔥 前言
 
-> 当前总行数：41（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：42（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## 一、预览项目链接 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -24,6 +24,8 @@ node ./.Scripts/ReadmeLinks.mjs/ReadmeLinks.mjs preview gitee
 父仓标题下的徽标写在同一行，徽标之间用空格分隔，页面按可用宽度自动换行。GitHub 版展示全部徽标。Gitee 版保留项目导航等通用徽标，仅从封面前的纯徽标行中移除图片地址以 `https://img.shields.io/github/` 开头的徽标。移除 `github-only:start` 和 `github-only:end` 之间的持续集成章节后，脚本会重算目录。预览时确认两版都能从导航进入项目表。
 
 ## 二、<span id="publish">发布父仓</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在 Windows 显式执行 `--install`、`--sync`、`--uninstall` 或实际命令行推送时，会先[检查 Git for Windows](../README.md#publish)，缺失则安装，旧版升级至官方最新稳定版。离线检查、预览、演练、过滤器和已安装的钩子不会安装或升级软件。
 
 ### 1. 在 [**Sourcetree**](https://www.sourcetreeapp.com/) 工具栏推送
 

@@ -8,7 +8,11 @@ import assert from 'node:assert/strict'
 const repo = fileURLToPath(new URL('../../', import.meta.url))
 const source = '.官网/'
 const assets = ['index.html', 'style.css', 'app.js', 'Scene.runtime.js', 'Preview.png', 'Vendor/LICENSE']
-const git = (args,input) => execFileSync('git',args,{cwd:repo,input,maxBuffer:8*1024*1024})
+assert(process.argv[2], 'Pass a new output directory')
+const gitExe = process.platform === 'win32'
+  ? (await import('../../.Scripts/GitHealth.mjs')).ensureWindowsGit()
+  : 'git'
+const git = (args,input) => execFileSync(gitExe,args,{cwd:repo,input,maxBuffer:8*1024*1024})
 const list = git(['ls-files','--stage','-z','--',source]).toString().split('\0').filter(Boolean)
 const index = new Map(list.map(row=>{
   const [mode,sha,stage] = row.slice(0,row.indexOf('\t')).split(' ')
@@ -44,11 +48,14 @@ const projects = modules.map(row => {
 })
 const sites = new Set()
 const listed = []
-// 对照各子仓导出路径。uni-app 的线上目录省去包名，Swift UIKit 已迁至 JobsModules。
+// 对照各子仓导出路径。uni-app 的线上目录省去包名，OC 两个分支、Swift UIKit 与 SwiftUI 使用 JobsModules。
 const catalogs = {
-  JobsOCBaseConfigDemo: 'JobsByPods',
+  JobsOCBaseConfigDemo: 'JobsModules',
   JobsSwiftBaseConfigDemo: 'JobsModules',
-  JobsSwiftUIBaseConfigDemo: 'JobsByPods',
+  JobsSwiftUIBaseConfigDemo: 'JobsModules',
+  JobsMacOSSwiftBaseConfigDemo: 'JobsModules',
+  JobsMacOSSwiftUIBaseConfigDemo: 'JobsModules',
+  JobsMacOSOCBaseConfigDemo: 'JobsModules',
   JobsFlutterBaseConfigDemo: 'JobsByPubs',
   JobsAndroidJavaBaseConfigDemo: 'JobsByGradle',
   JobsAndroidKotlinBaseConfigDemo: 'JobsByGradle',
@@ -59,10 +66,14 @@ const catalogs = {
   JobsUniAppBaseConfigDemo: 'JobsByUniPackages',
   JobsVue3BaseConfigDemo: 'JobsByVuePackages'
 }
-for (const [card] of html.matchAll(/<article class="item"[^>]*>[\s\S]*?<\/article>/g)) {
+for (const [card] of html.matchAll(/<article class="item(?: desktop)?"[^>]*>[\s\S]*?<\/article>/g)) {
   const name = card.match(/<p>(\w+)<\/p>/)?.[1]
   assert(projects.includes(name), 'Unknown project: '+name)
   listed.push(name)
+  if (name.startsWith("JobsMacOS")) {
+    const scheme = card.match(/data-scheme="(\w+)"/)?.[1]
+    assert(scheme && scheme + "BaseConfigDemo" === name && card.includes('aria-controls="desktop-lab"'), name)
+  }
   const sources = [...card.matchAll(/<a class="repo" href="([^"]+)"/g)]
   assert.deepEqual(sources.map(match => match[1]), ['https://github.com/JobsKits/'+name], name+' source')
   const base = 'https://jobskits.github.io/'+name+'/'
@@ -84,12 +95,12 @@ for (const [card] of html.matchAll(/<article class="item"[^>]*>[\s\S]*?<\/articl
   }
 }
 assert.deepEqual(listed.sort(), projects.sort(), 'Each submodule needs exactly one card')
+assert(html.includes('<dialog id="desktop-lab"'), 'Missing desktop guide')
 for(const ref of html.matchAll(/(?:src|href)="([^"]+)"/g)){
   const url=ref[1]
   if(url.startsWith('#')||url.startsWith('https://github.com/JobsKits/')||sites.has(url)) continue
   assert(url.startsWith('./') && blobs.has(url.slice(2)),url)
 }
-assert(process.argv[2], 'Pass a new output directory')
 const dest = resolve(process.argv[2])
 mkdirSync(dest)
 for(const [file,data] of blobs){

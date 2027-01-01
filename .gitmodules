@@ -47,3 +47,15 @@
 	path = JobsBaseConfig@JobsVue3BaseConfigDemo
 	url = https://github.com/JobsKits/JobsVue3BaseConfigDemo
 	branch = main
+[submodule "JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo"]
+	path = JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo
+	url = ../JobsMacOSSwiftBaseConfigDemo.git
+	branch = main
+[submodule "JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo"]
+	path = JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo
+	url = ../JobsMacOSSwiftUIBaseConfigDemo.git
+	branch = main
+[submodule "JobsBaseConfig@JobsMacOSOCBaseConfigDemo"]
+	path = JobsBaseConfig@JobsMacOSOCBaseConfigDemo
+	url = ../JobsMacOSOCBaseConfigDemo.git
+	branch = main

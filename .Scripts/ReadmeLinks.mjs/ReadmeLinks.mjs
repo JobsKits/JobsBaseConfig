@@ -355,7 +355,7 @@ export {
   remoteMain, giteeTargets, ocPointer, checkOcTrees, releaseBody, verifyPrevious, writeGiteeTree, isAncestor,
 };
 
-function main(args) {
+async function main(args) {
   const [action, option] = args;
   const usage = '用法：ReadmeLinks.mjs preview <github|gitee>、push-github [--dry-run] 或 push-gitee [--dry-run] [--https]';
   if (args.length === 2 && (action === 'preview' || action === 'clean') && ['github', 'gitee'].includes(option)) {
@@ -369,6 +369,9 @@ function main(args) {
     if (new Set(options).size !== options.length || options.some((flag) => !allowed.includes(flag))) {
       throw new Error(usage);
     }
+    if (process.platform === 'win32') {
+      (await import('../GitHealth.mjs')).ensureWindowsGit({ localOnly: options.includes('--dry-run') });
+    }
     publish(platform, options.includes('--dry-run'), options.includes('--https'));
   } else {
     throw new Error(usage);
@@ -377,7 +380,7 @@ function main(args) {
 
 if (standalone) {
   try {
-    main(process.argv.slice(2));
+    await main(process.argv.slice(2));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

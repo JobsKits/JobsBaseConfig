@@ -23,7 +23,9 @@
   - [【MacOS】🧭更新引用Git父仓=\>子仓.command](#jobs-toc-heading-12)
   - [【MacOS】🧾更新gitmodules.command](#jobs-toc-heading-13)
   - [ReadmeLinks.mjs](#jobs-toc-heading-14)
-- [四、iPhone Duo 与动态窗口适配](#iphone-duo)
+- [四、iPad、Android 平板、鸿蒙平板与 iPhone Duo](#iphone-duo)
+  - [4.1、按平板选择工程](#tablet-support)
+  - [4.2、iPhone Duo 折展与窗口变化](#duo-window)
 - [五、WebSocket 局域网联调](#websocket-lan-chat)
 - [六、各工程自动巡检](#app-inspection)
 - [七、子仓 Codex Skills](#project-codex-skills)
@@ -36,17 +38,23 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：191（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：218（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [**JobsBaseConfig 官网**](https://jobskits.github.io/JobsBaseConfig/) · [官网说明](./.官网/README.md) · [部署记录](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/website-pages.yml)
 
-JobsBaseConfig 汇集同一组功能在不同技术栈中的实现。[项目官网目录](./.官网/index.html#tools)按 12 个子仓列出 13 个工程的官网和组件目录，Objective-C 分为 `main` 和 `byPods`。要比较一个示例，先选工程，再从该工程首页的「功能实验室」进入。要复现父仓的一次构建，请以当次提交锁定的子模块版本为准。
+**[Unity、网页与 Flutter 交互示例](./.Scripts/README.md#bridge-demo)**　从[工程卡片](./.官网/index.html#tools)进入各端官网，或在 App 首页搜索 `Unity`、`Flutter`。桌面版按 `⌘5`。在 Web 标签点「发送 +1」看宿主回执。切到引擎标签，连接示例构建后再点一次，可对照引擎返回值与宿主累计条数。已有原生入口和 Flutter 自身的演示见[各端入口与实测范围](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#engine-bridge>)。
+
+JobsBaseConfig 汇集同一组功能在不同技术栈中的实现。[项目官网目录](./.官网/index.html#tools)收录 15 个直属子仓的 16 个工程，其中 iOS Objective-C 分为 `main` 和 `byPods`。「Apple」汇集 4 个 iOS 工程和 3 个独立的 MacOS 桌面工程。搜 `MacOS` 可单独查看桌面实验与组件。[平板运行入口](#tablet-support)按设备列出可用工程和验证范围。要复现父仓的一次构建，请以当次提交锁定的子模块版本为准。
+
+**[MacOS](https://www.apple.com/macos/) 原生桌面靶场**　[Swift + AppKit](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/README.md) · [SwiftUI](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/README.md) · [Objective-C + AppKit](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/README.md)
+
+三个文件夹可分别复制、编译和运行。目录沿用 iOS Swift 工程的布局，Xcode 工程、同名源码目录、`JobsModules/` 和 `Scripts/` 并列。每个工程只引用自己的 `JobsModules/`，可对照窗口布局、文件面板、剪贴板和菜单栏的实现。每个工程都有独立的项目官网和组件官网，支持 SwiftPM、解耦的 CocoaPods 依赖清单和 Fastlane。
 
 ## 一、<span id="checkout-guide">获取工程与阅读文档</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-**运行 [Fastlane 本地任务](./.Scripts/fastlane/README.md)**　双击 [macOS 总入口](./.Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fastlane.command)或 [Windows 总入口](./.Scripts/fastlane/【WindowsOS】🚀Fastlane.ps1/【WindowsOS】🚀Fastlane.cmd)，选工程后再选环境检查、版本读取、测试或构建。Windows 覆盖 9 个非 iOS 工程。macOS 另可选择 `OC` 主工程源码版、`OCByPods` 独立本地 Pod 版、`Swift` 和 `SwiftUI`。单独检出时，使用对应工程 `Scripts/fastlane/` 内的同名入口。
+**运行 [Fastlane 本地任务](./.Scripts/fastlane/README.md)**　双击 [macOS 总入口](./.Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fastlane.command)或 [Windows 总入口](./.Scripts/fastlane/【WindowsOS】🚀Fastlane.ps1/【WindowsOS】🚀Fastlane.cmd)，选工程后再选环境检查、版本读取、测试或构建。Windows 覆盖 9 个非 Xcode 工程。macOS 另可选择 `OC` 主工程源码版、`OCByPods` 独立本地 Pod 版、`Swift` 和 `SwiftUI`，以及 `MacOSSwift`、`MacOSSwiftUI`、`MacOSOC`。单独检出时，使用对应工程 `Scripts/fastlane/` 内的同名入口。
 
-先看 [12 个直属项目仓库](#submodule-quick-look)。父仓的[官网源码](./.官网/)、[项目报告](./.项目相关报告/)、[管理脚本](./.Scripts/)和[子仓配置笔记](./.子Git配置.md)均以点开头。在 Finder 中按 `⌘⇧.` 可切换显示。子仓下载、关联修复与清单补缺见[Git 子模块脚本](#submodule-scripts)。
+先看 [15 个直属项目仓库](#submodule-quick-look)。父仓的[官网源码](./.官网/)、[项目报告](./.项目相关报告/)、[管理脚本](./.Scripts/)和[子仓配置笔记](./.子Git配置.md)均以点开头。在 Finder 中按 `⌘⇧.` 可切换显示。子仓下载、关联修复与清单补缺见[Git 子模块脚本](#submodule-scripts)。
 
 ### 1.1、<span id="markdown-toc-sync">本地目录与发布目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -137,7 +145,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 ### 1.5、<span id="submodule-quick-look">直属项目仓库</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-以下 12 个项目是父仓的直属 Git 子模块。项目名链接打开本站的代码仓库，目录名链接打开该项目的 README。
+父仓通过 Git 子模块管理 15 个项目。下表按当前托管平台展示 15 个仓库，项目名进入仓库，目录名打开 README。桌面工程的本地预览入口单列在下方。
 
 <!-- jobs-readme-links:start -->
 
@@ -149,6 +157,9 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 | [JobsHarmonyOSArkTSBaseConfigDemo](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo) | [`JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo`](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/README.md) |
 | [JobsHarmonyOSCangjieBaseConfigDemo](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo) | [`JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo`](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/README.md) |
 | [JobsJavaScriptBaseConfigDemo](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo) | [`JobsBaseConfig@JobsJavaScriptBaseConfigDemo`](https://github.com/JobsKits/JobsJavaScriptBaseConfigDemo/blob/main/README.md) |
+| [JobsMacOSOCBaseConfigDemo](https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo) | [`JobsBaseConfig@JobsMacOSOCBaseConfigDemo`](https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo/blob/main/README.md) |
+| [JobsMacOSSwiftBaseConfigDemo](https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo) | [`JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo`](https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo/blob/main/README.md) |
+| [JobsMacOSSwiftUIBaseConfigDemo](https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo) | [`JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo`](https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo/blob/main/README.md) |
 | [JobsOCBaseConfigDemo](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main) | [`JobsBaseConfig@JobsOCBaseConfigDemo`](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/README.md) |
 | [JobsRNBaseConfigDemo](https://github.com/JobsKits/JobsRNBaseConfigDemo) | [`JobsBaseConfig@JobsRNBaseConfigDemo`](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/README.md) |
 | [JobsSwiftBaseConfigDemo](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) | [`JobsBaseConfig@JobsSwiftBaseConfigDemo`](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/README.md) |
@@ -157,6 +168,14 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 | [JobsVue3BaseConfigDemo](https://github.com/JobsKits/JobsVue3BaseConfigDemo) | [`JobsBaseConfig@JobsVue3BaseConfigDemo`](https://github.com/JobsKits/JobsVue3BaseConfigDemo/blob/main/README.md) |
 
 <!-- jobs-readme-links:end -->
+
+三个原生 MacOS 子仓各自维护 `main`。子模块使用 `../仓库名.git`，跟随父仓的托管平台和命名空间。私有仓库需要成员权限。常规开发先运行 `pod install --no-repo-update`，打开工程同名的 `.xcworkspace`。使用 Bazel 时，运行 `./build-macos.command --xcode --yes` 生成独立的 `*Bazel.xcodeproj`。
+
+| 桌面工程与 README | 子模块目录 | 本地站点 |
+| --- | --- | --- |
+| [JobsMacOSSwiftBaseConfigDemo](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo`](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/) | [Swift + AppKit](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/.官网/index.html) · [JobsModules](./JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo/JobsModules/.官网/index.html) |
+| [JobsMacOSSwiftUIBaseConfigDemo](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo`](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/) | [SwiftUI](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/.官网/index.html) · [JobsModules](./JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo/JobsModules/.官网/index.html) |
+| [JobsMacOSOCBaseConfigDemo](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/README.md) | [`JobsBaseConfig@JobsMacOSOCBaseConfigDemo`](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/) | [Objective-C + AppKit](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/.官网/index.html) · [JobsModules](./JobsBaseConfig@JobsMacOSOCBaseConfigDemo/JobsModules/.官网/index.html) |
 
 ### 1.6、<span id="submodule-clone-addresses">子模块克隆地址</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -174,7 +193,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 独立媒体九宫格支持编辑、拖动换位与删除、图片／视频统一预览。各工程的「九宫格」与「朋友圈」入口和验收记录见 [跨端九宫格与朋友圈](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#cross-platform-media-grid-20261204>)。
 
-各工程的[自动巡检](#app-inspection)覆盖 iPhone 真机、iOS 模拟器、Android、HarmonyOS 和浏览器等实际运行目标。每个工具独立操作对应工程，保存步骤、截图和结果，并附上手说明。
+各工程的[自动巡检](#app-inspection)覆盖 iPhone 和 iPad 的真机与模拟器、Android、HarmonyOS 和浏览器等实际运行目标。每个工具独立操作对应工程，保存步骤、截图和结果，并附上手说明。
 
 [父仓脚本目录](./.Scripts/README.md)内的 `.command` 入口先显示内置自述，标题和正文使用绿色，误输入时重新等待空回车；在终端按回车确认后才进入原有流程，按 `Ctrl+C` 取消。非彩色终端显示纯文本；没有可交互输入时停止，避免确认缺失后继续执行。
 
@@ -266,7 +285,24 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 - 开发仓直接推送已提交的版本。发布到使用 OC 快照的仓库时，脚本通过临时索引转换根 README 和折叠目录，核对 OC 老工程文件树后换用该仓库的 `main` 快照。其余子模块沿用开发提交中的指针。
 - 用 `--dry-run` 联网演练。正式发布只沿目标仓库当前 `main` 快进，文件树不符或发现独立改动时停止。请用[专用发布命令](./.Scripts/ReadmeLinks.mjs/README.md#publish)，避免普通推送覆盖快照指针。
 
-## 四、<span id="iphone-duo">iPhone Duo 与动态窗口适配</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 四、<span id="iphone-duo">iPad、Android 平板、鸿蒙平板与 iPhone Duo</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+### 4.1、<span id="tablet-support">按平板选择工程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+[官网首页](./.官网/index.html)的「平板工程」可直接筛选 iPad（9 个）、Android（2 个）或鸿蒙（2 个）。在[项目目录](./.官网/index.html#tools)搜 `平板` 可以查看全部 13 个移动工程，包括 OC 的 `main` 和 `byPods`。进入子站后可用手机预览查找示例。验证旋转和多窗口时，请启动对应应用或在平板浏览器中打开页面。
+
+| 设备 | 运行入口 | 已验证的范围 |
+| --- | --- | --- |
+| iPad 应用 | Objective-C `main` 与 `byPods`、Swift UIKit、SwiftUI、Flutter、React Native。前四个工程可[指定模拟器](./.Scripts/fastlane/README.md#ipad-simulator) | iPad 模拟器已运行六个应用。OC 两个分支和两套 Swift 工程均已验横竖屏，两套 Swift 工程另验 375 点宽的窗口 |
+| iPad 浏览器与网页宿主 | 在 Safari 打开 JavaScript、Vue 3 或 uni-app 的网页。JavaScript 也有 WKWebView 宿主 | 已在 iPad 模拟器打开三套网页和 JavaScript 宿主。uni-app 已核对 App 资源，未组装 IPA |
+| Android 平板 | Java、Kotlin 各自使用手机与平板共用的 APK | Pixel Tablet 模拟器已验横竖屏、分屏宽度变化和两个应用并排运行 |
+| 鸿蒙平板 | ArkTS、仓颉配置了全屏、分屏和浮窗 | ArkTS 未签名 HAP 已构建。仓颉缺配套 SDK 和构建插件。两个工程均待平板运行验证 |
+
+四套原生 iOS 工程均使用 `JobsModules` 作为组件入口。OC [主工程](./JobsBaseConfig@JobsOCBaseConfigDemo/JobsModules/README.md)在主目标和 `Libs/` 集成源码，[byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods/JobsModules) 使用本地 Pod。[Swift UIKit](./JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/README.md) 与 [SwiftUI](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/JobsModules/README.md) 分别维护组件目录。[SwiftUI 构建说明](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/README.md#bazel)列出工作区、Bazel 单库与完整应用的运行入口。
+
+各端源码、测试结果和未验项见[移动端平板支持](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#tablet-support>)。本次未验实体平板。
+
+### 4.2、<span id="duo-window">iPhone Duo 折展与窗口变化</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 **2026-12-22 首页复核**。本目录 12 个子项目中，8 个有 iOS 应用、跨端入口或可在 iOS 访问的 H5。另核对同级独立工程 `JobsOCBaseConfigDemo@ByPods`。Android Java、Android Kotlin 和两套鸿蒙工程没有 iOS 宿主。
 
@@ -305,11 +341,11 @@ Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入
 
 ## 六、<span id="app-inspection">各工程自动巡检</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-巡检由各子仓独立启动。按工程选择 iPhone 真机、iOS 模拟器、Android 设备、HarmonyOS 目标或浏览器，保存实际执行步骤、截图与结果。可用目标和安装前提见对应工程的上手说明。
+巡检由各子仓独立启动。按工程选择 iPhone 和 iPad 的真机与模拟器、Android 设备、HarmonyOS 目标或浏览器，保存实际执行步骤、截图与结果。可用目标和安装前提见对应工程的上手说明。
 
 | 工程 | 巡检入口与范围 |
 | --- | --- |
-| OC `main`、OC `byPods`、Swift UIKit、SwiftUI | [OC `main`](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Scripts/ScriptsByPods/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E7%9B%B8%E5%85%B3%E8%84%9A%E6%9C%AC/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [OC `byPods`](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/ScriptsByPods/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E7%9B%B8%E5%85%B3%E8%84%9A%E6%9C%AC/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [Swift UIKit](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/Scripts/ScriptsByDevTools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [SwiftUI](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/blob/main/Scripts/ScriptsByDevTools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md#websocket-inspection)。使用各自的 iPhone 真机和 iOS 模拟器巡检包。 |
+| OC `main`、OC `byPods`、Swift UIKit、SwiftUI | [OC `main`](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Scripts/ScriptsByPods/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E7%9B%B8%E5%85%B3%E8%84%9A%E6%9C%AC/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [OC `byPods`](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/ScriptsByPods/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E7%9B%B8%E5%85%B3%E8%84%9A%E6%9C%AC/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [Swift UIKit](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/Scripts/ScriptsByDevTools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md) · [SwiftUI](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/blob/main/Scripts/ScriptsByDevTools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AAiOS%E8%87%AA%E5%8A%A8%E5%B7%A1%E6%A3%80.command/README.md#websocket-inspection)。使用各自的巡检包，支持 iPhone 和 iPad 的真机与模拟器。真机需要配对、连接、开启开发者模式并完成 Runner 签名。 |
 | Flutter、React Native | [Flutter](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/blob/main/docs/%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C%E5%AE%A4.md#websocket-inspection) · [React Native](https://github.com/JobsKits/JobsRNBaseConfigDemo/blob/main/Tests/Inspection/README.md)。走原生应用入口，检查 WebSocket 双向通信。运行平台按各工程的工具和可用目标选择。 |
 | Android Java、Android Kotlin | [Java](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/Scripts/tools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AA%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80.command/README.md) · [Kotlin](https://github.com/JobsKits/JobsAndroidKotlinBaseConfigDemo/blob/main/Scripts/tools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AA%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80.command/README.md)。在所选设备启动已安装的 App，读取可见界面、保存截图并写入结果。 |
 | HarmonyOS ArkTS、HarmonyOS 仓颉 | [ArkTS](https://github.com/JobsKits/JobsHarmonyOSArkTSBaseConfigDemo/blob/main/Scripts/Tools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AA%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80.command/README.md) · [仓颉](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/blob/main/Scripts/Tools/%E3%80%90MacOS%E3%80%91%F0%9F%A7%AA%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80.command/README.md)。使用 HDC 启动应用，保存组件树、截图和结果。 |
@@ -317,13 +353,13 @@ Swift 宿主的内嵌 `my_flutter` 表单同样按逐边安全区滚动，输入
 
 ## 七、<span id="project-codex-skills">子仓 Codex Skills</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-12 个直属子仓在根目录的 `Scripts/` 管理工程脚本。进入任一子仓后可独立运行对应的项目级 Skills 同步。
+三个 MacOS 子仓各有根目录 `AGENTS.md`，说明源码边界、依赖接入、双站同步和验证命令。12 个移动端子仓在根目录的 `Scripts/` 管理工程脚本，可分别运行对应的项目级 Skills 同步。
 
 ```zsh
 ./Scripts/ScriptsByAI.command/ScriptsByAI.command
 ```
 
-所有子仓同步 `jobs-github-actions`、`jobs-git-repository`、`jobs-markdown-docs` 和 `jobs-macos-shell`。工程专用条目见各自的 `Scripts/ScriptsByAI.command/Skills.list`。脚本分别验证 Node.js、`npx`、通过 `npx` 启动的 `skills` CLI 和 Git，再从 JobsSkills 仓库安装或更新清单项。生成的 Skill 目录、版本锁和同步锁由项目 Git 忽略。
+上述移动端子仓同步 `jobs-github-actions`、`jobs-git-repository`、`jobs-markdown-docs` 和 `jobs-macos-shell`。工程专用条目见各自的 `Scripts/ScriptsByAI.command/Skills.list`。脚本分别验证 Node.js、`npx`、通过 `npx` 启动的 `skills` CLI 和 Git，再从 JobsSkills 仓库安装或更新清单项。生成的 Skill 目录、版本锁和同步锁由项目 Git 忽略。
 
 OC、Swift UIKit、SwiftUI 和 Flutter 有随仓维护的 Podfile。常规 `pod install` 集成完成后调用同一脚本，同步失败时会提示。可用 `JOBS_SKIP_AI_SKILLS=1` 跳过本次自动同步。React Native 的 Expo iOS 工程由工具生成，其 CocoaPods 规范通过独立脚本安装。
 
@@ -342,6 +378,14 @@ OC、Swift UIKit、SwiftUI 和 Flutter 有随仓维护的 Podfile。常规 `pod 
 | [Web](./.github/workflows/web-demo-build.yml) | 分别测试、构建 JavaScript 和 Vue 3，上传静态站点 |
 
 在[父仓运行记录](https://github.com/JobsKits/JobsBaseConfig/actions)的 **Artifacts** 中下载产物或日志，保留期为 7 天。各技术栈自身的提交、构建与测试记录见[各子仓 README](#submodule-quick-look) 的「持续集成」章节。
+
+三个 MacOS 子仓在各自的 `main` 分支独立发布官网。
+
+| 桌面仓库 | 发布入口 |
+| --- | --- |
+| [Swift + AppKit](https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/JobsModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo/actions/workflows/website-pages.yml) |
+| [SwiftUI](https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSSwiftUIBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSSwiftUIBaseConfigDemo/JobsModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSSwiftUIBaseConfigDemo/actions/workflows/website-pages.yml) |
+| [Objective-C + AppKit](https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo) | [项目官网](https://jobskits.github.io/JobsMacOSOCBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSOCBaseConfigDemo/JobsModules/) · [部署记录](https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo/actions/workflows/website-pages.yml) |
 
 <!-- jobs-readme-links:github-only:end -->
 

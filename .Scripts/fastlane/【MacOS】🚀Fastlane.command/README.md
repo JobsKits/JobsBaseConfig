@@ -18,7 +18,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：33（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：39（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 双击[【MacOS】🚀Fastlane.command](./【MacOS】🚀Fastlane.command)，按空回车继续。先选工程，再选任务。`OC` 对应主工程源码版，`OCByPods` 对应与父仓同级的 `JobsOCBaseConfigDemo@ByPods`。用 [**fzf**](https://formulae.brew.sh/formula/fzf) 的 ↑ / ↓ 移动，回车执行，← 退回上一级，Esc 或 Ctrl+C 取消。执行结束后保留本次临时日志。[任务与产物说明](../README.md)
 
@@ -29,6 +29,9 @@
 ```shell
 launcher='./【MacOS】🚀Fastlane.command'
 "$launcher" --projects
+"$launcher" --project MacOSSwift --run check
+"$launcher" --project MacOSSwiftUI --run test
+"$launcher" --project MacOSOC --run build
 "$launcher" --project OC \
     --list
 "$launcher" --project OC \
@@ -54,6 +57,14 @@ launcher='./【MacOS】🚀Fastlane.command'
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、环境与日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 需要 macOS 原生 zsh、Git。菜单需 fzf，执行任务需 [**Fastlane**](https://docs.fastlane.tools/getting-started/ios/setup/)。默认使用 PATH 中的工具，并补查 Apple Silicon、Intel 的 [**Homebrew**](https://brew.sh/) 路径。缺少时可自行运行 `brew install fastlane fzf`。启动器不重复初始化工程，不自动安装工具或提交代码。
+
+原生桌面工程使用 `MacOSSwift`、`MacOSSwiftUI`、`MacOSOC`。直接在 Mac 执行，使用本机临时签名。`check`、`build`、`release` 和 `archive` 使用各自的同名工作区，首次使用或依赖变更后先在对应子仓根目录运行 `pod install --no-repo-update`。`test` 独立执行各模块的 SwiftPM 测试。
+
+<span id="ipad-simulator">**在 iPad 模拟器运行界面测试**</span>　先用 `xcrun simctl list devices available` 找到目标 iPad 的 UDID。将下方占位值换为该 UDID，工程短名可选 `OC`、`OCByPods`、`Swift` 或 `SwiftUI`。变量仅对这次命令生效。[各任务选机范围](../README.md#ipad-simulator)
+
+```shell
+JOBS_STABILITY_SIMULATOR='<iPad UDID>' ./【MacOS】🚀Fastlane.command --project Swift --run ui_test
+```
 
 需要版本可复现时，在子仓的 `Scripts/fastlane/`使用独立 Ruby 环境及 [**Bundler**](https://bundler.io/) 4.1.4 运行 `bundle install`，再回到此目录运行以下命令。选择锁定模式后，依赖检查失败会停止，不改用全局版本。
 
