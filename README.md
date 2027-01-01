@@ -38,7 +38,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：219（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：220（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [**JobsBaseConfig 官网**](https://jobskits.github.io/JobsBaseConfig/) · [官网说明](./.官网/README.md) · [部署记录](https://github.com/JobsKits/JobsBaseConfig/actions/workflows/website-pages.yml)
 
@@ -300,7 +300,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 原生 iOS 工程按主语言区分自建组件，OC 使用 `JobsOCModules`，Swift 和 SwiftUI 使用 `JobsSwiftModules`。OC [主工程](./JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCModules/README.md)在主目标和 `Libs/` 集成源码，[byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods/JobsOCModules) 使用本地 Pod。[Swift UIKit](./JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftModules/README.md) 与 [SwiftUI](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/JobsSwiftModules/README.md) 分别维护组件目录。[SwiftUI 构建说明](./JobsBaseConfig@JobsSwiftUIBaseConfigDemo/README.md#bazel)列出工作区、Bazel 单库与完整应用的运行入口。
 
-[Swift UIKit](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/README.md#telegram-workspace)、[OC 主工程](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/README.md#telegram-workspace)和 [OC byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/README.md#telegram-workspace) 各有双应用工作区。原应用与 Telegram 演示使用独立 Podfile，项目根目录运行 `pod install` 或 `pod update` 时用 fzf 选范围。组件研究可从 [TelegramSwiftKit](https://jobskits.github.io/JobsSwiftBaseConfigDemo/TelegramSwiftKit/site/)、[TelegramOCKit · main](https://jobskits.github.io/JobsOCBaseConfigDemo/main/TelegramOCKit/site/) 或 [TelegramOCKit · byPods](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/TelegramOCKit/site/) 进入。父仓记录的子模块版本与各子仓最新分支可能不同，旧检出仍按该版本的 README 操作。
+[Swift UIKit](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/blob/main/README.md#telegram-workspace)、[OC 主工程](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/README.md#telegram-workspace)和 [OC byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/README.md#telegram-workspace) 各有双应用工作区。原应用与 Telegram 演示使用独立 Podfile，项目根目录运行 `pod install` 或 `pod update` 时用 fzf 选范围。父仓记录的子模块版本与各子仓最新分支可能不同，旧检出仍按该版本的 README 操作。
 
 各端源码、测试结果和未验项见[移动端平板支持](<./.项目相关报告/大前端 Demo 聚合与本地公共包巡检.md#tablet-support>)。本次未验实体平板。
 
@@ -380,6 +380,8 @@ OC、Swift UIKit、SwiftUI 和 Flutter 有随仓维护的 Podfile。常规 `pod 
 | [Web](./.github/workflows/web-demo-build.yml) | 分别测试、构建 JavaScript 和 Vue 3，上传静态站点 |
 
 在[父仓运行记录](https://github.com/JobsKits/JobsBaseConfig/actions)的 **Artifacts** 中下载产物或日志，保留期为 7 天。各技术栈自身的提交、构建与测试记录见[各子仓 README](#submodule-quick-look) 的「持续集成」章节。
+
+组件研究可从 [TelegramSwiftKit](https://jobskits.github.io/JobsSwiftBaseConfigDemo/TelegramSwiftKit/site/)、[TelegramOCKit · main](https://jobskits.github.io/JobsOCBaseConfigDemo/main/TelegramOCKit/site/) 或 [TelegramOCKit · byPods](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/TelegramOCKit/site/) 进入。
 
 三个 MacOS 子仓在各自的 `main` 分支独立发布官网。
 
